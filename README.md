@@ -60,23 +60,114 @@
 
 > **Status key:** **Now** = working prototype · **Next** = planned first production pass · **Later** = planned after real services are deployed. No future item is shown as already live.
 
+### 1 · Full care and data flow
+
 ```mermaid
 flowchart TD
-  A[Patient records check-in or voice note] --> B[Local red-flag rules run first]
-  B --> C[Local save plus sync queue]
-  C --> D{Network available?}
-  D -- No --> E[Retry later with backoff]
-  E --> D
-  D -- Yes --> F[Firebase Auth plus Firestore and Storage]
-  F --> G[Shared case for doctor or ASHA]
-  G --> H[Provider reviews evidence]
-  H --> I[Text or voice reply]
-  I --> J[Patient updates screen]
-  A --> K[Native Manipur healthcare map]
-  K --> L[Facility details, route, SOS and helplines]
-  L --> M[HTTPS booking service]
-  M --> N[Service-confirmed payment]
-  N --> O[Service-issued QR ticket]
+  subgraph ACCESS["1 · Access and role resolution · Now"]
+    A[Open app: splash, language, permissions] --> B{Firebase session found?}
+    B -- No --> C[Patient or registration flow]
+    B -- Yes --> D[Resolve role: patient, doctor, ASHA, admin]
+  end
+
+  subgraph CAPTURE["2 · Patient capture · Now"]
+    D --> E[Patient Home: check-in, voice, reports, MCH, reminders]
+    E --> F[Local red-flag rules before any network call]
+    F --> G[Save locally first]
+    G --> H[Build shared case: selected check-ins, voice note, optional fresh GPS]
+  end
+
+  subgraph SYNC["3 · Sync and honesty · Now + Next"]
+    H --> I{Network available?}
+    I -- No --> J[WorkManager queue with backoff and retry]
+    J --> I
+    I -- Yes --> K[Firebase ID token]
+    K --> L[Upload voice and media before case state changes]
+    L --> M{Firestore accepts case?}
+    M -- No --> N[Local failed state with manual retry]
+    N --> I
+    M -- Yes --> O[State: Sent to cloud]
+  end
+
+  subgraph REVIEW["4 · Provider review · Now"]
+    O --> P{Assigned provider}
+    P -- Doctor --> Q[Doctor shared-case queue]
+    P -- ASHA --> R[ASHA patient queue]
+    Q --> S[Open evidence: summary, vitals, symptoms, voice, map link]
+    R --> S
+    S --> T[Audited open event]
+    T --> U[Text reply or voice prescription]
+  end
+
+  subgraph UPDATE["5 · Patient update · Now + Next"]
+    U --> V[Write reply to shared case]
+    V --> W[Patient Updates screen]
+    W --> X[Mark seen only when opened]
+    X --> Y[Push notification and deep link: Next]
+  end
+
+  subgraph AI["6 · AI and voice boundary · Now"]
+    E --> Z[MediBot request with sanitized context]
+    Z --> AA{Signed in and HTTPS endpoint reachable?}
+    AA -- No --> AB[Fail closed with clear unavailable message]
+    AA -- Yes --> AC[Informational answer with read-aloud]
+    AC --> AD[Never a diagnosis]
+  end
+
+  subgraph ADMIN["7 · Admin governance · Now + Later"]
+    D --> AE[Admin app: approvals, village assignment, access removal]
+    AE --> AF[Server-provisioned admin authority]
+    AF --> AG[Verification checklist, moderation, dashboard: Later]
+  end
+```
+
+### 2 · Map, booking, payment and ticket flow
+
+```mermaid
+flowchart TD
+  subgraph MAP["Map to care navigation · Now"]
+    A[Open native Manipur map] --> B[Load state outline and 16 district boundaries]
+    B --> C[Merge 127 facility records: published pins only]
+    C --> D[Search, filters, saved places and detail card]
+    D --> E{Choose action}
+  end
+
+  E -- Route --> F[OSRM drive, walk or cycle with straight-line fallback]
+  E -- Emergency --> G[108 or 102 guidance, SMS, share and Plus Code]
+  E -- Book --> H[Prefill handoff with stable facility ID]
+
+  subgraph BOOK["HTTPS booking service · Real service only"]
+    H --> I{HTTPS URL configured by administrator?}
+    I -- No --> J[Block with clear setup message]
+    I -- Yes --> K[Booking form: doctor, date, time and reason]
+    K --> L[Server-side Cashfree checkout]
+    L --> M[Service polls real payment status]
+    M --> N{Service confirms payment?}
+    N -- No --> O[Show pending or failed; no success claim]
+    N -- Yes --> P[Service issues QR ticket]
+    P --> Q[PDF download, scan and history stay in service]
+  end
+
+  P --> R[Native bridge returns service-issued ticket]
+  R --> S[App stores and displays ticket locally]
+  S --> T[Demo path labelled: Demo, no payment taken]
+```
+
+### 3 · Weak network and SOS flow
+
+```mermaid
+flowchart TD
+  A[SOS pressed] --> B{Cellular SMS available?}
+  B -- Yes --> C[Send SMS with location link to configured contacts]
+  B -- No --> D[Open 108 dialer fallback]
+  C --> E[Show: request sent, delivery not confirmed]
+  D --> F[Show: calling 108, no automatic dispatch]
+
+  G[Normal data flow on weak network] --> H[Local drafts stay on device]
+  H --> I{Network returns?}
+  I -- No --> J[Honest waiting state, no delivery claim]
+  I -- Yes --> K[Upload media, sync case, retry failed rows]
+  K --> L[Planned: store-and-forward and verified responder roles]
 ```
 
 ### The journey in plain words
@@ -89,7 +180,20 @@ flowchart TD
 6. **Update:** The patient sees the reply in Updates. Push notifications and deep links are the next communication upgrade.
 7. **Find care:** The native map shows published facility pins, address-only records, district boundaries, filters, routing, SOS, and helplines.
 8. **Book and pay:** A facility handoff opens a real HTTPS booking service. Payment success and QR tickets come only from that service, never from the app alone.
-9. **Escalate:** SOS stays usable without data through SMS and the 108 dialer. Offline responder workflows are planned, not claimed as live dispatch.
+9. **Escalate:** SOS stays usable through SMS and the 108 dialer. Offline responder workflows are planned, not claimed as live dispatch.
+
+### State dictionary
+
+| State | Meaning | Rule |
+|---|---|---|
+| **Draft / Waiting** | Saved only on the device. | Never shown as delivered. |
+| **Queued** | Waiting for network or retry. | Backoff and manual retry are visible. |
+| **Sending** | Upload is in progress. | Media is uploaded before case state changes. |
+| **Sent to cloud** | Backend accepted the case. | This is not the same as reviewed. |
+| **Reviewed** | Provider replied. | Never renamed to “Viewed”. |
+| **Delivered / Read** | Receipt confirmed by a real client or server event. | Planned only; not claimed now. |
+| **Paid** | Payment confirmed by the booking service. | App never invents payment success. |
+| **Demo** | Local showcase path. | Clearly labelled “Demo — no payment taken”. |
 
 ### Trust gates in every step
 
@@ -147,19 +251,6 @@ flowchart TD
 6. **Appointment:** use a configured HTTPS booking service only; demo mode stays labelled “no payment taken”.
 
 > Reviewers should judge the honesty of states as carefully as the screens: the app never invents delivery, payment, consent, dispatch, or certified data.
-
----
-
-<div align="center">
-  <img src="assets/feature_daily_checkin.gif" alt="Daily check-in" width="72" />
-  <img src="assets/feature_location.gif" alt="Nearby care" width="72" />
-  <img src="assets/feature_clinical.gif" alt="Clinical overview" width="72" />
-  <img src="assets/feature_sos.gif" alt="Emergency SOS" width="72" />
-  <img src="assets/action_call.gif" alt="Call action" width="72" />
-  <img src="assets/action_share.gif" alt="Share action" width="72" />
-  <br />
-  <sub>Bundled feature artwork used across the patient and map flows.</sub>
-</div>
 
 ---
 
@@ -344,7 +435,7 @@ flowchart TD
 ## 📦 What is inside this folder
 
 - `README.md` — this direct, GitHub-rendered overview.
-- `assets/` — logo and feature GIFs used in the showcase.
+- `assets/` — logo used in the showcase.
 - `LICENSE` — MIT license.
 
 Only the showcase material is kept here. The project source code is not included in this public release.
@@ -540,21 +631,10 @@ Only the showcase material is kept here. The project source code is not included
 
 ---
 
-## 👥 Team
-
-**MedX** — NIELIT, Imphal
-
-| Member | Affiliation |
-|---|---|
-| **Dr. Gayatri Mutum** | NIELIT, Imphal |
-| **Koning Moshilning** | NIELIT, Imphal |
-
----
-
 ## 🧾 Document status
 
 - **Last updated:** 29 November 2026.
-- **Scope:** GitHub showcase README, license, and visual assets only.
+- **Scope:** GitHub showcase README, license, and logo only.
 - **Source code:** private during the hackathon for security; planned to be open sourced after the hackathon.
 
 ---
