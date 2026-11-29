@@ -39,6 +39,61 @@
 | **Language** | English, Hindi, Manipuri/Meitei; map labels also support English/Meiteilon. Maring is future support. |
 | **Design** | Calm clinical palette, dark mode, large readable text, audio help, low-literacy friendly flow. |
 | **Safety** | No fake KPIs, no fake delivery counts, no guessed pins, no localhost links, no payment secrets in APK. |
+| **Public release** | Showcase only: README, license, and visual assets. Source stays private during the hackathon. |
+
+---
+
+## 🧭 How the full product will work
+
+> **Status key:** **Now** = working prototype · **Next** = planned first production pass · **Later** = planned after real services are deployed. No future item is shown as already live.
+
+```mermaid
+flowchart TD
+  A[Patient records check-in or voice note] --> B[Local red-flag rules run first]
+  B --> C[Local save plus sync queue]
+  C --> D{Network available?}
+  D -- No --> E[Retry later with backoff]
+  E --> D
+  D -- Yes --> F[Firebase Auth plus Firestore and Storage]
+  F --> G[Shared case for doctor or ASHA]
+  G --> H[Provider reviews evidence]
+  H --> I[Text or voice reply]
+  I --> J[Patient updates screen]
+  A --> K[Native Manipur healthcare map]
+  K --> L[Facility details, route, SOS and helplines]
+  L --> M[HTTPS booking service]
+  M --> N[Service-confirmed payment]
+  N --> O[Service-issued QR ticket]
+```
+
+### The journey in plain words
+
+1. **Capture:** The patient records symptoms, BP, pulse, stroke observations, notes, or a voice note. Local red-flag rules run before any network call.
+2. **Save first:** Data is saved on the device. If the network is weak, it waits in a queue with backoff and retry; it is not called delivered.
+3. **Sync honestly:** In the full version, media uploads first and the case is marked synced only after the backend accepts it.
+4. **Review:** The shared case appears to the assigned doctor or ASHA worker with structured evidence, not just a free-text message.
+5. **Reply:** The provider sends text or a voice reply. Delivery and read states will only appear when the client and server actually confirm them.
+6. **Update:** The patient sees the reply in Updates. Push notifications and deep links are the next communication upgrade.
+7. **Find care:** The native map shows published facility pins, address-only records, district boundaries, filters, routing, SOS, and helplines.
+8. **Book and pay:** A facility handoff opens a real HTTPS booking service. Payment success and QR tickets come only from that service, never from the app alone.
+9. **Escalate:** SOS stays usable without data through SMS and the 108 dialer. Offline responder workflows are planned, not claimed as live dispatch.
+
+### Trust gates in every step
+
+- **No fake confirmation:** Queued, sent, reviewed, delivered, and paid are separate states.
+- **No local secrets:** Payment and webhook secrets stay server-side.
+- **No loopback links:** No localhost, emulator loopback, or hidden demo URL is embedded in the app.
+- **No guessed care data:** Unverified facilities stay address-only; AI output is informational, not diagnosis.
+
+---
+
+## 💡 MVP focus and uniqueness
+
+- **MVP:** A focused bridge from daily check-in → structured shared case → doctor/ASHA review → honest reply, usable on weak networks.
+- **Uniqueness:** One app connects patients, doctors, ASHA workers, and administrators with the same case record, plus a native Manipur map and service-driven booking handoff.
+- **Why BP and stroke first:** They can be captured with simple questions and explained clearly to a care team. The same case model can expand to more conditions later.
+- **Low-infrastructure first:** Device-local drafts, queued sync, retry, SMS/dialer SOS, read-aloud help, and large touch targets come before decorative features.
+- **Operational decisions still open:** Dedicated doctor availability, NGO responder roles, and hardware support for remote BP/temperature measurement are product decisions for the full rollout, not current claims.
 
 ---
 
@@ -204,6 +259,22 @@
 
 ---
 
+## 🔧 The full system around the app
+
+| Layer | Full version | Honest boundary |
+|---|---|---|
+| **Identity and roles** | Firebase Auth resolves patient, doctor, ASHA, and admin roles. | Admin privileges are provisioned server-side; the app does not grant itself authority. |
+| **Clinical data** | Check-ins and shared cases live in owner-scoped cloud records with local drafts. | A local acknowledgement is not legal consent. |
+| **Sync** | Media uploads first, then case state updates; failed work retries with backoff. | Queued data is never shown as delivered. |
+| **Communication** | Planned conversations, attachments, push notifications, deep links, and real receipt states. | Current build has in-app updates and replies, not read receipts. |
+| **AI and voice** | Signed-in HTTPS AI/TTS endpoints with sanitized context and local red-flag rules. | No offline AI generation and no diagnosis. |
+| **Map services** | Native MapLibre screen, bundled boundaries/directory, OSRM routing, Nominatim fallback, and offline cache request. | Tiles, routing, lookup, and photos need internet; cache is not guaranteed offline coverage. |
+| **Booking and payment** | Administrator-supplied HTTPS service handles checkout, status polling, QR ticket, PDF, and history. | APK contains no payment secrets and never invents success. |
+| **Operations** | Provider verification, notice moderation, role history, and an admin dashboard are planned. | Current admin tools cover approval, assignment, browsing, and access removal. |
+| **Quality** | CI builds, unit/instrumented tests, rules tests, lint, privacy-safe monitoring, and deployment docs are planned. | Verification snapshot below lists what has already passed. |
+
+---
+
 ## 🧠 AI and voice, with boundaries
 
 - Local red-flag rules run before any AI network request.
@@ -242,22 +313,154 @@ Only the showcase material is kept here. The project source code is not included
 
 ---
 
-## 🔜 Planned later
+## 🚀 Full roadmap — what will be added
 
-- Broader voice-first assistant beyond voice-note-only check-in.
-- Wider audio-to-text guidance and more supported voice-guide languages.
-- Offline SOS beyond SMS/dialer, plus doctor availability and NGO responder roles.
-- Full multi-vitals graphing beyond the current BP trend card.
-- Legal/DPDP-approved consent with versioning, revocation, and audited storage.
-- Real appointment slots, ownership, lifecycle, and durable user-scoped ticket history.
-- Clearly governed AI-ranked hospital suggestions using health context and location.
-- Real feedback recipient and mail backend for profile reviews.
-- Server-side push notifications and deep links for patient/doctor/ASHA updates.
-- True read/delivery receipts for shared cases and village notices.
-- Stronger full-offline operation for poor-infrastructure field use.
-- Hardware guidance or verified external devices for temperature/BP measurement.
-- Accessibility modes for patients who cannot physically use the app.
-- Map roadmap: open-now status, nearest list, shareable view URL, print/export, heatmap, compare, blood/pharmacy finder, route alternatives, live facility backend, and synced saved places.
+> This is a plan, not a promise of live service. Every item says **what it adds** and **how it will work**. Future features stay labelled as future; current limits are listed below.
+
+### 🥇 Next — communication v2
+
+| Feature | What it adds | How it will work |
+|---|---|---|
+| **Push notifications** | Patient, doctor, and ASHA workers get alerts for new cases, replies, notices, and SOS. | Server-side triggers send FCM tokens and open the exact case, conversation, or updates screen. |
+| **Real sync and delivery states** | `QUEUED`, `SENDING`, `SENT`, `DELIVERED`, `READ`, and `FAILED` replace optimistic wording. | Client state changes only after local storage, server acceptance, device receipt, or an actual open event confirms it. |
+| **Threaded conversations** | Follow-up questions stay attached to the original shared case. | A conversation and message thread sit around the case; the case remains the clinical source of truth. |
+| **Case-opened receipt** | Patients can see that a provider opened the report. | The provider opening the evidence writes an audited opened/read event; “Viewed” is never faked. |
+| **Attachments and Storage** | Lab reports, prescriptions, scans, photos, and audio can be shared. | Files are validated, uploaded first, and linked to the case only after upload succeeds; signed URLs expire. |
+| **Deep links** | A notification opens the right screen, not just the app home. | App links point to case, conversation, notice, or updates routes with role checks. |
+| **Voice transcript summaries** | Voice notes become searchable text for providers. | On-device or server transcription shows **transcript pending** or **failed** honestly; audio stays primary. |
+| **Message translation** | English, Hindi, Meitei, and later Maring conversations become readable across roles. | Original text, translated text, and language tag are stored together; original is always viewable. |
+| **Referral workflow** | ASHA workers can refer to a doctor and track closure. | A referral record carries sender, receiver, reason, case link, status, and follow-up date. |
+| **Appointment or consult request** | Care becomes actionable after review. | Patient suggests a slot, provider accepts or reschedules, and the real booking service confirms it. |
+| **Follow-up tasks** | Providers can ask for another check-in after consultation. | A task with due date and reminder appears for the patient; completion links back to the case. |
+| **Provider availability and filters** | Patients see doctors and ASHAs by specialty, availability, language, and consultation mode. | Directory fields are added and queried server-side; no full-directory download is required. |
+
+### 🧑‍⚕️ Next — patient and personal health
+
+<details>
+<summary><b>Show all patient-facing additions</b></summary>
+
+| Feature | What it adds | How it will work |
+|---|---|---|
+| **Voice-first assistant** | Patients record care information by voice without answering every question. | Voice capture is the first step; structured fields are optional and the recording remains the source. |
+| **Audio-to-text guide** | Instructions and questions are spoken in supported languages. | Text-to-speech reads guided steps; native Android speech fallback covers failures. |
+| **Plain-language first screen** | A simple “What do you need today?” entry point for low-literacy users. | Large voice-enabled tiles replace dense menus for the most common actions. |
+| **Guided care journey** | One path from check-in to follow-up. | check-in → risk result → shared case → reply → follow-up, with state shown at every step. |
+| **Symptom trend explanations** | Plain-language changes instead of raw numbers only. | Deterministic rules compare recent entries and say “better”, “worse”, or “not enough data” without diagnosis. |
+| **Full vitals graphs** | BP, pulse, pain, temperature, and SpO2 can be plotted over time. | Patient-entered or device-supplied values are labelled by source; missing data is never filled in. |
+| **Medicine change history** | Patients see who changed a medicine, when, and why. | Medication events are appended to the care timeline and shown beside adherence. |
+| **Medication adherence loop** | Reminders connect to care review. | Marking taken or missed is recorded; missed doses can trigger ASHA follow-up only with consent. |
+| **Family caregiver mode** | A trusted family member can help with limited access. | Explicit patient consent defines which actions are allowed and can be revoked. |
+| **Accessible emergency card** | Blood group, allergies, conditions, and emergency contact are available offline. | A minimal patient-held QR shows verified essentials; sensitive PDFs are not encoded into the QR. |
+| **Patient-held QR health pass** | Faster identification at a facility. | A signed QR contains minimal verified data and expires or refreshes under policy. |
+| **Personal health record** | Labs, prescriptions, vaccinations, MCH records, and visit summaries live together. | Each item carries source, date, and visibility; patient-controlled sharing applies. |
+| **Trusted source badges** | Approved doctor, verified ASHA, and data freshness are visible. | Badges come from server records and last-verified dates, not from local guesses. |
+| **Personalised AI assistant** | AI can use relevant health context with consent. | Only allow-listed broad labels are used; names, phones, addresses, IDs, UIDs, and health-card numbers stay excluded. |
+| **Governed AI hospital suggestions** | Hospital ideas use health context and location. | Suggestions explain why they appeared, use verified directory fields, and are never presented as certified or definitive. |
+| **Profile feedback by email** | App reviews reach a real recipient. | A configured server-side mail endpoint sends the review; the app does not pretend a draft was delivered. |
+
+</details>
+
+### 🩺 Next — doctor, ASHA, admin, and operations
+
+<details>
+<summary><b>Show all role and operations additions</b></summary>
+
+| Feature | What it adds | How it will work |
+|---|---|---|
+| **Doctor priority inbox** | Critical cases and unanswered items come first. | Sorting uses risk, unread state, and waiting time; no fake priority numbers. |
+| **Doctor queue filters** | District, village, risk, unread, age group, and MCH flag narrow the list. | Filters run on server queries and keep role scope. |
+| **Case comparison view** | Current evidence sits beside earlier check-ins and replies. | The evidence panel loads linked history with timestamps and source labels. |
+| **Quick reply templates** | Local-language replies are faster to send. | Templates are editable before sending and never auto-send. |
+| **Voice prescription workflow** | Doctors record, replay, then send voice instructions. | Playback confirmation comes before upload; sent state follows server acceptance. |
+| **Referral and follow-up buttons** | Available directly inside case detail. | The case links to referral and task records instead of duplicating data. |
+| **Non-binding decision support** | Local rules and AI can highlight things to review. | Output is marked informational and cannot override clinician judgement. |
+| **ASHA village task list** | Overdue check-ins, red flags, referrals, and follow-ups appear in one list. | Tasks are derived from assigned village records and real server state. |
+| **One-tap SOS acknowledgement** | Sender sees that an ASHA received the alert. | Acknowledgement is written only when the responder device confirms it. |
+| **Offline-first roster and inbox** | Field workers keep working with poor connectivity. | Assigned cases and messages are cached; replies queue locally and resolve by server timestamp. |
+| **Voice home-visit logging** | A visit can be recorded quickly by voice. | Audio is attached to the visit record with draft and synced states. |
+| **Notice approval workflow** | ASHA drafts are reviewed before publication. | Draft → admin approval → publish, with expiry and read-aloud support. |
+| **MCH due list** | ANC, vaccines, and danger-sign follow-ups are grouped by village. | Due items come from MCH records and schedules; completed items require confirmation. |
+| **Doctor availability for SOS** | Escalation has a defined recipient. | Availability, on-call windows, and assignment rules are configured server-side. |
+| **NGO responder roles** | Another verified responder type can support or replace ASHA workflows. | Roles are server-provisioned with scoped permissions and audit trails. |
+| **Dedicated doctor model** | A named doctor can own a care panel. | Assignment is an admin/server decision, not something the app self-assigns. |
+| **Provider verification checklist** | Doctor and ASHA approval becomes auditable. | ID, license, district, village, languages, and contact verification are recorded before approval. |
+| **Role change history** | Every role change is traceable. | Append-only audit records store actor, reason, time, and affected user. |
+| **Access removal reason and appeal** | Removal is explainable and reviewable. | Reason and appeal path are stored with the access record. |
+| **Content moderation** | Community notices can be reviewed before wide release. | Admin queue holds flagged notices and publishes only after approval. |
+| **Operational dashboard** | Admins see active patients, pending approvals, failed syncs, and FCM failures. | Aggregates come from server data and show real counts only. |
+
+</details>
+
+### 🗺️ Later — map roadmap
+
+<details>
+<summary><b>Show all map additions</b></summary>
+
+| Feature | What it adds | How it will work |
+|---|---|---|
+| **Open now status** | An hours parser shows current open/closed state. | OPD hours are parsed against local time and shown as a badge and filter. |
+| **Nearest list** | Facilities sort by distance from the user or reference pin. | Haversine distance ranks address-free or published-pin records only; address-only records stay in a separate list. |
+| **Shareable view URL** | A map view can be bookmarked or shared. | Center, zoom, and selected facility are encoded into a link and restored on open. |
+| **Print and CSV export** | A district view becomes usable offline. | The visible facility list exports with source and freshness columns. |
+| **Map accessibility pass** | Keyboard and screen-reader use becomes reliable. | Focus order, ARIA labels, high-contrast focus rings, and result-count announcements are added. |
+| **Auto theme by system** | The map follows light or dark system setting. | System preference is the default and manual override remains available. |
+| **Density heatmap and coverage stats** | Planning view shows gaps. | Facilities per district, zero-facility districts, and verified-coordinate percentage are computed from the directory. |
+| **Compare and shortlist** | Two or three facilities can be compared. | Type, distance, services, beds, hours, and source freshness appear side by side. |
+| **Blood bank and pharmacy finder** | One-tap nearest results for critical needs. | Existing service tags filter the directory and rank by distance. |
+| **Route alternatives** | More than one route can be offered. | OSRM alternatives and avoid options are requested and fall back honestly when unavailable. |
+| **Facility photos with lightbox** | Visual confirmation support is added. | Photos are optional, credited, and show a placeholder when absent. |
+| **Correction queue** | Field-verified fixes can be reviewed. | Suggested pins and data fixes enter an exportable queue for maintainers; they do not silently alter the register. |
+| **Stronger offline map** | More map areas work without internet. | Tiles, boundaries, and directory data are cached with clear coverage status and expiry. |
+| **Installable HTML reference app** | The fallback map can install as a PWA. | Manifest and service worker cache the app shell and data for controlled offline use. |
+| **Hindi and more languages** | Map labels and controls widen. | The i18n table grows with native-speaker review; unsupported languages fall back clearly. |
+| **Live facility backend** | Directory updates no longer require rebuilding the app. | A governed API/CMS serves facilities, hours, coordinates, and last-verified dates. |
+| **Accounts and synced saved places** | Saved facilities follow the user across devices. | Saved places are user-scoped and sync with conflict rules. |
+| **Emergency mode with call confirm** | A focused one-screen SOS is added. | Nearest facility is confirmed before dialing and location can be shared with a chosen contact. |
+| **First-run map hints** | New users understand controls faster. | Short hints explain search, filters, locate, routing, and SOS without blocking the map. |
+| **Restrained map motion** | Pins and panels feel smoother. | Motion respects reduced-motion settings and stays interruptible. |
+| **Scale bar and north indicator** | Field orientation improves. | Scale follows zoom and the north marker stays fixed. |
+| **Freshness chip per facility** | Users see how old the record is. | Source and verification dates drive the chip; missing dates say unknown. |
+
+</details>
+
+### 🔐 Later — safety, offline, and platform
+
+<details>
+<summary><b>Show all trust, offline, and engineering additions</b></summary>
+
+| Feature | What it adds | How it will work |
+|---|---|---|
+| **Legal and DPDP-ready consent** | Consent becomes versioned and auditable. | A sign-in or registration popup records version, purpose, choice, time, and revocation; device-local acknowledgement remains separate. |
+| **Granular consent center** | Location, audio, attachments, referrals, and caregiver access are controlled separately. | Each purpose has its own toggle, expiry, and revocation path. |
+| **Auto-expiry** | Sensitive location and attachments do not live forever. | Policies expire links and records after a defined period with clear user notice. |
+| **Redaction tools** | Names and IDs can be hidden in shared images. | Blur tools run before upload and originals stay on device unless the user chooses otherwise. |
+| **Audit log for sensitive reads** | Case opens, attachment views, location views, replies, and revokes are traceable. | Append-only records include actor, role, time, and object. |
+| **Provider identity verification** | Approved status and assigned area are visible. | Badges read from server verification records. |
+| **Patient-controlled revoke** | Revocation extends beyond cases. | Messages, attachments, and caregiver access can be revoked with server propagation. |
+| **Offline SOS beyond SMS and dialer** | Poor-network escalation gets more options. | Store-and-forward alerts and device-supported local responder paths are attempted; dispatch is never claimed until confirmed. |
+| **Full offline field operation** | Weak-infrastructure areas keep more functionality. | Critical records, rosters, and queues are cached with conflict handling and sync status. |
+| **Hardware guidance** | Remote BP and temperature input becomes more reliable. | Verified external devices or guided manual measurement are documented; the app does not invent readings. |
+| **Accessibility for non-touch use** | Patients who cannot physically operate the app still get care access. | Voice control, switch access, large targets, screen-reader labels, and caregiver mode are supported. |
+| **AI and TTS hardening** | Public endpoints become safer. | Rate limiting, Firebase ID token verification, no secret logging, and input validation are applied. |
+| **File and URL safety** | Attachments are safer to share. | MIME type, size, and extension validation plus short-lived signed URLs. |
+| **App integrity checks** | Release builds detect risky environments where supported. | Play Integrity checks are added without blocking legitimate low-end devices. |
+| **Firestore rules tests** | Ownership and role boundaries are verified automatically. | Rules tests cover patient writes, assigned provider reads, reply fields, revocation, and attachment paths. |
+| **Instrumented tests** | Real UI flows are verified on devices. | Share validation, offline queue to sent state, voice playback, and notification deep links are covered. |
+| **CI and release checks** | Every change gets the same verification. | Unit tests, lint, debug builds, functions lint, and rules tests run automatically. |
+| **Privacy-safe monitoring** | Crashes and slow screens are found without exposing care data. | Breadcrumbs exclude names, IDs, addresses, and clinical text. |
+| **Reliability engineering** | Failed work recovers cleanly. | Retry buttons, conflict handling, token refresh, network-aware uploads, and FCM token cleanup are added. |
+| **Performance engineering** | Large lists and directories stay smooth. | Pagination, image compression, shared image loading, cache reuse, and lazy-list profiling are applied. |
+| **Localization review** | Local languages are trustworthy. | English, Hindi, Meitei, and Maring strings are reviewed by native speakers; unsupported content falls back clearly. |
+| **Deployment documentation** | Real services can be reproduced safely. | Exact Firebase, Storage, Functions, FCM, rules, indexes, admin bootstrap, and env steps are documented; secrets never enter Git. |
+
+</details>
+
+### Phase order
+
+1. **Phase 0 — unblock:** Storage, token verification, honest sync states, push notifications.
+2. **Phase 1 — communication v2:** Threads, attachments, receipts, deep links, referrals, appointments.
+3. **Phase 2 — clinical workflow:** Full vitals graphs, follow-ups, availability, server-side search.
+4. **Phase 3 — scale and quality:** Offline operations, live facility backend, stronger consent, CI, monitoring, full localization.
 
 ---
 
@@ -269,6 +472,7 @@ Only the showcase material is kept here. The project source code is not included
 - User and admin debug APK assembly passed.
 - Regression tests cover native-map assets and library, no-localhost booking, payment/ticket bridge, floating bar placement and entrance, splash gating, safe MapLibre initialization, role navigation, status honesty, backend rules, facility parsing/filtering, speech policy, and AI context allow-listing.
 - Previous builds were installed and smoke-tested on a USB device; the latest placement/splash/map-startup fixes require device reconnection to install.
+- Public GitHub tree and all README asset links were checked; the repository contains only `README.md`, `LICENSE`, and `assets/`.
 
 ---
 
