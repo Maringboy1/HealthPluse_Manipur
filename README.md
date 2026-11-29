@@ -29,16 +29,6 @@
   </tr>
 </table>
 
-<br />
-
-<img src="assets/app_icon.png" alt="App icon" width="76" />
-<img src="assets/icon_home.png" alt="Home" width="76" />
-<img src="assets/icon_medicine.png" alt="Medicines" width="76" />
-<img src="assets/icon_care_team.png" alt="Care team" width="76" />
-<img src="assets/icon_updates.png" alt="Updates" width="76" />
-
-<sub>Brand mark, app icon, and bottom-navigation artwork.</sub>
-
 </div>
 
 ---
@@ -354,7 +344,7 @@ flowchart TD
 ## 📦 What is inside this folder
 
 - `README.md` — this direct, GitHub-rendered overview.
-- `assets/` — logo, app icon, and feature icons/GIFs.
+- `assets/` — logo and feature GIFs used in the showcase.
 - `LICENSE` — MIT license.
 
 Only the showcase material is kept here. The project source code is not included in this public release.
