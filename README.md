@@ -6,7 +6,28 @@
 
 **One app. Four roles. Honest healthcare workflows for Manipur.**
 
+> ### 🏥 Healthcare, Wellbeing & Service Delivery
+
 `Kotlin` · `Jetpack Compose` · `Material 3` · `MapLibre Native` · `Firebase`
+
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <b>🏆 Team MedX</b><br />
+      <sub>NIELIT, Imphal</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <b>Dr. Gayatri Mutum</b><br />
+      <sub>Member · NIELIT, Imphal</sub>
+    </td>
+    <td align="center">
+      <b>Koning Moshilning</b><br />
+      <sub>Member · NIELIT, Imphal</sub>
+    </td>
+  </tr>
+</table>
 
 <br />
 
@@ -31,6 +52,8 @@
 | Item | Detail |
 |---|---|
 | **Product** | Offline-aware healthcare companion for patients, doctors, ASHA workers, and administrators. |
+| **Theme** | Healthcare, Wellbeing & Service Delivery. |
+| **Team** | **MedX** — Dr. Gayatri Mutum and Koning Moshilning, NIELIT, Imphal. |
 | **Platform** | Native Android, Kotlin, Jetpack Compose, Material 3, Navigation 3. |
 | **App variants** | **User** `com.example.hackathon` and **Admin** `com.example.hackathon.admin`. |
 | **Core strength** | Structured daily check-ins → shared cases → provider review → honest reply status. |
@@ -109,6 +132,31 @@ flowchart TD
 - Opens a native interactive Manipur healthcare map with search, filters, routing, SOS, and saved places.
 - Moves appointment, payment, and QR ticket handling to a real service URL supplied by an administrator.
 - Keeps weak-network behavior honest with local drafts, queued sync, backoff, retry, and SMS/dialer SOS.
+
+---
+
+## 🩺 Why it matters
+
+| Field problem | HealthPulse answer |
+|---|---|
+| Weak network hides whether data reached a provider. | Local save, queued sync, and honest sent/reviewed wording; delivery receipts are only planned after real confirmation. |
+| Low-literacy and language barriers slow care. | Voice notes, read-aloud help, large touch targets, and English, Hindi, and Meitei support. |
+| Facility data can be stale or guessed. | Published pins only, address-only records for unverified data, and planned source/freshness chips. |
+| Emergency help needs a usable fallback. | SMS and 108 dialer now; offline responder workflows are planned, not claimed as dispatch. |
+| Appointments and payments are easy to fake in demos. | HTTPS service handoff, service-issued tickets, and a clearly labelled demo path. |
+
+---
+
+## 🎬 Demo path for reviewers
+
+1. **Patient Home:** check the lower floating bar, splash-to-home entrance, and no back button on Home.
+2. **Daily check-in:** record symptoms and a voice note, then see the honest local/synced state.
+3. **Care Team:** share selected check-ins with a doctor or ASHA worker, with optional GPS.
+4. **Doctor or ASHA view:** open the shared case, review evidence, and reply with text or voice.
+5. **Map:** open the native Manipur map, search a facility, filter, route, and check SOS/helplines.
+6. **Appointment:** use a configured HTTPS booking service only; demo mode stays labelled “no payment taken”.
+
+> Reviewers should judge the honesty of states as carefully as the screens: the app never invents delivery, payment, consent, dispatch, or certified data.
 
 ---
 
@@ -464,6 +512,18 @@ Only the showcase material is kept here. The project source code is not included
 
 ---
 
+## 🔎 Review checklist
+
+- **Navigation:** Patient Home has no back button; the floating bar sits low, appears smoothly after splash, and returns at idle.
+- **Data honesty:** Queued, synced, reviewed, delivered, and paid are never mixed into one claim.
+- **Map safety:** Unverified facilities stay address-only; no guessed coordinates and no localhost links.
+- **Emergency:** SOS clearly offers SMS and 108 dialer fallback without promising dispatch or delivery.
+- **Booking:** Real confirmation and QR tickets come only from the configured HTTPS service.
+- **AI:** Answers are informational, require sign-in for live use, and fail closed when unavailable.
+- **Accessibility:** Voice, read-aloud, large targets, and light/dark themes are visible in the prototype.
+
+---
+
 ## ✅ Verification snapshot
 
 - `git diff --check` passed.
@@ -487,6 +547,25 @@ Only the showcase material is kept here. The project source code is not included
 - AI answers can be wrong and are not a substitute for a clinician.
 - SOS is SMS/dialer-based and does not dispatch help or confirm delivery.
 - The app is not a certified medical device and has not been clinically validated.
+
+---
+
+## 👥 Team
+
+**MedX** — NIELIT, Imphal
+
+| Member | Affiliation |
+|---|---|
+| **Dr. Gayatri Mutum** | NIELIT, Imphal |
+| **Koning Moshilning** | NIELIT, Imphal |
+
+---
+
+## 🧾 Document status
+
+- **Last updated:** 29 November 2026.
+- **Scope:** GitHub showcase README, license, and visual assets only.
+- **Source code:** private during the hackathon for security; planned to be open sourced after the hackathon.
 
 ---
 
