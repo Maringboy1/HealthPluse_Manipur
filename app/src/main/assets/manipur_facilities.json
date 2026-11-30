@@ -1,0 +1,79 @@
+[
+  {
+    "id": "osm-rims",
+    "name": "Regional Institute of Medical Sciences",
+    "type": "Medical College / Tertiary",
+    "district": "Imphal West",
+    "address": "Lamphelpat, Imphal West, Manipur 795004",
+    "latitude": 24.8167437,
+    "longitude": 93.9226811,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  },
+  {
+    "id": "osm-shija",
+    "name": "Shija Hospitals and Research Institute, Langol",
+    "type": "Super Specialty Hospital",
+    "district": "Imphal West",
+    "address": "Langol, Lamphelpat, Imphal West, Manipur 795004",
+    "latitude": 24.8353055,
+    "longitude": 93.9139169,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  },
+  {
+    "id": "osm-sky",
+    "name": "Sky Hospital & Research Centre",
+    "type": "Super Specialty Hospital",
+    "district": "Imphal West",
+    "address": "Maharani Flyover, Lamphelpat, Imphal West, Manipur 795001",
+    "latitude": 24.813033,
+    "longitude": 93.928092,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  },
+  {
+    "id": "osm-churachandpur-dh",
+    "name": "Churachandpur District Hospital",
+    "type": "District Hospital",
+    "district": "Churachandpur",
+    "address": "IB Road, Churachandpur, Manipur 795128",
+    "latitude": 24.3429852,
+    "longitude": 93.6928709,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  },
+  {
+    "id": "osm-thoubal-dh",
+    "name": "Thoubal District Hospital",
+    "type": "District Hospital",
+    "district": "Thoubal",
+    "address": "NH102, Khangabok, Thoubal, Manipur 795138",
+    "latitude": 24.625182,
+    "longitude": 94.012785,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  },
+  {
+    "id": "osm-ukhrul-dh",
+    "name": "Ukhrul District Hospital",
+    "type": "District Hospital",
+    "district": "Ukhrul",
+    "address": "NH102A, Ukhrul, Manipur 795142",
+    "latitude": 25.0981451,
+    "longitude": 94.3651788,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  },
+  {
+    "id": "osm-bishnupur-dh",
+    "name": "District Hospital, Bishnupur",
+    "type": "District Hospital",
+    "district": "Bishnupur",
+    "address": "Old Cachar Road, Bishnupur, Manipur 795126",
+    "latitude": 24.6319847,
+    "longitude": 93.7619193,
+    "source": "© OpenStreetMap contributors, ODbL 1.0",
+    "services": []
+  }
+]

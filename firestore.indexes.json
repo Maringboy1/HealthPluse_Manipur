@@ -1,0 +1,117 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "shared_cases",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "doctorId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "isRevoked",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "shared_cases",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "ashaId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "isRevoked",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "mch_mothers",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "shareWithAsha",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "mch_children",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "shareWithAsha",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "mch_anc_visits",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "shareWithAsha",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "mch_vaccinations",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "shareWithAsha",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "mch_growth_records",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "shareWithAsha",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "mch_danger_signs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "shareWithAsha",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updatedAt",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

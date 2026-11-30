@@ -1,0 +1,689 @@
+{
+  "version": "1.0",
+  "problems": {
+    "fever": {
+      "id": "fever",
+      "questions": [
+        {
+          "id": "fever_temp",
+          "text": {
+            "en": "How hot is the body?",
+            "hi": "शरीर कितना गर्म है?",
+            "mni": "ꯍꯛꯆꯥꯡ ꯀꯌꯥꯃꯨꯛ ꯁꯥꯕꯒꯦ?",
+            "mng": "Body kitna hot hi?"
+          },
+          "audio": "welcome_en",
+          "icon": "Thermostat",
+          "answerType": "single_choice",
+          "options": [
+            {
+              "id": "mild_warm",
+              "label": {
+                "en": "Warm to touch",
+                "hi": "हल्का गर्म",
+                "mni": "ꯈꯔꯥ ꯁꯥꯕ",
+                "mng": "Warm"
+              },
+              "icon": "WbSunny"
+            },
+            {
+              "id": "high_hot",
+              "label": {
+                "en": "Very hot / Shivering",
+                "hi": "बहुत तेज बुखार",
+                "mni": "ꯌꯥꯝꯅ ꯁꯥꯕ",
+                "mng": "Very hot"
+              },
+              "icon": "LocalFireDepartment"
+            }
+          ],
+          "redFlagCondition": null
+        },
+        {
+          "id": "fever_neck_rash",
+          "text": {
+            "en": "Stiff neck or purple rash?",
+            "hi": "गर्दन में अकड़न या दाने?",
+            "mni": "ꯉꯛ ꯀꯟꯕ ꯅꯠꯇ꯭ꯔꯒ ꯎꯟꯁꯥ ꯑꯉꯥꯡꯕ?",
+            "mng": "Neck tight or rash?"
+          },
+          "audio": "welcome_en",
+          "icon": "Warning",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ",
+                "mni": "ꯍꯣꯏ",
+                "mng": "Hoi"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "Madi"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        },
+        {
+          "id": "fever_drink",
+          "text": {
+            "en": "Able to drink water?",
+            "hi": "क्या पानी पी पा रहे हैं?",
+            "mni": "ꯏꯁꯤꯡ ꯊꯛꯄ ꯉꯝꯕ꯭ꯔꯥ?",
+            "mng": "Water drink can?"
+          },
+          "audio": "welcome_en",
+          "icon": "WaterDrop",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, drinking well",
+                "hi": "हाँ, पी रहे हैं",
+                "mni": "ꯍꯣꯏ, ꯊꯛꯄ ꯉꯝꯃꯤ",
+                "mng": "Yes can"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "Cannot drink / Vomits all",
+                "hi": "नहीं, उल्टी हो रही है",
+                "mni": "ꯅꯠꯇꯦ, ꯊꯛꯄ ꯉꯝꯗꯦ",
+                "mng": "Cannot drink"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "no"
+        },
+        {
+          "id": "fever_family_sick",
+          "text": {
+            "en": "Are others sick at home?",
+            "hi": "क्या घर में और भी बीमार हैं?",
+            "mni": "ꯌꯨꯃꯗ ꯑꯇꯣꯞꯄꯁꯨ ꯅꯥꯕ꯭ꯔꯥ?",
+            "mng": "Others sick at home?"
+          },
+          "audio": "welcome_en",
+          "icon": "People",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ",
+                "mni": "ꯍꯣꯏ",
+                "mng": "Hoi"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "Madi"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": null
+        }
+      ]
+    },
+    "cough_cold": {
+      "id": "cough_cold",
+      "questions": [
+        {
+          "id": "cough_type",
+          "text": {
+            "en": "Dry cough or with blood?",
+            "hi": "सूखी खांसी या खून?",
+            "mni": "ꯈꯣꯛ ꯑꯀꯪꯕ ꯅꯠꯇ꯭ꯔꯒ ꯏ ꯌꯥꯎꯕ?",
+            "mng": "Dry cough or blood?"
+          },
+          "audio": "welcome_en",
+          "icon": "Sick",
+          "answerType": "single_choice",
+          "options": [
+            {
+              "id": "dry",
+              "label": {
+                "en": "Dry cough",
+                "hi": "सूखी खांसी",
+                "mni": "ꯑꯀꯪꯕ",
+                "mng": "Dry"
+              },
+              "icon": "Air"
+            },
+            {
+              "id": "phlegm",
+              "label": {
+                "en": "Phlegm / Mucus",
+                "hi": "कफ / बलगम",
+                "mni": "ꯈꯣꯛꯆꯨ",
+                "mng": "Phlegm"
+              },
+              "icon": "Waves"
+            },
+            {
+              "id": "blood",
+              "label": {
+                "en": "Blood in cough",
+                "hi": "खांसी में खून",
+                "mni": "ꯈꯣꯛꯇ ꯏ ꯌꯥꯎꯕ",
+                "mng": "Blood"
+              },
+              "icon": "Bloodtype"
+            }
+          ],
+          "redFlagCondition": "blood"
+        },
+        {
+          "id": "cough_breathing",
+          "text": {
+            "en": "Hard to breathe or gasping?",
+            "hi": "सांस लेने में भारी तकलीफ?",
+            "mni": "ꯁ꯭ꯕꯥꯟ ꯍꯣꯟꯕ ꯑꯋꯥꯕ ꯌꯥꯎꯕ꯭ꯔꯥ?",
+            "mng": "Hard to breathe?"
+          },
+          "audio": "welcome_en",
+          "icon": "Air",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, struggling",
+                "hi": "हाँ, सांस फूल रही है",
+                "mni": "ꯍꯣꯏ, ꯑꯋꯥꯕ ꯂꯩ",
+                "mng": "Yes hard"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No, breathing normal",
+                "hi": "नहीं, सामान्य है",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "Normal"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        },
+        {
+          "id": "cough_two_weeks",
+          "text": {
+            "en": "Cough lasting over 2 weeks?",
+            "hi": "2 सप्ताह से अधिक खांसी?",
+            "mni": "ꯆꯌꯣꯜ ꯑꯅꯤꯗꯒꯤ ꯍꯦꯟꯅ ꯈꯣꯛꯄ?",
+            "mng": "Cough over 2 weeks?"
+          },
+          "audio": "welcome_en",
+          "icon": "CalendarMonth",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes (Needs TB Check)",
+                "hi": "हाँ (टीबी जांच जरूरी)",
+                "mni": "ꯍꯣꯏ (TB ꯆꯦꯛ)",
+                "mng": "Yes"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No, less than 2 weeks",
+                "hi": "नहीं, कम समय से",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "No"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": null
+        }
+      ]
+    },
+    "stomach": {
+      "id": "stomach",
+      "questions": [
+        {
+          "id": "stomach_location",
+          "text": {
+            "en": "Where is the stomach pain?",
+            "hi": "पेट में दर्द कहाँ है?",
+            "mni": "ꯄꯨꯛ ꯀꯗꯥꯏꯗ ꯅꯥꯕꯒꯦ?",
+            "mng": "Where stomach hurts?"
+          },
+          "audio": "welcome_en",
+          "icon": "Accessibility",
+          "answerType": "body_picture",
+          "options": [
+            {
+              "id": "upper",
+              "label": {
+                "en": "Upper stomach",
+                "hi": "ऊपरी पेट",
+                "mni": "ꯄꯨꯛ ꯃꯊꯛ",
+                "mng": "Upper"
+              },
+              "icon": "North"
+            },
+            {
+              "id": "lower_right",
+              "label": {
+                "en": "Lower right side",
+                "hi": "निचला दायां हिस्सा",
+                "mni": "ꯌꯦꯠꯊꯪꯕ ꯃꯈꯥ",
+                "mng": "Lower right"
+              },
+              "icon": "SouthEast"
+            },
+            {
+              "id": "navel",
+              "label": {
+                "en": "Around navel",
+                "hi": "नाभि के पास",
+                "mni": "ꯈꯣꯏ ꯃꯅꯥꯛꯇ",
+                "mng": "Around navel"
+              },
+              "icon": "TripOrigin"
+            },
+            {
+              "id": "all_over",
+              "label": {
+                "en": "All over belly",
+                "hi": "पूरे पेट में",
+                "mni": "ꯄꯨꯛ ꯄꯨꯝꯅꯃꯛ",
+                "mng": "All over"
+              },
+              "icon": "AllOut"
+            }
+          ],
+          "redFlagCondition": null
+        },
+        {
+          "id": "stomach_vomit_motions",
+          "text": {
+            "en": "Vomit or loose motions count?",
+            "hi": "उल्टी या दस्त कितनी बार?",
+            "mni": "ꯎꯛꯄ ꯅꯠꯇ꯭ꯔꯒ ꯈꯣꯡ ꯍꯥꯝꯕ ꯀꯌꯥꯔꯛ?",
+            "mng": "Vomit count today?"
+          },
+          "audio": "welcome_en",
+          "icon": "FormatListNumbered",
+          "answerType": "stepper",
+          "options": [],
+          "redFlagCondition": null
+        },
+        {
+          "id": "stomach_blood_stool",
+          "text": {
+            "en": "Black stool or fresh blood?",
+            "hi": "मल में कालापन या खून?",
+            "mni": "ꯈꯣꯡ ꯍꯥꯝꯕꯗ ꯏ ꯌꯥꯎꯕ꯭ꯔꯥ?",
+            "mng": "Blood in stool?"
+          },
+          "audio": "welcome_en",
+          "icon": "Warning",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, blood seen",
+                "hi": "हाँ, खून दिखा",
+                "mni": "ꯍꯣꯏ, ꯏ ꯎꯏ",
+                "mng": "Yes blood"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No blood",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "No"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        }
+      ]
+    },
+    "chest_heart": {
+      "id": "chest_heart",
+      "questions": [
+        {
+          "id": "chest_heavy",
+          "text": {
+            "en": "Crushing heavy weight on chest?",
+            "hi": "छाती पर भारी दबाव या जकड़न?",
+            "mni": "ꯊꯕꯥꯛꯇ ꯌꯥꯝꯅ ꯂꯨꯝꯅ ꯅꯥꯕ꯭ꯔꯥ?",
+            "mng": "Heavy chest pain?"
+          },
+          "audio": "welcome_en",
+          "icon": "Favorite",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, heavy pressure",
+                "hi": "हाँ, भारी जकड़न",
+                "mni": "ꯍꯣꯏ, ꯌꯥꯝꯅ ꯂꯨꯝꯃꯤ",
+                "mng": "Yes heavy"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No heavy pressure",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "No"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        },
+        {
+          "id": "chest_spread",
+          "text": {
+            "en": "Pain spreads to arm or jaw?",
+            "hi": "दर्द बाएं हाथ या जबड़े तक?",
+            "mni": "ꯈꯨꯠ ꯅꯠꯇ꯭ꯔꯒ ꯆꯤꯟꯕꯥꯟꯗ ꯅꯥꯕ ꯌꯧꯕ꯭ꯔꯥ?",
+            "mng": "Pain to arm or jaw?"
+          },
+          "audio": "welcome_en",
+          "icon": "CallMade",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, spreads",
+                "hi": "हाँ, फैल रहा है",
+                "mni": "ꯍꯣꯏ, ꯌꯧꯔꯛꯏ",
+                "mng": "Yes"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No, stays in chest",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "No"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        },
+        {
+          "id": "chest_sweating",
+          "text": {
+            "en": "Cold sweating or gasping for air?",
+            "hi": "ठंडा पसीना या सांस फूलना?",
+            "mni": "ꯑꯏꯡꯕ ꯍꯨꯝꯗꯥꯡ ꯅꯠꯇ꯭ꯔꯒ ꯁ꯭ꯕꯥꯟ ꯑꯋꯥꯕ?",
+            "mng": "Sweating or gasping?"
+          },
+          "audio": "welcome_en",
+          "icon": "WaterDrop",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ",
+                "mni": "ꯍꯣꯏ",
+                "mng": "Hoi"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "Madi"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        }
+      ]
+    },
+    "pregnancy": {
+      "id": "pregnancy",
+      "questions": [
+        {
+          "id": "preg_month",
+          "text": {
+            "en": "Which month of pregnancy?",
+            "hi": "गर्भावस्था का कौन सा महीना?",
+            "mni": "ꯅꯨꯡꯉꯥꯏꯇꯕ ꯀꯌꯥꯁꯨꯕ ꯊꯥꯒꯦ?",
+            "mng": "Which pregnancy month?"
+          },
+          "audio": "welcome_en",
+          "icon": "CalendarMonth",
+          "answerType": "stepper",
+          "options": [],
+          "redFlagCondition": null
+        },
+        {
+          "id": "preg_bleeding",
+          "text": {
+            "en": "Any vaginal bleeding or leakage?",
+            "hi": "कोई खून बहना या पानी छूटना?",
+            "mni": "ꯏ ꯇꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯏꯁꯤꯡ ꯊꯣꯛꯄ?",
+            "mng": "Any bleeding or leakage?"
+          },
+          "audio": "welcome_en",
+          "icon": "Bloodtype",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, bleeding seen",
+                "hi": "हाँ, खून दिखा",
+                "mni": "ꯍꯣꯏ, ꯏ ꯇꯥꯏ",
+                "mng": "Yes bleeding"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No bleeding",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "No"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        },
+        {
+          "id": "preg_baby_moving",
+          "text": {
+            "en": "Is the baby kicking normally?",
+            "hi": "क्या बच्चा ठीक से हिल-डुल रहा है?",
+            "mni": "ꯑꯉꯥꯡ ꯅꯣꯡꯆꯤꯡ ꯍꯣꯠꯄ ꯎꯕ꯭ꯔꯥ?",
+            "mng": "Is baby moving?"
+          },
+          "audio": "welcome_en",
+          "icon": "ChildCare",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, moving fine",
+                "hi": "हाँ, ठीक है",
+                "mni": "ꯍꯣꯏ, ꯐꯩ",
+                "mng": "Yes moving"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No / Stopped moving",
+                "hi": "नहीं, हरकत बंद है",
+                "mni": "ꯅꯠꯇꯦ, ꯍꯣꯠꯇ꯭ꯔꯦ",
+                "mng": "Stopped moving"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "no"
+        },
+        {
+          "id": "preg_swelling_headache",
+          "text": {
+            "en": "Severe headache or face swelling?",
+            "hi": "तेज सिरदर्द या चेहरे पर सूजन?",
+            "mni": "ꯃꯀꯣꯛ ꯌꯥꯝ ꯅꯥꯕ ꯅꯠꯇ꯭ꯔꯒ ꯃꯥꯏ ꯄꯣꯝꯕ?",
+            "mng": "Severe headache or swelling?"
+          },
+          "audio": "welcome_en",
+          "icon": "Warning",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes",
+                "hi": "हाँ",
+                "mni": "ꯍꯣꯏ",
+                "mng": "Hoi"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No",
+                "hi": "नहीं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "Madi"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": "yes"
+        }
+      ]
+    },
+    "generic": {
+      "id": "generic",
+      "questions": [
+        {
+          "id": "gen_onset",
+          "text": {
+            "en": "Did it start suddenly?",
+            "hi": "क्या यह अचानक शुरू हुआ?",
+            "mni": "ꯈꯪꯍꯧꯗꯅ ꯍꯧꯔꯛꯄ꯭ꯔꯥ?",
+            "mng": "Start suddenly?"
+          },
+          "audio": "welcome_en",
+          "icon": "FlashOn",
+          "answerType": "single_choice",
+          "options": [
+            {
+              "id": "sudden",
+              "label": {
+                "en": "Sudden",
+                "hi": "अचानक",
+                "mni": "ꯈꯪꯍꯧꯗꯅ",
+                "mng": "Sudden"
+              },
+              "icon": "FlashOn"
+            },
+            {
+              "id": "slow",
+              "label": {
+                "en": "Slowly over days",
+                "hi": "धीरे-धीरे",
+                "mni": "ꯇꯞꯅ ꯇꯞꯅ",
+                "mng": "Slowly"
+              },
+              "icon": "HourglassEmpty"
+            }
+          ],
+          "redFlagCondition": null
+        },
+        {
+          "id": "gen_work_ability",
+          "text": {
+            "en": "Stops you from working?",
+            "hi": "क्या रोज़मर्रा काम रुक गया?",
+            "mni": "ꯊꯕꯛ ꯁꯨꯕ ꯊꯤꯡꯂꯤꯕ꯭ꯔꯥ?",
+            "mng": "Stops from work?"
+          },
+          "audio": "welcome_en",
+          "icon": "PanTool",
+          "answerType": "yes_no",
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes, bedridden",
+                "hi": "हाँ, बिस्तर पर हैं",
+                "mni": "ꯍꯣꯏ, ꯊꯕꯛ ꯉꯝꯗ꯭ꯔꯦ",
+                "mng": "Yes stops"
+              },
+              "icon": "Check"
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No, can manage",
+                "hi": "नहीं, कर पा रहे हैं",
+                "mni": "ꯅꯠꯇꯦ",
+                "mng": "Can manage"
+              },
+              "icon": "Close"
+            }
+          ],
+          "redFlagCondition": null
+        }
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">HealthPulse Manipur</string>
+    <string name="select_language_title">Choose Your Language</string>
+    <string name="select_language_subtitle">Tap speaker to hear audio, then tap your language to begin</string>
+    <string name="btn_continue">Continue</string>
+    <string name="listen_preview">Listen</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="lang_meitei">ꯃꯤꯇꯩꯂꯣꯟ (Manipuri)</string>
+    <string name="lang_maring">Maring Naga</string>
+    <string name="portal_patient">Patient Portal</string>
+    <string name="portal_doctor">Doctor Portal</string>
+    <string name="tile_symptom_check">Symptom Check</string>
+    <string name="tile_talk_doctor">Talk to Doctor</string>
+    <string name="tile_emergency">Emergency 108</string>
+    <string name="tile_facilities">Nearby Health Centres</string>
+    <string name="tile_medicine">Medicine Reminders</string>
+    <string name="tile_mch">Mother &amp; Child</string>
+    <string name="tile_records">My Records</string>
+    <string name="tile_schemes">Health Schemes (PM-JAY / CMHT)</string>
+    <string name="tile_tips">Health Tips</string>
+    <string name="voice_prompt">Tap and speak your health problem</string>
+    <string name="guidance_disclaimer">Clinical Guidance, Not a Medical Diagnosis. For emergencies, contact your ASHA worker or call 108.</string>
+</resources>

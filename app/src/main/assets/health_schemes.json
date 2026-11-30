@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "schemes": [
+    {
+      "version": 1,
+      "id": "cmht",
+      "name": "Chief Minister-gi Hakshelgi Tengbang (CMHT)",
+      "shortName": "CMHT",
+      "summary": "Manipur state health assurance scheme providing cashless hospital treatment up to 5 lakh rupees per eligible family per year at government hospitals and empanelled hospitals.",
+      "coverage": "Cashless hospitalisation cover up to 5 lakh rupees per family per year on a floater basis for secondary and tertiary care. Confirm the current limit, covered procedures and empanelled hospitals on the official portal before treatment.",
+      "eligibilityCriteria": [
+        "Bona fide citizens of Manipur enrolled under CMHT.",
+        "AAY card holders, widows, persons with disabilities and newly identified poor families verified by the Deputy Commissioner.",
+        "ASHA workers, Anganwadi workers and helpers, Ima Market women vendors, local media persons and newspaper hawkers.",
+        "Final eligibility is decided under the Government of Manipur scheme guidelines; ask your ASHA worker or the enrolment counter to check your record."
+      ],
+      "requiredDocuments": [
+        "Aadhaar number and a copy of the Aadhaar card with consent.",
+        "Identity proof such as voter ID, PAN card, driving licence, ration card, passport or another government ID.",
+        "Eligibility proof such as AAY card, disability certificate, widow certificate, Deputy Commissioner certificate or the relevant membership letter."
+      ],
+      "howToApplySteps": [
+        "Check whether your name appears on the village-wise eligible beneficiary list with your ASHA worker.",
+        "Visit the enrolment counter at your district hospital, RIMS, JNIMS or another notified enrolment site.",
+        "Carry your Aadhaar, identity proof and the eligibility proof that applies to you.",
+        "Complete enrolment and collect the CMHT health card with its unique family identification number.",
+        "Show the card at an empanelled hospital help desk for cashless treatment, and call the toll-free helpline if your record is not accepted."
+      ],
+      "endDate": null,
+      "endDateLabel": "Ongoing / no announced end date",
+      "officialWebsiteUrl": "https://cmhtmanipur.gov.in/",
+      "helpline": "1800 103 2015",
+      "sourceName": "Government of Manipur CMHT portal",
+      "sourceUrl": "https://cmhtmanipur.gov.in/",
+      "lastVerifiedAt": "2026-11",
+      "regionTags": ["Manipur", "India"]
+    },
+    {
+      "version": 1,
+      "id": "pmjay",
+      "name": "Ayushman Bharat PM-JAY",
+      "shortName": "PM-JAY",
+      "summary": "National health assurance scheme providing annual hospital cover for secondary and tertiary care, usable at empanelled public and private hospitals across India.",
+      "coverage": "Up to 5 lakh rupees per family per year for secondary and tertiary hospitalisation at empanelled public or private hospitals nationwide. There is no advance enrolment for the original PM-JAY entitlement; eligibility is checked against the beneficiary database.",
+      "eligibilityCriteria": [
+        "Families identified as eligible under Ayushman Bharat PM-JAY guidelines.",
+        "Senior citizens aged 70 or above are covered under the Vay Vandana top-up regardless of economic status, subject to current National Health Authority rules.",
+        "Check your family's status with your ASHA worker, an empanelled hospital help desk or the official beneficiary portal before planning treatment."
+      ],
+      "requiredDocuments": [
+        "Aadhaar card or another accepted identity proof.",
+        "Ration card or family identity document if requested.",
+        "Any document requested to confirm your beneficiary record or to complete Aadhaar e-KYC."
+      ],
+      "howToApplySteps": [
+        "Check whether your family is listed on the official beneficiary search or with your ASHA worker or hospital help desk.",
+        "If eligible, get your Ayushman card issued or verified at an empanelled hospital, Common Service Centre or through the official portal.",
+        "Carry the card and your identity documents when you go to hospital.",
+        "Show the card at an empanelled public or private hospital for cashless treatment.",
+        "Call the toll-free call centre if your name, family record or card status needs correction."
+      ],
+      "endDate": null,
+      "endDateLabel": "Ongoing / no announced end date",
+      "officialWebsiteUrl": "https://nha.gov.in/PM-JAY",
+      "helpline": "14555",
+      "sourceName": "National Health Authority, Government of India",
+      "sourceUrl": "https://nha.gov.in/PM-JAY",
+      "lastVerifiedAt": "2026-11",
+      "regionTags": ["India", "Nationwide"]
+    },
+    {
+      "version": 1,
+      "id": "jssk",
+      "name": "Janani Shishu Suraksha Karyakram (JSSK)",
+      "shortName": "JSSK",
+      "summary": "Maternity and newborn initiative providing free institutional delivery and newborn care services at government health facilities.",
+      "coverage": "Free normal or C-section delivery, free drugs and consumables, free diagnostics, free diet during the facility stay, free blood where required, exemption from user charges, and free transport from home to the facility, between facilities on referral and back home.",
+      "eligibilityCriteria": [
+        "Pregnant women who deliver at government health facilities such as a PHC, CHC, district hospital or medical college hospital.",
+        "Sick newborns and infants up to one year of age accessing public health institutions for treatment.",
+        "Ask the facility staff which JSSK entitlements are available for your delivery or newborn care."
+      ],
+      "requiredDocuments": [
+        "Any pregnancy registration or antenatal care card you already have.",
+        "Identity proof if the facility asks for it at registration.",
+        "Any additional document the facility lists for delivery or newborn registration."
+      ],
+      "howToApplySteps": [
+        "Register your pregnancy at the nearest government PHC, CHC or hospital.",
+        "Tell the facility staff that you are seeking JSSK services for delivery and newborn care.",
+        "Ask the facility to arrange free transport for travel to the facility, referral travel and the return journey when needed.",
+        "Before paying any charge, ask the help desk whether the service is covered under JSSK at that facility.",
+        "Keep your delivery and discharge papers for your records."
+      ],
+      "endDate": null,
+      "endDateLabel": "Ongoing / no announced end date",
+      "officialWebsiteUrl": "https://www.nhm.gov.in/index4.php?lang=1&level=0&lid=171&linkid=150",
+      "helpline": null,
+      "sourceName": "National Health Mission, Ministry of Health and Family Welfare, Government of India",
+      "sourceUrl": "https://www.nhm.gov.in/index4.php?lang=1&level=0&lid=171&linkid=150",
+      "lastVerifiedAt": "2026-11",
+      "regionTags": ["India", "Nationwide"]
+    }
+  ]
+}

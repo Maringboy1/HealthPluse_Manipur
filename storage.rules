@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function activeAdmin() {
+      return signedIn() &&
+        firestore.get(/databases/(default)/documents/admin_users/$(request.auth.uid)).data.active == true;
+    }
+
+    function validVoiceUpload() {
+      return request.resource.size > 0 &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('audio/.*');
+    }
+
+    function sharedCaseExists(caseId) {
+      return firestore.exists(/databases/(default)/documents/shared_cases/$(caseId));
+    }
+
+    function sharedCaseData(caseId) {
+      return firestore.get(/databases/(default)/documents/shared_cases/$(caseId)).data;
+    }
+
+    function caseDoctorApproved(caseId) {
+      return sharedCaseData(caseId).doctorId == request.auth.uid &&
+        firestore.exists(/databases/(default)/documents/doctors/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/doctors/$(request.auth.uid)).data.verificationStatus == 'APPROVED';
+    }
+
+    function caseAshaApproved(caseId) {
+      return sharedCaseData(caseId).ashaId == request.auth.uid &&
+        firestore.exists(/databases/(default)/documents/asha_workers/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/asha_workers/$(request.auth.uid)).data.verificationStatus == 'APPROVED';
+    }
+
+    function canReadSharedCaseAudio(caseId) {
+      return signedIn() && sharedCaseExists(caseId) && (
+        sharedCaseData(caseId).patientId == request.auth.uid ||
+        (sharedCaseData(caseId).isRevoked == false &&
+          (caseDoctorApproved(caseId) || caseAshaApproved(caseId)))
+      );
+    }
+
+    match /voice-checkin-audio/{patientUid}/{noteId}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == patientUid || activeAdmin());
+      allow create, update: if signedIn() &&
+        request.auth.uid == patientUid &&
+        noteId.size() > 0 &&
+        fileName == 'audio.m4a' &&
+        validVoiceUpload();
+      allow delete: if signedIn() && (request.auth.uid == patientUid || activeAdmin());
+    }
+
+    match /approval-applications/{uid}/profile.jpg {
+      allow read: if signedIn() && (request.auth.uid == uid || activeAdmin());
+      allow create, update: if signedIn() &&
+        request.auth.uid == uid &&
+        request.resource.size <= 2 * 1024 * 1024 &&
+        request.resource.contentType == 'image/jpeg';
+      allow delete: if signedIn() && (request.auth.uid == uid || activeAdmin());
+    }
+
+    match /daily-checkin-audio/{patientUid}/{checkInId}/{fileName} {
+      allow read, delete: if signedIn() && (request.auth.uid == patientUid || activeAdmin());
+      allow create, update: if signedIn() &&
+        request.auth.uid == patientUid &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('audio/.*');
+    }
+
+    match /shared-case-audio/{patientUid}/{caseId}/{kind}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == patientUid || canReadSharedCaseAudio(caseId));
+      allow create, update: if signedIn() &&
+        request.resource.size <= 10 * 1024 * 1024 &&
+        request.resource.contentType.matches('audio/.*') &&
+        ((kind == 'patient' && request.auth.uid == patientUid) ||
+         (kind.matches('checkin-.*') && request.auth.uid == patientUid) ||
+         (kind == 'prescription' && sharedCaseExists(caseId) && sharedCaseData(caseId).isRevoked == false &&
+          sharedCaseData(caseId).patientId == patientUid &&
+          (caseDoctorApproved(caseId) || caseAshaApproved(caseId))));
+      allow delete: if signedIn() &&
+        (request.auth.uid == patientUid || activeAdmin() ||
+         (sharedCaseExists(caseId) && sharedCaseData(caseId).patientId == request.auth.uid));
+    }
+  }
+}

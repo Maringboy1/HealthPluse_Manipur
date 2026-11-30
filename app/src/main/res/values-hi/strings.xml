@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">हेल्थपल्स मणिपुर</string>
+    <string name="select_language_title">अपनी भाषा चुनें</string>
+    <string name="select_language_subtitle">आवाज़ सुनने के लिए स्पीकर दबाएं, फिर जारी रखने के लिए अपनी भाषा चुनें</string>
+    <string name="btn_continue">आगे बढ़ें</string>
+    <string name="listen_preview">सुनें</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="lang_meitei">ꯃꯤꯇꯩꯂꯣꯟ (Manipuri)</string>
+    <string name="lang_maring">Maring Naga</string>
+    <string name="portal_patient">मरीज पोर्टल (Patient)</string>
+    <string name="portal_doctor">डॉक्टर पोर्टल (Doctor)</string>
+    <string name="tile_symptom_check">लक्षण जांच (Symptom Check)</string>
+    <string name="tile_talk_doctor">डॉक्टर से बात करें</string>
+    <string name="tile_emergency">आपातकालीन 108 (Emergency)</string>
+    <string name="tile_facilities">नजदीकी स्वास्थ्य केंद्र (PHC/Hospital)</string>
+    <string name="tile_medicine">दवा याद दिलाना (Medicine)</string>
+    <string name="tile_mch">माँ और बच्चा (Mother &amp; Child)</string>
+    <string name="tile_records">स्वास्थ्य रिकॉर्ड</string>
+    <string name="tile_schemes">सरकारी योजनाएं (PM-JAY / CMHT)</string>
+    <string name="tile_tips">स्वास्थ्य सुझाव</string>
+    <string name="voice_prompt">माइक दबाएं और अपनी बीमारी बोलें</string>
+    <string name="guidance_disclaimer">यह केवल प्राथमिक स्वास्थ्य मार्गदर्शन है, अंतिम डॉक्टरी जांच नहीं। गंभीर स्थिति में तुरंत 108 डायल करें।</string>
+</resources>
+

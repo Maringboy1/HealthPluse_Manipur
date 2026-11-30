@@ -1,0 +1,206 @@
+{
+  "version": 8,
+  "name": "HealthPulse Manipur native map",
+  "glyphs": "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
+  "sources": {
+    "carto-light": {
+      "type": "raster",
+      "tiles": [
+        "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+        "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+        "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+        "https://d.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap contributors · © CARTO"
+    },
+    "satellite": {
+      "type": "raster",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+      ],
+      "tileSize": 256,
+      "attribution": "Imagery © Esri and contributors"
+    },
+    "manipur-state": {
+      "type": "geojson",
+      "data": "asset://manipur_state.geojson"
+    },
+    "manipur-districts": {
+      "type": "geojson",
+      "data": "asset://manipur_districts.geojson"
+    },
+    "manipur-outside-mask": {
+      "type": "geojson",
+      "data": "asset://manipur_outside_mask.geojson"
+    },
+    "facilities": {
+      "type": "geojson",
+      "data": { "type": "FeatureCollection", "features": [] },
+      "cluster": true,
+      "clusterMaxZoom": 10,
+      "clusterRadius": 48
+    },
+    "route": {
+      "type": "geojson",
+      "data": { "type": "FeatureCollection", "features": [] }
+    },
+    "user-location": {
+      "type": "geojson",
+      "data": { "type": "FeatureCollection", "features": [] }
+    },
+    "dropped-pin": {
+      "type": "geojson",
+      "data": { "type": "FeatureCollection", "features": [] }
+    }
+  },
+  "layers": [
+    { "id": "background", "type": "background", "paint": { "background-color": "#0a0e14" } },
+    { "id": "carto-light-layer", "type": "raster", "source": "carto-light", "paint": { "raster-opacity": 0.96 } },
+    { "id": "satellite-layer", "type": "raster", "source": "satellite", "layout": { "visibility": "none" }, "paint": { "raster-opacity": 1 } },
+    { "id": "manipur-outside-fill", "type": "fill", "source": "manipur-outside-mask", "paint": { "fill-color": "#0a0e14", "fill-opacity": 1 } },
+    { "id": "state-fill", "type": "fill", "source": "manipur-state", "paint": { "fill-color": "#0e7c6b", "fill-opacity": 0.03 } },
+    { "id": "district-fill", "type": "fill", "source": "manipur-districts", "paint": { "fill-color": "#0e7c6b", "fill-opacity": 0.02 } },
+    { "id": "district-highlight-fill", "type": "fill", "source": "manipur-districts", "filter": ["==", ["coalesce", ["get", "dtname"], ["get", "District"]], "__none__"], "paint": { "fill-color": "#38bdf8", "fill-opacity": 0.22 } },
+    { "id": "district-base-line", "type": "line", "source": "manipur-districts", "paint": { "line-color": "#54819a", "line-width": 1.05, "line-opacity": 0.72 } },
+    { "id": "district-highlight-halo", "type": "line", "source": "manipur-districts", "filter": ["==", ["coalesce", ["get", "dtname"], ["get", "District"]], "__none__"], "paint": { "line-color": "#38bdf8", "line-width": 10, "line-blur": 7, "line-opacity": 0.42 } },
+    { "id": "district-highlight-line", "type": "line", "source": "manipur-districts", "filter": ["==", ["coalesce", ["get", "dtname"], ["get", "District"]], "__none__"], "paint": { "line-color": "#facc15", "line-width": 3.2, "line-opacity": 1 } },
+    {
+      "id": "district-labels",
+      "type": "symbol",
+      "source": "manipur-districts",
+      "minzoom": 6.4,
+      "maxzoom": 12,
+      "layout": {
+        "text-field": ["coalesce", ["get", "dtname"], ["get", "District"]],
+        "text-font": ["Open Sans Regular"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 6, 9, 10, 12],
+        "text-allow-overlap": false
+      },
+      "paint": {
+        "text-color": "#29465c",
+        "text-halo-color": "#f4f8fc",
+        "text-halo-width": 1.4
+      }
+    },
+    { "id": "manipur-outside-fill-top", "type": "fill", "source": "manipur-outside-mask", "paint": { "fill-color": "#0a0e14", "fill-opacity": 1 } },
+    { "id": "state-line", "type": "line", "source": "manipur-state", "paint": { "line-color": "#0284c7", "line-width": 3, "line-opacity": 1 } },
+    { "id": "route-casing", "type": "line", "source": "route", "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.92 } },
+    { "id": "route-line", "type": "line", "source": "route", "layout": { "line-cap": "round", "line-join": "round" }, "paint": { "line-color": "#0e7c6b", "line-width": 4.5 } },
+    {
+      "id": "facility-emergency-halo",
+      "type": "circle",
+      "source": "facilities",
+      "filter": ["all", ["!", ["has", "point_count"]], ["==", ["get", "emergency"], true]],
+      "paint": { "circle-radius": 16, "circle-color": "#f2b705", "circle-opacity": 0.28 }
+    },
+    {
+      "id": "facility-selected-halo",
+      "type": "circle",
+      "source": "facilities",
+      "filter": ["all", ["!", ["has", "point_count"]], ["==", ["get", "selected"], true]],
+      "paint": { "circle-radius": 15, "circle-color": "#f2b705", "circle-opacity": 0.42, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff" }
+    },
+    {
+      "id": "facility-clusters",
+      "type": "circle",
+      "source": "facilities",
+      "filter": ["has", "point_count"],
+      "paint": {
+        "circle-radius": ["step", ["get", "point_count"], 16, 5, 20, 12, 25],
+        "circle-color": ["step", ["get", "point_count"], "#0e7c6b", 5, "#0a6b5d", 12, "#075e54"],
+        "circle-opacity": 0.94,
+        "circle-stroke-width": 2,
+        "circle-stroke-color": "#ffffff"
+      }
+    },
+    {
+      "id": "facility-cluster-count",
+      "type": "symbol",
+      "source": "facilities",
+      "filter": ["has", "point_count"],
+      "layout": {
+        "text-field": ["get", "point_count_abbreviated"],
+        "text-font": ["Open Sans Bold"],
+        "text-size": 12,
+        "text-allow-overlap": true
+      },
+      "paint": { "text-color": "#ffffff" }
+    },
+    {
+      "id": "facility-points",
+      "type": "symbol",
+      "source": "facilities",
+      "filter": ["!", ["has", "point_count"]],
+      "layout": {
+        "icon-image": "facility-pin",
+        "icon-size": ["case", ["==", ["get", "selected"], true], 1.15, 0.95],
+        "icon-anchor": "bottom",
+        "icon-allow-overlap": true,
+        "text-field": ["get", "name"],
+        "text-font": ["Open Sans Regular"],
+        "text-size": 12,
+        "text-offset": [0, 0.35],
+        "text-anchor": "top",
+        "text-max-width": 12,
+        "text-optional": true
+      },
+      "paint": {
+        "icon-opacity": 0.98,
+        "text-color": "#18342f",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "user-accuracy",
+      "type": "circle",
+      "source": "user-location",
+      "paint": {
+        "circle-radius": ["coalesce", ["get", "accuracyRadius"], 20],
+        "circle-color": "#2f7cf6",
+        "circle-opacity": 0.12,
+        "circle-stroke-color": "#4aa3ff",
+        "circle-stroke-opacity": 0.22,
+        "circle-stroke-width": 1
+      }
+    },
+    {
+      "id": "user-location-glow",
+      "type": "circle",
+      "source": "user-location",
+      "paint": {
+        "circle-radius": 18,
+        "circle-color": "#4aa3ff",
+        "circle-opacity": 0.24
+      }
+    },
+    {
+      "id": "user-location-point",
+      "type": "symbol",
+      "source": "user-location",
+      "layout": {
+        "icon-image": "user-pin",
+        "icon-size": 0.92,
+        "icon-anchor": "bottom",
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      },
+      "paint": {
+        "icon-opacity": 1
+      }
+    },
+    {
+      "id": "dropped-pin-halo",
+      "type": "circle",
+      "source": "dropped-pin",
+      "paint": { "circle-radius": 16, "circle-color": "#f2b705", "circle-opacity": 0.4 }
+    },
+    {
+      "id": "dropped-pin-point",
+      "type": "circle",
+      "source": "dropped-pin",
+      "paint": { "circle-radius": 7, "circle-color": "#b26a00", "circle-stroke-width": 2, "circle-stroke-color": "#ffffff" }
+    }
+  ]
+}

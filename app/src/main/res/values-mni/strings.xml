@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">ꯍꯦꯜꯊꯄꯜꯁ ꯃꯅꯤꯄꯨꯔ (HealthPulse)</string>
+    <string name="select_language_title">ꯂꯣꯟ ꯈꯟꯕꯤꯌꯨ (Choose Language)</string>
+    <string name="select_language_subtitle">ꯈꯣꯟꯖꯦꯜ ꯇꯥꯅꯕ ꯁ꯭ꯄꯤꯀꯔ ꯅꯝꯕꯤꯌꯨ, ꯃꯗꯨꯒꯤ ꯃꯇꯨꯡꯗ ꯂꯣꯟ ꯈꯟꯕꯤꯌꯨ</string>
+    <string name="btn_continue">ꯃꯈꯥ ꯇꯥꯅꯥ ꯆꯠꯊꯕꯤꯌꯨ</string>
+    <string name="listen_preview">ꯇꯥꯕꯤꯌꯨ</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="lang_meitei">ꯃꯤꯇꯩꯂꯣꯟ (Manipuri)</string>
+    <string name="lang_maring">Maring Naga</string>
+    <string name="portal_patient">ꯑꯅꯥꯕꯒꯤ ꯄꯣꯔꯇꯦꯜ (Patient)</string>
+    <string name="portal_doctor">ꯗꯣꯛꯇꯔꯒꯤ ꯄꯣꯔꯇꯦꯜ (Doctor)</string>
+    <string name="tile_symptom_check">ꯍꯛꯆꯥꯡꯒꯤ ꯈꯨꯗꯝ ꯌꯦꯡꯕ (Symptoms)</string>
+    <string name="tile_talk_doctor">ꯗꯣꯛꯇꯔꯒ ꯋꯥꯔꯤ ꯁꯥꯅꯕ</string>
+    <string name="tile_emergency">ꯈꯨꯗꯣꯡꯊꯤꯕꯒꯤ ꯱꯰꯸ (Emergency)</string>
+    <string name="tile_facilities">ꯅꯛꯅꯕ ꯍꯣꯁꯄꯤꯇꯥꯜ/PHC</string>
+    <string name="tile_medicine">ꯍꯤꯗꯥꯛ ꯊꯛꯄ ꯅꯤꯡꯁꯤꯡꯍꯟꯕ</string>
+    <string name="tile_mch">ꯃꯃꯥ ꯑꯃꯁꯨꯡ ꯑꯉꯥꯡ (Mother &amp; Child)</string>
+    <string name="tile_records">ꯍꯛꯁꯦꯜꯒꯤ ꯔꯦꯀꯣꯔꯗ</string>
+    <string name="tile_schemes">ꯁꯔꯀꯥꯔꯒꯤ ꯊꯧꯔꯥꯡ (CMHT / PM-JAY)</string>
+    <string name="tile_tips">ꯍꯛꯁꯦꯜꯒꯤ ꯄꯥꯎꯇꯥꯛ</string>
+    <string name="voice_prompt">ꯃꯥꯏꯛ ꯅꯝꯕꯤꯌꯨ ꯑꯃꯁꯨꯡ ꯑꯅꯥꯕ ꯐꯣꯡꯗꯣꯛꯄꯤꯌꯨ</string>
+    <string name="guidance_disclaimer">ꯃꯁꯤ ꯑꯍꯥꯟꯕ ꯄꯥꯎꯇꯥꯛꯅꯤ, ꯑꯔꯣꯏꯕ ꯗꯣꯛꯇꯔ ꯆꯦꯛꯑꯞ ꯅꯠꯇꯦ। ꯈꯨꯗꯣꯡꯊꯤꯕ ꯊꯣꯛꯂꯕꯗꯤ ꯱꯰꯸ ꯀꯧꯕꯤꯌꯨ।</string>
+</resources>
+

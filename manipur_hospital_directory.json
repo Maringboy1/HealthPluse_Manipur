@@ -1,0 +1,4679 @@
+{
+  "dataset_name": "Manipur Hospital and Health Facility Directory",
+  "dataset_version": "1.0.0",
+  "generated_on": "2026-11-28",
+  "state": "Manipur",
+  "country": "India",
+  "coordinate_system": "WGS84 decimal degrees (latitude, longitude)",
+  "summary": {
+    "private_facilities_from_2025_26_registration_table": 70,
+    "additional_private_entries_from_district_or_pmjay_directories": 4,
+    "public_facilities_included": 53,
+    "total_facility_records": 127,
+    "records_with_published_coordinates": 44,
+    "records_without_verified_coordinates": 83,
+    "note": "This file is a deeply sourced working directory, not a legally certified live register of every currently operating health unit in Manipur. It includes all 70 private inpatient hospitals/clinics named in the 2025-26 H&FW report, plus named public referral facilities and selected CHC/PHC/UPHC/AAM records found in current government directories and coordinate inventories. The State has many additional PHCs, sub-centres and Ayushman Arogya Mandirs not individually expanded into this file."
+  },
+  "field_definitions": {
+    "bed_capacity": "Reported number of beds. For private facilities this is transcribed from the 2025-26 H&FW report. Government entries may show available beds in the official state table, while a note may separately mention sanctioned/nominal capacity. null means not verified.",
+    "location.latitude": "Latitude in WGS84 decimal degrees. null means no sufficiently grounded facility-level coordinate was found.",
+    "location.longitude": "Longitude in WGS84 decimal degrees. null means no sufficiently grounded facility-level coordinate was found.",
+    "location.coordinate_status": "source_published means a report or map source published a facility coordinate; not_verified means do not render a map pin until independently geocoded and field-checked.",
+    "specialties": "Only specialties explicitly supported by a facility name or a source are included. Empty arrays do not mean the hospital lacks those services.",
+    "known_services": "Only services specifically stated by a source are included. Missing services must not be interpreted as unavailable.",
+    "scheme_listing.ab_pmjay_state_directory": "true only when the facility was visible in the State Health Agency PM-JAY directory consulted; null means not verified from that directory, not confirmed ineligible."
+  },
+  "data_sources": {
+    "hfw_admin_2025_26": {
+      "title": "Department of Health and Family Welfare, Government of Manipur — Annual Administrative Report 2025–26",
+      "url": "https://assembly.mn.gov.in/user/pages/files/administrative-reports/AA%20Report%20H%20%26%20FW%202025-26.pdf",
+      "publisher": "Government of Manipur",
+      "published_or_reporting_period": "2025-26; facility inventory and bed counts as reported in the state administrative report",
+      "used_for": [
+        "70 private registered hospitals/clinics and bed capacities",
+        "government hospital and health-centre counts",
+        "addresses of private facilities",
+        "government medical college and special hospital context"
+      ]
+    },
+    "pmjay_state_directory": {
+      "title": "State Health Agency Manipur — AB-PMJAY State Empanelled Hospitals",
+      "url": "https://shamanipur.mn.gov.in/Static/StateEmpanelledHosp",
+      "publisher": "Government of Manipur / State Health Agency",
+      "published_or_reporting_period": "Live directory accessed 2026-11-28",
+      "used_for": [
+        "listed public/private PM-JAY hospitals",
+        "facility type and limited specialties",
+        "addresses"
+      ]
+    },
+    "nmhs_coordinate_study": {
+      "title": "National Mission on Himalayan Studies — Final Technical Report: Trip Patterns and its Implications on Intermediate Public Transport Services in Imphal, India (2022)",
+      "url": "https://nmhs.org.in/w/pdf/Progress_Reports/FTR/FTR_R/80.NMHS_FTR_Dr.S.Padma.pdf",
+      "publisher": "National Mission on Himalayan Studies; study by CSIR-Central Road Research Institute",
+      "published_or_reporting_period": "Study completed 2023; coordinates from its health-facility inventory",
+      "used_for": [
+        "published latitude/longitude of selected Imphal hospitals and government health centres"
+      ]
+    },
+    "manireda_govt_buildings_2025": {
+      "title": "Manipur Renewable Energy Development Agency — Government building inventory / tender document",
+      "url": "https://manireda.mn.gov.in/wp-content/uploads/2025/02/TENDER_DOCUMENT_Manipur_Govt-Building_compressed.pdf",
+      "publisher": "Government of Manipur",
+      "published_or_reporting_period": "2025",
+      "used_for": [
+        "coordinates of Ningshingkhul/Jiribam, Bishnupur and Chandel district hospital sites"
+      ]
+    },
+    "darpan_chandel_hospital": {
+      "title": "Government of Manipur DARPAN — Upgradation of District Hospital Chandel",
+      "url": "https://www.darpanmanipur.in/project/report/6333",
+      "publisher": "Planning Department, Government of Manipur",
+      "published_or_reporting_period": "Project geo-location updated 2021",
+      "used_for": [
+        "coordinate of District Hospital Chandel"
+      ]
+    },
+    "darpan_senapati_hospital": {
+      "title": "Government project record — Trauma Care Centre, District Hospital Senapati",
+      "url": "https://www.ppmonitor.in/project/report/3663",
+      "publisher": "Government of Manipur project monitoring system",
+      "published_or_reporting_period": "Project geo-location updated 2020",
+      "used_for": [
+        "coordinate of District Hospital Senapati"
+      ]
+    },
+    "district_thoubal": {
+      "title": "Thoubal District Government — Health / Thoubal District Hospital",
+      "url": "https://thoubal.nic.in/health/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "Thoubal District Hospital address, bed capacity, coordinates and listed facilities"
+      ]
+    },
+    "district_tamenglong": {
+      "title": "District Hospital Tamenglong — Hospital Profile",
+      "url": "https://dhtml.nic.in/profile.html",
+      "publisher": "District Hospital Tamenglong / Government of Manipur",
+      "published_or_reporting_period": "Accessed 2026-11-28; profile site copyright 2020",
+      "used_for": [
+        "Tamenglong District Hospital address, coordinates, bed capacity and contact"
+      ]
+    },
+    "district_ukhrul_osm": {
+      "title": "Ukhrul District Hospital — OpenStreetMap-derived Mapcarta listing",
+      "url": "https://mapcarta.com/N7095155806",
+      "publisher": "Mapcarta (OpenStreetMap/Wikidata-derived)",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "approximate mapped location of Ukhrul District Hospital; confirm before emergency routing"
+      ]
+    },
+    "district_jiribam": {
+      "title": "Jiribam District Government — Health Department / Government Hospitals",
+      "url": "https://jiribam.nic.in/health/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "Jiribam District Hospital identity and address; facility classification/history"
+      ]
+    },
+    "district_imphal_east": {
+      "title": "Imphal East District Government — Health and Hospitals directory",
+      "url": "https://imphaleast.nic.in/public-utility-category/hospitals/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Page last updated 2026-10-16",
+      "used_for": [
+        "JNIMS and local private hospital addresses and telephone numbers"
+      ]
+    },
+    "district_imphal_west": {
+      "title": "Imphal West District Government — Hospitals directory",
+      "url": "https://imphalwest.nic.in/public-utility-category/hospitals/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Page last updated 2026-10-20",
+      "used_for": [
+        "Imphal West hospital and CHC addresses, phone numbers and emails"
+      ]
+    },
+    "district_churachandpur": {
+      "title": "Churachandpur District Government — Hospitals directory",
+      "url": "https://churachandpur.nic.in/public-utility-category/hospitals/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "District Hospital Churachandpur and private hospital addresses and phone numbers"
+      ]
+    },
+    "district_senapati": {
+      "title": "Senapati District Government — Hospitals directory",
+      "url": "https://senapati.nic.in/public-utility-category/hospitals/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "Senapati hospital/PHC listings"
+      ]
+    },
+    "rims_official": {
+      "title": "Regional Institute of Medical Sciences — Hospital",
+      "url": "https://rims.edu.in/rimsman/hospital/",
+      "publisher": "Regional Institute of Medical Sciences, Ministry of Health and Family Welfare, Government of India",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "RIMS address, phone and bed strength"
+      ]
+    },
+    "jnims_official": {
+      "title": "Imphal East District Government — JNIMS health profile",
+      "url": "https://imphaleast.nic.in/health/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Accessed 2026-11-28",
+      "used_for": [
+        "JNIMS ownership, address, beds and department count"
+      ]
+    },
+    "noney_district_health": {
+      "title": "Noney District Government — Health facilities",
+      "url": "https://noney.nic.in/health/",
+      "publisher": "District Administration, Government of Manipur",
+      "published_or_reporting_period": "Page last updated 2024-04-12",
+      "used_for": [
+        "Noney district CHC/PHC names and locations"
+      ]
+    }
+  },
+  "facilities": [
+    {
+      "id": "manipur-institute-of-medical-sciences-hospital-mimsh",
+      "name": "Manipur Institute of Medical Sciences Hospital (MIMSH)",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Ningthoukhong, Kha Leikai, Bishnupur District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "saiyon-healthcare-research-institute-pvt-ltd",
+      "name": "Saiyon Healthcare & Research Institute Pvt. Ltd.",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Nambol Makha Koireng Road, Bishnupur District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "lainingthou-charitable-hospital-and-research-centre",
+      "name": "Lainingthou Charitable Hospital and Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Nambol Bazar, Bishnupur District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 6,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "national-charitable-hospital",
+      "name": "National Charitable Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Moirang Lamkhai, CC Pur Parking, Moirang, Bishnupur District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "grace-nursing-home",
+      "name": "Grace Nursing Home",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "nursing_home",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Zion Veng, Ngathal Road, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "lamka-nursing-home",
+      "name": "Lamka Nursing Home",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "nursing_home",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "IB Road, Hiangtam Lamka, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "nazareth-hospital",
+      "name": "Nazareth Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Opposite Churachandpur College, Hill Town, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "peoples-health-foundation",
+      "name": "Peoples Health Foundation",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Gangpimual, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "samaritan-nursing-home",
+      "name": "Samaritan Nursing Home",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "nursing_home",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Bijang, Electric Veng, Tuibong, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 15,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "sielmat-christian-hospital",
+      "name": "Sielmat Christian Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sielmat, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "ideal-nursing-home",
+      "name": "Ideal Nursing Home",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "nursing_home",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "S. Canan Veng, Tuibong, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "hauzel-diagnostics",
+      "name": "Hauzel Diagnostics",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "diagnostic_centre",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Hiangtam Lamka, Tipaimukh Road, Churachandpur, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 22,
+      "specialties": [],
+      "known_services": [
+        "diagnostic_services"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "sialbu-medical-centre",
+      "name": "Sialbu Medical Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "medical_centre",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sialbu Village, Sungdoh Sub-Division, Churachandpur District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "aadarsh-hospital-and-research-institute",
+      "name": "Aadarsh Hospital and Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Konung Mamang, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "acme-fertility-health-care-centre",
+      "name": "ACME Fertility & Health Care Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Hiyang Hiyen Leirak, Palace Compound, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.8040283,
+        "longitude": 93.951256,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 25,
+      "specialties": [
+        "fertility",
+        "reproductive_health"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "advanced-speciality-hospital-research-institute",
+      "name": "Advanced Speciality Hospital & Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Palace Compound, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.798073,
+        "longitude": 93.946273,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 40,
+      "specialties": [
+        "multispecialty"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_east",
+        "pmjay_state_directory",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "city-hospital-research-centre",
+      "name": "City Hospital & Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khonang Ani Karak, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.825528,
+        "longitude": 93.944285,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 50,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "horizon-research-centre",
+      "name": "Horizon & Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Porompat near JNIMS, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.81313,
+        "longitude": 93.959327,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "kripadashini-advanced-hospital-research-institute",
+      "name": "Kripadashini Advanced Hospital & Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Palace Compound, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "public-hospital-research-institute",
+      "name": "Public Hospital & Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Hatta Minuthong, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "babina-hospital",
+      "name": "Babina Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Block B, Sajiwa Jail Road, Khabeisoi, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 200,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "catholic-medical-centre",
+      "name": "Catholic Medical Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Koirengei, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.883354,
+        "longitude": 93.920499,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 150,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_east",
+        "pmjay_state_directory",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "little-clinic",
+      "name": "Little Clinic",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "clinic",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Nagaram D Block, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.827342,
+        "longitude": 93.95059,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "shaibo-hospital",
+      "name": "Shaibo Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Chaithabi Leirak, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.830355,
+        "longitude": 93.969877,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "baba-modi-irabot-memorial-clinic",
+      "name": "Baba Modi & Irabot Memorial Clinic",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "clinic",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khurai Soibam Leikai, Meri Leirak, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 6,
+      "specialties": [],
+      "known_services": [
+        "general_outpatient",
+        "minor_ailment_inpatient"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "the-biren-hospital",
+      "name": "The Biren Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Chingarel, Biren Complex, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "cancer-treatment-services-hyderabad-pvt-ltd-at-babina-specialty-hospital-america",
+      "name": "Cancer Treatment Services Hyderabad Pvt. Ltd. at Babina Specialty Hospital (American Oncology Institute)",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sajiwa Jail Road, Khabeisoi, Imphal East District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 96,
+      "specialties": [
+        "medical_oncology",
+        "radiation_oncology",
+        "cancer_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "karkinos-healthcare-north-east-private-limited",
+      "name": "Karkinos Healthcare North East Private Limited",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "JNIMS Campus, Porompat, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 25,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "rajmoni-hospital-and-research-institute",
+      "name": "Rajmoni Hospital and Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khurai Ahongei Leirak, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "mangal-life-care",
+      "name": "Mangal Life Care",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Minuthong, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.814485,
+        "longitude": 93.947678,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 27,
+      "specialties": [
+        "general_medicine",
+        "general_surgery"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "shija-hospital-and-research-institute",
+      "name": "Shija Hospital and Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Health City, Langol, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.836065,
+        "longitude": 93.913903,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 250,
+      "specialties": [
+        "multispecialty"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "angel-children-hospital-vaccination-centre",
+      "name": "Angel Children Hospital & Vaccination Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "children_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Uripok Achom Leikai, Imphal West District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 28,
+      "specialties": [
+        "paediatrics",
+        "vaccination"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "asian-hospital-research-institute",
+      "name": "Asian Hospital & Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kwakeithel, Imphal West, Manipur",
+      "pincode": "795001",
+      "location": {
+        "latitude": 24.788086,
+        "longitude": 93.922238,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 40,
+      "specialties": [
+        "multispecialty"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": "7005770223",
+        "email": "asian.hospital.imphal@gmail.com"
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_west",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "care-and-cure-hospital",
+      "name": "Care And Cure Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Lamphel Sanakeithel, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.825233,
+        "longitude": 93.931818,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "hill-side-charitable-hospital-research-centre",
+      "name": "Hill Side Charitable Hospital & Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Thangmeiband, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.827172,
+        "longitude": 93.932745,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 15,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": "8974379191",
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_west",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "iboyaima-hospital-and-research-centre",
+      "name": "Iboyaima Hospital and Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Singjamei, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.784456,
+        "longitude": 93.938521,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": "9436209000",
+        "email": "iboyaimahospital@gmail.com"
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_west",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "irengbam-thamcha-devi-nursing-health-care-research-institute",
+      "name": "Irengbam Thamcha Devi Nursing & Health Care Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "nursing_home",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Uripok Khoisnam Leikai, Uripok, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.806847,
+        "longitude": 93.928527,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "langol-view-hospital-research-institute",
+      "name": "Langol View Hospital & Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Lamphelpat, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 50,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "maipakpi-maternity-and-child-hospital",
+      "name": "Maipakpi Maternity and Child Hospital",
+      "aliases": [
+        "Maipakpi Maternity & Child Hospital"
+      ],
+      "ownership": "private",
+      "facility_type": "maternity_and_child_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "North AOC, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.81511,
+        "longitude": 93.94241,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 44,
+      "specialties": [
+        "maternity",
+        "child_health"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "mother-care-children-hospital-and-research-centre-pvt-ltd",
+      "name": "Mother Care Children Hospital and Research Centre Pvt. Ltd.",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "children_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sagolband Moirang Leirak, Ward No. 7, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.803628,
+        "longitude": 93.92658,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 100,
+      "specialties": [
+        "paediatrics"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "raj-medicity",
+      "name": "Raj Medicity",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "North A.O.C., Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.815898,
+        "longitude": 93.943808,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 150,
+      "specialties": [
+        "multispecialty"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "subha-hospital",
+      "name": "Subha Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kombirei Keithel, RIMS South Gate, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.812812,
+        "longitude": 93.924805,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "ragini-memorial-charitable-clinic",
+      "name": "Ragini Memorial Charitable Clinic",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "clinic",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Wangoi Bazar, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "chamber-of-commerce-medical-care-research-center",
+      "name": "Chamber of Commerce Medical Care Research Center",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Thangal Bazar, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": "chamberhospitalimphal@gmail.com"
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "imphal-hospital-and-research-centre",
+      "name": "Imphal Hospital and Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "RIMS Road, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.812472,
+        "longitude": 93.929157,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": "6009292113",
+        "email": "imphalhospitalrmo@gmail.com"
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_west",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "sky-hospital-research-center",
+      "name": "Sky Hospital & Research Center",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "RIMS Road, Lalambung Makhong, Thangmeiband, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.81296,
+        "longitude": 93.928037,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 100,
+      "specialties": [
+        "multispecialty"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "cloud-paediatrics",
+      "name": "Cloud Paediatrics",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "paediatric_clinic",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Singjamei Thokchom Leikai, Lairembi Lampak, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 8,
+      "specialties": [
+        "paediatrics"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "imphal-heart-institute",
+      "name": "Imphal Heart Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sagolband Moirang Leirak Machin, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.803632,
+        "longitude": 93.926588,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 30,
+      "specialties": [
+        "cardiology",
+        "cardiac_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": "7085363845",
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "district_imphal_west",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "shija-foundation",
+      "name": "Shija Foundation",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "healthcare_facility",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Langol, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "babita-physiotherapy-clinic-rehabilitation-centre",
+      "name": "Babita Physiotherapy Clinic & Rehabilitation Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "rehabilitation_clinic",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Keishampat Leimajam Leikai, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 15,
+      "specialties": [
+        "physiotherapy",
+        "rehabilitation"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "sunshine-clinic",
+      "name": "Sunshine Clinic",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "clinic",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sangaiprou Mamang Leikai, Imphal West District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 8,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "iland-hospital",
+      "name": "Iland Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Canchipur Langthabal, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "trevi-hospital-and-research-institute",
+      "name": "Trevi Hospital and Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Langol Laimanai, Meitei Langol, Imphal West District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 54,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "khomdon-medical-centre",
+      "name": "Khomdon Medical Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "medical_centre",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "RIMS Road, Near Nityananda Mandir, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 8,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "institute-of-liver-and-digestive-sciences",
+      "name": "Institute of Liver and Digestive Sciences",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kwakeithel Heinoukhongnembi, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 103,
+      "specialties": [
+        "hepatology",
+        "gastroenterology",
+        "digestive_diseases"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "sas-hospital",
+      "name": "SAS Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Mayang Imphal Bazar, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "kangpokpi-christian-hospital",
+      "name": "Kangpokpi Christian Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Kangpokpi",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kangpokpi District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 40,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "letpao-health-care-centre",
+      "name": "Letpao Health Care Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "medical_centre",
+      "district": "Kangpokpi",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Motbung, Kangpokpi District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "ema-hospital-kakching",
+      "name": "EMA Hospital Kakching",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Kakching",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kakching Ningthou Leikai, LIC Road, Kakching, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "jivan-hospital",
+      "name": "Jivan Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "multispecialty_hospital",
+      "district": "Kakching",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kakching, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 50,
+      "specialties": [
+        "multispecialty"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "blath-clinic",
+      "name": "Blath Clinic",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "clinic",
+      "district": "Senapati",
+      "state": "Manipur",
+      "country": "India",
+      "address": "House No. 90, Rikhumai Taphou, Senapati, Manipur 795106",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 20,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "getwell-healthcare-and-diagnostic-centre",
+      "name": "Getwell Healthcare and Diagnostic Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "diagnostic_centre",
+      "district": "Senapati",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Christian Colony, Senapati Headquarters, Senapati, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 25,
+      "specialties": [],
+      "known_services": [
+        "diagnostic_services"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "amina-hospital",
+      "name": "Amina Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Thoubal Khunou, Thoubal, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "noor-hospital-and-research-institute",
+      "name": "Noor Hospital and Research Institute",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Lilong Khunou, Thoubal, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 35,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "piima-health-care",
+      "name": "PIIMA Health Care",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "medical_centre",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Thoubal Melaground, Thoubal, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 15,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "sur-hospital",
+      "name": "SUR Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khangabok, Thoubal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 25,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "swiss-clinic",
+      "name": "Swiss Clinic",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "clinic",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Wangjing Lamding Bazar, Thoubal, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "j-j-hospital",
+      "name": "J.J. Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Nepra Company, Thoubal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 10,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "comprehensive-health-services-and-research-centre",
+      "name": "Comprehensive Health Services and Research Centre",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "medical_centre",
+      "district": "Ukhrul",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Hamleikhong, Ukhrul Headquarters, Ukhrul, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 14,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "leishiphung-christian-hospital",
+      "name": "Leishiphung Christian Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Ukhrul",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Phungrei, Meizailung, Ukhrul, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 30,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Bed count is the figure in the Government of Manipur 2025-26 registered private facility table; confirm current operational status and capacity directly with the provider."
+    },
+    {
+      "id": "christian-hospital",
+      "name": "Christian Hospital",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Dewlahland, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.823662,
+        "longitude": 93.945403,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory",
+        "district_imphal_east",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Listed in a current district or State Health Agency directory, but not found in the 70-facility private registration table published in the 2025-26 H&FW report. Verify registration and current operating status."
+    },
+    {
+      "id": "lamjingba-hospital-medical-research-institute-pvt-ltd",
+      "name": "Lamjingba Hospital & Medical Research Institute Pvt. Ltd.",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Uripok Bachaspati Leikai, near RIMS South Gate, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed in a current district or State Health Agency directory, but not found in the 70-facility private registration table published in the 2025-26 H&FW report. Verify registration and current operating status."
+    },
+    {
+      "id": "yaima-eye-hospital-and-research-centre-pvt-ltd",
+      "name": "Yaima Eye Hospital and Research Centre Pvt. Ltd.",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khagempalli Pankha, Huidrom Leikai, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "ophthalmology"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed in a current district or State Health Agency directory, but not found in the 70-facility private registration table published in the 2025-26 H&FW report. Verify registration and current operating status."
+    },
+    {
+      "id": "gastrocare",
+      "name": "Gastrocare",
+      "aliases": [],
+      "ownership": "private",
+      "facility_type": "specialty_clinic",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kwakeithel Thokchom Leikai, Imphal West, Manipur 795004",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "gastroenterology"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": false
+      },
+      "source_ids": [
+        "district_imphal_west"
+      ],
+      "notes": "Listed in a current district or State Health Agency directory, but not found in the 70-facility private registration table published in the 2025-26 H&FW report. Verify registration and current operating status."
+    },
+    {
+      "id": "regional-institute-of-medical-sciences-rims",
+      "name": "Regional Institute of Medical Sciences (RIMS)",
+      "aliases": [],
+      "ownership": "central_government",
+      "facility_type": "medical_college_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Administrative Block, RIMS, Lamphelpat, Imphal West, Manipur 795004",
+      "pincode": "795004",
+      "location": {
+        "latitude": 24.815673,
+        "longitude": 93.925212,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 1176,
+      "specialties": [
+        "tertiary_care",
+        "medical_college",
+        "multispecialty"
+      ],
+      "known_services": [
+        "OPD",
+        "inpatient care",
+        "general ward",
+        "paying ward",
+        "diagnostic investigations"
+      ],
+      "contact": {
+        "phone": "0385-2414629 ext. 111",
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "rims_official",
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Official RIMS hospital page reports 1,176 total beds; its current page gives address and hospital contact."
+    },
+    {
+      "id": "jawaharlal-nehru-institute-of-medical-sciences-jnims",
+      "name": "Jawaharlal Nehru Institute of Medical Sciences (JNIMS)",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "government_medical_college_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Porompat, Imphal East, Manipur 795004",
+      "pincode": "795004",
+      "location": {
+        "latitude": 24.81272,
+        "longitude": 93.959238,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 576,
+      "specialties": [
+        "tertiary_care",
+        "medical_college",
+        "multispecialty"
+      ],
+      "known_services": [
+        "22 departments"
+      ],
+      "contact": {
+        "phone": "0385-2450385",
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "jnims_official",
+        "district_imphal_east",
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "District government page reports 576 beds and 22 departments; bed count may differ from later administrative-report figures."
+    },
+    {
+      "id": "churachandpur-medical-college-and-hospital-cmc",
+      "name": "Churachandpur Medical College and Hospital (CMC)",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "government_medical_college_hospital",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Hiangtam Lamka, I.B. Road, Churachandpur, Manipur 795128",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 330,
+      "specialties": [
+        "medical_college",
+        "tertiary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "The 2025-26 state bed table shows 330 medical-college beds for Churachandpur. Confirm the hospital bed total and current service roster."
+    },
+    {
+      "id": "district-hospital-bishnupur",
+      "name": "District Hospital Bishnupur",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Tengkhal Khunou / Moirang Mairembam Leikai, Bishnupur District, Manipur 795126",
+      "pincode": "795126",
+      "location": {
+        "latitude": 24.6321,
+        "longitude": 93.7623,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "manireda_govt_buildings_2025",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 143,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "district referral care"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "manireda_govt_buildings_2025"
+      ],
+      "notes": "The state bed table reports 143 district-hospital beds; PM-JAY directory places it at Moirang Mairembam Leikai, opposite Moirang College."
+    },
+    {
+      "id": "district-hospital-chandel",
+      "name": "District Hospital Chandel",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Chandel",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Chandel, Manipur 795127",
+      "pincode": "795127",
+      "location": {
+        "latitude": 24.31554,
+        "longitude": 93.9847165,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "darpan_chandel_hospital",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 79,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "district referral care"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "darpan_chandel_hospital"
+      ],
+      "notes": "State bed table reports 79 district-hospital beds. The DARPAN project record describes an upgradation to 100 beds; do not substitute the project target for the reported available bed count."
+    },
+    {
+      "id": "district-hospital-churachandpur",
+      "name": "District Hospital Churachandpur",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "I.B. Road, Hiangtam Lamka, Churachandpur, Manipur 795128",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "district referral care"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory",
+        "district_churachandpur"
+      ],
+      "notes": "The 2025-26 state infrastructure table records a medical college in Churachandpur and no separate district hospital beds; this name appears in the PM-JAY and district directories. Confirm current administrative status and bed count."
+    },
+    {
+      "id": "district-hospital-senapati",
+      "name": "District Hospital Senapati",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Senapati",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Senapati / Tadubi area, Senapati District, Manipur 795106",
+      "pincode": null,
+      "location": {
+        "latitude": 25.2854726,
+        "longitude": 94.0301452,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "darpan_senapati_hospital",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 115,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "district referral care",
+        "trauma care centre"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "district_senapati",
+        "darpan_senapati_hospital"
+      ],
+      "notes": "The state bed table reports 115 district-hospital beds. Official pages vary between Senapati HQ and Tadubi in their location descriptions; verify exact public-facing campus address before publishing navigation."
+    },
+    {
+      "id": "district-hospital-tamenglong",
+      "name": "District Hospital Tamenglong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Tamenglong",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Duigailong Village, Tamenglong, Manipur 795141",
+      "pincode": "795141",
+      "location": {
+        "latitude": 24.97505,
+        "longitude": 93.4969,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "district_tamenglong",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 73,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "district referral care"
+      ],
+      "contact": {
+        "phone": "9436018078 / 8119851411",
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "district_tamenglong"
+      ],
+      "notes": "District Hospital profile gives 100-bed capacity; state 2025-26 bed table reports 73 beds available. These figures describe different measures."
+    },
+    {
+      "id": "thoubal-district-hospital",
+      "name": "Thoubal District Hospital",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khangabok, near Basu Ground, Thoubal, Manipur 795138",
+      "pincode": "795138",
+      "location": {
+        "latitude": 24.6247222,
+        "longitude": 94.0125,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "district_thoubal",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 123,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "blood bank",
+        "operation theatre",
+        "OPD",
+        "emergency service",
+        "X-ray",
+        "ECG",
+        "ultrasound",
+        "diagnostic services"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "district_thoubal"
+      ],
+      "notes": "State bed table reports 123 beds; district website describes a 100-bed hospital and lists services. This discrepancy should be checked with the hospital."
+    },
+    {
+      "id": "ukhrul-district-hospital",
+      "name": "Ukhrul District Hospital",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "district_hospital",
+      "district": "Ukhrul",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Ukhrul Central, Ukhrul, Manipur 795142",
+      "pincode": "795142",
+      "location": {
+        "latitude": 25.09815,
+        "longitude": 94.36518,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "district_ukhrul_osm",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 50,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "district referral care"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "hfw_admin_2025_26",
+        "pmjay_state_directory",
+        "district_ukhrul_osm"
+      ],
+      "notes": "State 2025-26 bed table reports 50 beds. Coordinates are from an OpenStreetMap-derived listing, not an official hospital source."
+    },
+    {
+      "id": "district-hospital-jiribam",
+      "name": "District Hospital Jiribam",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "government_hospital",
+      "district": "Jiribam",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Ningshingkhul, Jiribam, Manipur 795116",
+      "pincode": "795116",
+      "location": {
+        "latitude": 24.4646,
+        "longitude": 93.0822,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "manireda_govt_buildings_2025",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "secondary_care"
+      ],
+      "known_services": [
+        "district referral care"
+      ],
+      "contact": {
+        "phone": "8415817700",
+        "email": "dhsjbm@gmail.com"
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "district_jiribam",
+        "manireda_govt_buildings_2025",
+        "pmjay_state_directory"
+      ],
+      "notes": "Jiribam district website calls this a District Hospital; the 2025-26 state infrastructure table does not record a district-hospital bed allocation for Jiribam. Confirm current classification/capacity."
+    },
+    {
+      "id": "sub-district-hospital-sugnu",
+      "name": "Sub-District Hospital Sugnu",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "sub_district_hospital",
+      "district": "Kakching",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Mamang Leikai, Ward No. 6, Sugnu, Kakching District, Manipur 795101",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "secondary_care",
+        "multispecialty"
+      ],
+      "known_services": [
+        "sub-district referral care"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": null
+    },
+    {
+      "id": "state-tb-hospital-keirao-wangkhem",
+      "name": "State TB Hospital, Keirao Wangkhem",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "specialty_government_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Keirao Wangkhem, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 60,
+      "specialties": [
+        "tuberculosis",
+        "respiratory_infectious_disease"
+      ],
+      "known_services": [
+        "TB referral and treatment"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "The 2025-26 state bed table reports 60 TB-hospital beds for Imphal East."
+    },
+    {
+      "id": "state-leprosy-hospital-keirao",
+      "name": "State Leprosy Hospital, Keirao",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "specialty_government_hospital",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Keirao, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": 8,
+      "specialties": [
+        "leprosy",
+        "dermatology_infectious_disease"
+      ],
+      "known_services": [
+        "leprosy referral and treatment"
+      ],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "hfw_admin_2025_26"
+      ],
+      "notes": "The 2025-26 state bed table reports 8 leprosy-hospital beds for Imphal East."
+    },
+    {
+      "id": "community-health-centre-moirang",
+      "name": "Community Health Centre Moirang",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "NH 150, Tengkhal Khunou, Bishnupur District, Manipur 795126",
+      "pincode": "795126",
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-nambol",
+      "name": "Community Health Centre Nambol",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Bishnupur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Laitonjam Khori Leikai, Nambol, Bishnupur District, Manipur 795134",
+      "pincode": "795134",
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-chakpikarong",
+      "name": "Community Health Centre Chakpikarong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Chandel",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Chakpikarong, Chandel District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-parbung",
+      "name": "Community Health Centre Parbung",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Pherzawl",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Parbung Village, Pherzawl District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "singhat-primary-health-centre",
+      "name": "Singhat Primary Health Centre",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Churachandpur",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Singngat, Churachandpur District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-sagolmang",
+      "name": "Community Health Centre Sagolmang",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sagolmang, Imphal East District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-wangoi",
+      "name": "Community Health Centre Wangoi",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Wangoi Thounaojam Leikai, opposite Wangoi Water Reservoir, Imphal West, Manipur 795009",
+      "pincode": "795009",
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory",
+        "district_imphal_west"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "uhc-singjamei",
+      "name": "UHC Singjamei",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "urban_health_centre",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Singjamei / Mongsangei, Imphal West, Manipur 795008",
+      "pincode": null,
+      "location": {
+        "latitude": 24.78273,
+        "longitude": 93.937556,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory",
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "sekmai-community-health-centre",
+      "name": "Sekmai Community Health Centre",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Awang Sekmai, Imphal West, Manipur 795136",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-khumbong",
+      "name": "Community Health Centre Khumbong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Khumbong Mamang Leikai, opposite Veterinary Office, Imphal West, Manipur 795113",
+      "pincode": "795113",
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "district_imphal_west"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-awang-sekmai",
+      "name": "Community Health Centre Awang Sekmai",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Awang Sekmai, Imphal West, Manipur 795136",
+      "pincode": "795136",
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "district_imphal_west"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-saikul",
+      "name": "Community Health Centre Saikul",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Kangpokpi",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Saikul, Kangpokpi District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-mao",
+      "name": "Community Health Centre Mao",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Senapati",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Mao, Senapati District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "primary-health-centre-maram",
+      "name": "Primary Health Centre Maram",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Senapati",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Maram, Senapati District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-nungba",
+      "name": "Community Health Centre Nungba",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Tamenglong",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Nungba, Tamenglong District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "moreh-hospital",
+      "name": "Moreh Hospital",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "sub_district_hospital",
+      "district": "Tengnoupal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Moreh Ward No. 3, Tengnoupal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "primary-health-centre-moreh",
+      "name": "Primary Health Centre Moreh",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Tengnoupal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Moreh, Tengnoupal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-haoreibi",
+      "name": "Community Health Centre Haoreibi",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Haoreibi Makha Leikai, Thoubal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "primary-health-centre-lilong",
+      "name": "Primary Health Centre Lilong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Lilong Bazar, Thoubal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-heirok",
+      "name": "Community Health Centre Heirok",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Heirok Part 2, Thoubal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-yairipok",
+      "name": "Community Health Centre Yairipok",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Thoubal",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Yairipok Bazar, Thoubal District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "community-health-centre-kamjong",
+      "name": "Community Health Centre Kamjong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Kamjong",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kamjong, Kamjong District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "kakching-community-health-centre",
+      "name": "Kakching Community Health Centre",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Kakching",
+      "state": "Manipur",
+      "country": "India",
+      "address": "CHC Road, Kakching, Manipur 795103",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "phc-noney",
+      "name": "PHC Noney",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Noney",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Noney-4, Noney District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "noney_district_health"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "phc-haochong",
+      "name": "PHC Haochong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Noney",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Haochong Village, Noney District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "noney_district_health"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "phc-khoupum",
+      "name": "PHC Khoupum",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Noney",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Gaidimjang, Khoupum, Noney District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "noney_district_health"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "chc-nungba",
+      "name": "CHC Nungba",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "CHC",
+      "district": "Noney",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Nungba Bazar, Noney District, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": null,
+        "longitude": null,
+        "coordinate_status": "not_verified",
+        "coordinate_source_id": null,
+        "coordinate_precision": null
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_or_secondary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": true
+      },
+      "source_ids": [
+        "noney_district_health",
+        "pmjay_state_directory"
+      ],
+      "notes": "Listed by the State Health Agency or district administration. Confirm current operational hours, bed availability and exact map pin before relying on it for emergency routing."
+    },
+    {
+      "id": "phc-bashikhong",
+      "name": "PHC Bashikhong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Bashikhong, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.7500283,
+        "longitude": 93.947045,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "uphc-sangaipat",
+      "name": "UPHC Sangaipat",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "UPHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Sangaipat, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.788115,
+        "longitude": 93.951773,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "uphc-konok",
+      "name": "UPHC Konok",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "UPHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Konok, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.75286,
+        "longitude": 93.935438,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "uphc-minuthong",
+      "name": "UPHC Minuthong",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "UPHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Minuthong, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.822672,
+        "longitude": 93.95075,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "uphc-mantripukhri",
+      "name": "UPHC Mantripukhri",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "UPHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Mantripukhri, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.849173,
+        "longitude": 93.93433,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "health-wellness-centre-kairang-meitei",
+      "name": "Health & Wellness Centre Kairang Meitei",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "AAM",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kairang Meitei, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.842953,
+        "longitude": 93.954156,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "ayush",
+        "integrated_healthcare"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "phc-heingang",
+      "name": "PHC Heingang",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Heingang, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.855906,
+        "longitude": 93.953791,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "phc-akampat",
+      "name": "PHC Akampat",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Imphal East",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Akampat, Imphal East, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.774649,
+        "longitude": 93.949004,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "phc-kakwa",
+      "name": "PHC Kakwa",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "PHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kakwa, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.76898,
+        "longitude": 93.937471,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "uphc-kwakeithel",
+      "name": "UPHC Kwakeithel",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "UPHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Kwakeithel, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.790103,
+        "longitude": 93.92583,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "uphc-langol-tarung",
+      "name": "UPHC Langol Tarung",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "UPHC",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Langol Tarung, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.831404,
+        "longitude": 93.933876,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": null,
+      "specialties": [
+        "primary_care"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    },
+    {
+      "id": "50-bedded-integrated-ayush-hospital-lamphelpat",
+      "name": "50-Bedded Integrated AYUSH Hospital, Lamphelpat",
+      "aliases": [],
+      "ownership": "government",
+      "facility_type": "integrated_ayush_hospital",
+      "district": "Imphal West",
+      "state": "Manipur",
+      "country": "India",
+      "address": "Lamphelpat, Imphal West, Manipur",
+      "pincode": null,
+      "location": {
+        "latitude": 24.830857,
+        "longitude": 93.925353,
+        "coordinate_status": "source_published",
+        "coordinate_source_id": "nmhs_coordinate_study",
+        "coordinate_precision": "facility_site_as_published; verify in field before emergency navigation"
+      },
+      "bed_capacity": 50,
+      "specialties": [
+        "ayush",
+        "integrated_healthcare"
+      ],
+      "known_services": [],
+      "contact": {
+        "phone": null,
+        "email": null
+      },
+      "scheme_listing": {
+        "ab_pmjay_state_directory": null
+      },
+      "source_ids": [
+        "nmhs_coordinate_study",
+        "hfw_admin_2025_26"
+      ],
+      "notes": "Published coordinate from a 2022–2023 Imphal-area health-facility inventory. Verify current facility status and coordinates before emergency use."
+    }
+  ],
+  "data_quality_and_safety_notes": [
+    "The 2025-26 H&FW report lists 70 private registered hospitals/clinics and gives 2,539 private-sector beds. This table is the strongest baseline for the 70 private records.",
+    "Some records in the private table are clinics, diagnostic facilities, physiotherapy/rehabilitation centres or medical centres rather than full-service hospitals. Their original facility type has therefore been preserved where apparent.",
+    "The same report records six district hospitals, one sub-district hospital and three medical colleges/hospitals in its 2025-26 infrastructure/beds tables. District and portal sources occasionally use different hospital labels or show renamed/upgraded facilities; notes identify known discrepancies.",
+    "The Jiribam district website calls Ningshingkhul a District Hospital, while the state 2025-26 facility count does not allocate a district-hospital count to Jiribam. Verify its current administrative classification.",
+    "The CMC/Churachandpur entries are not interchangeable: Churachandpur Medical College and Hospital is a government medical-college hospital; a separate District Hospital Churachandpur appears in a district/PM-JAY directory. Confirm whether these refer to separate active campuses.",
+    "Some coordinate references are from 2022–2023 studies. These may have moved or use different facility names. Before enabling emergency navigation, verify every coordinate against the facility, preferably with a recent official GIS/Google Maps field check.",
+    "Do not present unknown coordinates as guessed district-centre coordinates. Null coordinates should remain unpinned or be geocoded and reviewed before publication.",
+    "Bed capacity, specialty coverage, 24-hour emergency status, ambulance, ICU, blood bank, oxygen, surgery, diagnostics, phone numbers and PM-JAY coverage can change. Contact each facility or obtain a dated official facility master before production deployment.",
+    "The file is designed to support filtering by ownership, district, facility_type, specialties and scheme_listing. It is not a substitute for the state Health Department/NHM master facility register."
+  ]
+}
