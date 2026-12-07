@@ -29,7 +29,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.PhotoCamera
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.QrCode
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -76,7 +79,10 @@ fun PatientProfileScreen(
   onAddMember: () -> Unit,
   onSelectMember: (FamilyMember) -> Unit,
   onSignOutMember: (FamilyMember) -> Unit,
+<<<<<<< HEAD
   onOpenHealthCard: () -> Unit = {},
+=======
+>>>>>>> origin/main
   onLogout: () -> Unit,
   onBack: () -> Unit,
   modifier: Modifier = Modifier
@@ -251,6 +257,7 @@ fun PatientProfileScreen(
       borderless = true
     )
 
+<<<<<<< HEAD
     Surface(
       shape = RoundedCornerShape(20.dp),
       color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
@@ -294,6 +301,8 @@ fun PatientProfileScreen(
       }
     }
 
+=======
+>>>>>>> origin/main
     ProfileInfoCard(
       icon = Icons.Default.CreditCard,
       iconTint = MaterialTheme.colorScheme.primary,
@@ -432,12 +441,16 @@ fun PatientProfileScreen(
             modifier = Modifier.weight(1f)
           )
           TextButton(onClick = onAddMember) {
+<<<<<<< HEAD
             coil.compose.AsyncImage(
               model = "file:///android_asset/add_medicine.png",
               contentDescription = null,
               contentScale = androidx.compose.ui.layout.ContentScale.Fit,
               modifier = Modifier.size(16.dp)
             )
+=======
+            Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+>>>>>>> origin/main
             Spacer(modifier = Modifier.width(4.dp))
             Text(
               "Add member",

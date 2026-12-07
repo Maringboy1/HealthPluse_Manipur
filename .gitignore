@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Built application files
 *.apk
 *.aab
@@ -35,3 +36,30 @@ Thumbs.db
 .ai-toolkit/
 # Secrets
 .env
+=======
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build/
+/app/build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+.ai-toolkit/
+.env
+keystore.properties
+functions/node_modules/
+*.jks
+/Admin.apk
+/HealthPulse_Manipur.apk
+/HealthPluse_Manipur.apk
+.vscode/
+>>>>>>> origin/main

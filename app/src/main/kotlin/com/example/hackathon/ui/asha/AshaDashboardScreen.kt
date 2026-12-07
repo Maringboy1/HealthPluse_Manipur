@@ -4,12 +4,18 @@ import com.example.hackathon.ui.theme.AppSpacing
 import com.example.hackathon.ui.theme.LocalHealthColors
 
 import androidx.activity.compose.BackHandler
+<<<<<<< HEAD
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import org.json.JSONArray
 import org.json.JSONObject
+=======
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+>>>>>>> origin/main
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -30,12 +36,18 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.WindowInsets
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -73,7 +85,10 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PregnantWoman
 import androidx.compose.material.icons.filled.Schedule
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.QrCode
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Visibility
@@ -117,7 +132,10 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+<<<<<<< HEAD
 import androidx.compose.runtime.saveable.rememberSaveable
+=======
+>>>>>>> origin/main
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -132,7 +150,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+<<<<<<< HEAD
 import androidx.compose.ui.semantics.Role
+=======
+>>>>>>> origin/main
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -144,7 +165,10 @@ import com.example.hackathon.data.localization.LocaleManager
 import com.example.hackathon.data.model.AlertStatus
 import com.example.hackathon.data.model.AlertType
 import com.example.hackathon.data.model.AshaProfile
+<<<<<<< HEAD
 import com.example.hackathon.ui.admin.ApprovalProfilePhoto
+=======
+>>>>>>> origin/main
 import com.example.hackathon.data.model.CommunityAlert
 import com.example.hackathon.data.model.mch.MchSchedule
 import com.example.hackathon.data.model.mch.MchSnapshot
@@ -155,6 +179,10 @@ import com.example.hackathon.ui.shared.NoticeExpiryField
 import com.example.hackathon.ui.shared.PrescriptionReplySection
 import com.example.hackathon.ui.shared.RoleBottomBar
 import com.example.hackathon.ui.shared.RoleBottomNavItem
+<<<<<<< HEAD
+=======
+import com.example.hackathon.ui.shared.ScreenBackButton
+>>>>>>> origin/main
 import com.example.hackathon.ui.shared.SharedCaseEvidenceSection
 import com.example.hackathon.ui.shared.formatSharedCaseRange
 import com.example.hackathon.ui.patient.PatientAvatarView
@@ -204,6 +232,7 @@ data class AshaVisitLog(
   val bp: String,
   val weight: String,
   val ifaDistributed: Boolean,
+<<<<<<< HEAD
   val dangerSignsChecked: Boolean,
   val pulse: String = "",
   val spo2: String = ""
@@ -348,6 +377,11 @@ private fun saveLocallyAddedPatients(
     .apply()
 }
 
+=======
+  val dangerSignsChecked: Boolean
+)
+
+>>>>>>> origin/main
 private fun formatMchDate(timestamp: Long?): String? =
   timestamp?.let { SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(it)) }
 
@@ -463,7 +497,11 @@ fun AshaDashboardScreen(
   var liveSharedCases by remember { mutableStateOf<List<com.example.hackathon.data.model.SharedCase>>(emptyList()) }
   var sharedMchSnapshot by remember { mutableStateOf(MchSnapshot()) }
   var selectedLiveCase by remember { mutableStateOf<com.example.hackathon.data.model.SharedCase?>(null) }
+<<<<<<< HEAD
   var selectedTab by rememberSaveable { mutableIntStateOf(0) } // 0: Roster, 1: Overdue, 2: Alerts, 3: Log Visit, 4: Area Stats
+=======
+  var selectedTab by remember { mutableIntStateOf(0) } // 0: Roster, 1: Overdue, 2: Alerts, 3: Log Visit, 4: Area Stats
+>>>>>>> origin/main
   var showAshaAccountScreen by remember { mutableStateOf(false) }
   BackHandler(enabled = showAshaAccountScreen) { showAshaAccountScreen = false }
   var ashaProfile by remember { mutableStateOf<AshaProfile?>(null) }
@@ -480,12 +518,15 @@ fun AshaDashboardScreen(
     isAshaProfileLoading = false
   }
 
+<<<<<<< HEAD
   // Keep the top-header avatar in sync with the uploaded profile photo.
   LaunchedEffect(ashaId) {
     if (ashaId.isBlank() || ashaProfile?.photoDocumentId?.isNotBlank() == true) return@LaunchedEffect
     repository.fetchOwnAshaProfile().onSuccess { ashaProfile = it }
   }
 
+=======
+>>>>>>> origin/main
   DisposableEffect(ashaId) {
     if (ashaId.isBlank()) {
       Toast.makeText(context, "ASHA session is unavailable. Sign in again.", Toast.LENGTH_LONG).show()
@@ -512,8 +553,13 @@ fun AshaDashboardScreen(
   }
 
   // Search and Filter State
+<<<<<<< HEAD
   var searchQuery by rememberSaveable { mutableStateOf("") }
   var selectedCategoryFilter by rememberSaveable { mutableStateOf("All") }
+=======
+  var searchQuery by remember { mutableStateOf("") }
+  var selectedCategoryFilter by remember { mutableStateOf("All") }
+>>>>>>> origin/main
 
   // Community Alerts
   val alertsList by CommunityAlertsManager.alerts.collectAsState()
@@ -574,6 +620,7 @@ fun AshaDashboardScreen(
     )
   }
   val mchPatients = buildMchVillagePatients(sharedMchSnapshot, System.currentTimeMillis())
+<<<<<<< HEAD
   val visitOwnerKey = ashaVisitOwnerKey(ashaProfile, ashaName)
   val locallyAddedPatients = remember(visitOwnerKey) {
     mutableStateListOf<VillagePatient>().apply {
@@ -608,6 +655,30 @@ fun AshaDashboardScreen(
   val savedVisitLogs = remember(visitOwnerKey, showVisitLoggedDialog) {
     loadAshaVisitLogs(context, visitOwnerKey)
   }
+=======
+  val locallyAddedPatients = remember { mutableStateListOf<VillagePatient>() }
+  val villagePatients = (sharedCasePatients + mchPatients + locallyAddedPatients).distinctBy { it.id }
+
+  // Register New Patient Form
+  var showRegisterDialog by remember { mutableStateOf(false) }
+  var newPatientName by remember { mutableStateOf("") }
+  var newPatientAge by remember { mutableStateOf("") }
+  var newPatientGender by remember { mutableStateOf("Not specified") }
+  var newPatientCategory by remember { mutableStateOf("Not specified") }
+  var newPatientPhone by remember { mutableStateOf("") }
+  var newPatientAddress by remember { mutableStateOf("") }
+
+  // Visit Logging State
+  var visitPatientName by remember { mutableStateOf("") }
+  var visitBp by remember { mutableStateOf("") }
+  var visitWeight by remember { mutableStateOf("") }
+  var visitPulse by remember { mutableStateOf("") }
+  var visitSpo2 by remember { mutableStateOf("") }
+  var visitIfaDistributed by remember { mutableStateOf(false) }
+  var visitDangerSignsChecked by remember { mutableStateOf(false) }
+  var visitNotes by remember { mutableStateOf("") }
+  var showVisitLoggedDialog by remember { mutableStateOf(false) }
+>>>>>>> origin/main
 
   // Reminder State
   var reminderToastMessage by remember { mutableStateOf<String?>(null) }
@@ -633,6 +704,7 @@ fun AshaDashboardScreen(
     }
   }
 
+<<<<<<< HEAD
   // Debounce the roster search so typing stays smooth on large village lists.
   var debouncedSearchQuery by remember { mutableStateOf("") }
   LaunchedEffect(searchQuery) {
@@ -657,13 +729,33 @@ fun AshaDashboardScreen(
   }
 
   val overdueList = remember(villagePatients) { villagePatients.filter { it.overdueTask != null } }
+=======
+  val filteredPatients = villagePatients.filter { patient ->
+    val matchesCategory = when (selectedCategoryFilter) {
+      "All" -> true
+      "High Risk" -> patient.isHighRisk
+      else -> patient.category.contains(selectedCategoryFilter, ignoreCase = true)
+    }
+    val matchesSearch = searchQuery.isBlank() ||
+      patient.name.contains(searchQuery, ignoreCase = true) ||
+      patient.householdId.contains(searchQuery, ignoreCase = true) ||
+      patient.category.contains(searchQuery, ignoreCase = true) ||
+      patient.address.contains(searchQuery, ignoreCase = true)
+    matchesCategory && matchesSearch
+  }
+
+  val overdueList = villagePatients.filter { it.overdueTask != null }
+>>>>>>> origin/main
 
   Box(
     modifier = modifier.fillMaxSize()
   ) {
     Scaffold(
       modifier = Modifier.fillMaxSize(),
+<<<<<<< HEAD
       contentWindowInsets = WindowInsets(0.dp),
+=======
+>>>>>>> origin/main
       containerColor = MaterialTheme.colorScheme.background,
       topBar = {},
       bottomBar = {}
@@ -691,17 +783,27 @@ fun AshaDashboardScreen(
             // TAB 0: MODERN VILLAGE PATIENT ROSTER
             0 -> {
               LazyColumn(
+<<<<<<< HEAD
                 modifier = Modifier
                   .fillMaxSize()
                   .imePadding(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 96.dp),
+=======
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 96.dp),
+>>>>>>> origin/main
                 verticalArrangement = Arrangement.spacedBy(12.dp)
               ) {
                 item(key = "header") {
                   AshaTopHeader(
                     ashaName = ashaName,
+<<<<<<< HEAD
                     onOpenAccount = { showAshaAccountScreen = true },
                     photoDocumentId = ashaProfile?.photoDocumentId.orEmpty()
+=======
+                    onBack = onBack,
+                    onOpenAccount = { showAshaAccountScreen = true }
+>>>>>>> origin/main
                   )
                 }
 
@@ -999,12 +1101,16 @@ fun AshaDashboardScreen(
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                       ) {
+<<<<<<< HEAD
                         coil.compose.AsyncImage(
                           model = "file:///android_asset/add_medicine.png",
                           contentDescription = null,
                           contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                           modifier = Modifier.size(16.dp)
                         )
+=======
+                        Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp))
+>>>>>>> origin/main
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
                           "Register",
@@ -1046,6 +1152,7 @@ fun AshaDashboardScreen(
                         unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
                       )
                     )
+<<<<<<< HEAD
 
                     Spacer(modifier = Modifier.height(8.dp))
 
@@ -1068,6 +1175,8 @@ fun AshaDashboardScreen(
                         fontSize = 12.5.sp
                       )
                     }
+=======
+>>>>>>> origin/main
                   }
                 }
 
@@ -1485,17 +1594,27 @@ fun AshaDashboardScreen(
             // TAB 1: OVERDUE CASES TRACKER
             1 -> {
               LazyColumn(
+<<<<<<< HEAD
                 modifier = Modifier
                   .fillMaxSize()
                   .imePadding(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 96.dp),
+=======
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 96.dp),
+>>>>>>> origin/main
                 verticalArrangement = Arrangement.spacedBy(12.dp)
               ) {
                 item(key = "overdue_header") {
                   AshaTopHeader(
                     ashaName = ashaName,
+<<<<<<< HEAD
                     onOpenAccount = { showAshaAccountScreen = true },
                     photoDocumentId = ashaProfile?.photoDocumentId.orEmpty()
+=======
+                    onBack = onBack,
+                    onOpenAccount = { showAshaAccountScreen = true }
+>>>>>>> origin/main
                   )
                 }
 
@@ -1654,17 +1773,27 @@ fun AshaDashboardScreen(
             // TAB 2: VOICE-FIRST COMMUNITY ALERTS
             2 -> {
               LazyColumn(
+<<<<<<< HEAD
                 modifier = Modifier
                   .fillMaxSize()
                   .imePadding(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 96.dp),
+=======
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 96.dp),
+>>>>>>> origin/main
                 verticalArrangement = Arrangement.spacedBy(12.dp)
               ) {
                 item(key = "alerts_header") {
                   AshaTopHeader(
                     ashaName = ashaName,
+<<<<<<< HEAD
                     onOpenAccount = { showAshaAccountScreen = true },
                     photoDocumentId = ashaProfile?.photoDocumentId.orEmpty()
+=======
+                    onBack = onBack,
+                    onOpenAccount = { showAshaAccountScreen = true }
+>>>>>>> origin/main
                   )
                 }
 
@@ -1879,6 +2008,7 @@ fun AshaDashboardScreen(
                 modifier = Modifier
                   .fillMaxSize()
                   .verticalScroll(rememberScrollState())
+<<<<<<< HEAD
                   .imePadding()
                   .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp)
               ) {
@@ -1899,6 +2029,18 @@ fun AshaDashboardScreen(
                   fontSize = 11.5.sp,
                   color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+=======
+                  .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp)
+              ) {
+                AshaTopHeader(
+                  ashaName = ashaName,
+                  onBack = onBack,
+                    onOpenAccount = { showAshaAccountScreen = true }
+                )
+
+                Text("Log Home Visit (Draft Only)", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface)
+                Text("Draft observations and vitals in this session. Nothing is saved or sent in this build.", fontFamily = ModernDisplayFontFamily, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+>>>>>>> origin/main
 
                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -2033,6 +2175,7 @@ fun AshaDashboardScreen(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Button(
+<<<<<<< HEAD
                       onClick = {
                         if (visitPatientName.isBlank()) {
                           Toast.makeText(context, "Select or enter a patient before saving the visit.", Toast.LENGTH_SHORT).show()
@@ -2054,13 +2197,20 @@ fun AshaDashboardScreen(
                           showVisitLoggedDialog = true
                         }
                       },
+=======
+                      onClick = { showVisitLoggedDialog = true },
+>>>>>>> origin/main
                       colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
                       modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp),
                       shape = RoundedCornerShape(12.dp)
                     ) {
+<<<<<<< HEAD
                       Text("Save Visit Log", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+=======
+                      Text("Review Visit Draft", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+>>>>>>> origin/main
                     }
                   }
                 }
@@ -2074,12 +2224,21 @@ fun AshaDashboardScreen(
                 modifier = Modifier
                   .fillMaxSize()
                   .verticalScroll(rememberScrollState())
+<<<<<<< HEAD
                   .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp)
               ) {
                 AshaTopHeader(
                   ashaName = ashaName,
                     onOpenAccount = { showAshaAccountScreen = true },
                     photoDocumentId = ashaProfile?.photoDocumentId.orEmpty()
+=======
+                  .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp)
+              ) {
+                AshaTopHeader(
+                  ashaName = ashaName,
+                  onBack = onBack,
+                    onOpenAccount = { showAshaAccountScreen = true }
+>>>>>>> origin/main
                 )
 
                 Text("Area Health Surveillance & Stats", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface)
@@ -2566,7 +2725,10 @@ fun AshaDashboardScreen(
         selectedColor = MaterialTheme.colorScheme.secondary,
         indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
         badgeColor = MaterialTheme.colorScheme.error,
+<<<<<<< HEAD
         floating = true,
+=======
+>>>>>>> origin/main
         modifier = Modifier
           .align(Alignment.BottomCenter)
           .fillMaxWidth()
@@ -2818,6 +2980,7 @@ fun AshaDashboardScreen(
   if (showRegisterDialog) {
     AlertDialog(
       onDismissRequest = { showRegisterDialog = false },
+<<<<<<< HEAD
       properties = DialogProperties(decorFitsSystemWindows = false),
       title = { Text("Register Village Patient", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold) },
       text = {
@@ -2828,6 +2991,11 @@ fun AshaDashboardScreen(
             .verticalScroll(rememberScrollState()),
           verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+=======
+      title = { Text("Register Village Patient", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold) },
+      text = {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+>>>>>>> origin/main
           OutlinedTextField(
             shape = RoundedCornerShape(16.dp),
             value = newPatientName,
@@ -2890,12 +3058,15 @@ fun AshaDashboardScreen(
                   isHighRisk = false
                 )
               )
+<<<<<<< HEAD
               saveLocallyAddedPatients(context, visitOwnerKey, locallyAddedPatients.toList())
               newPatientName = ""
               newPatientAge = ""
               newPatientGender = ""
               newPatientPhone = ""
               newPatientAddress = ""
+=======
+>>>>>>> origin/main
             }
             showRegisterDialog = false
           },
@@ -2910,14 +3081,18 @@ fun AshaDashboardScreen(
     )
   }
 
+<<<<<<< HEAD
   if (showHealthCardScan) {
     com.example.hackathon.ui.shared.HealthCardScanDialog(onDismiss = { showHealthCardScan = false })
   }
 
+=======
+>>>>>>> origin/main
   // Dialog: Visit Logged Confirmation
   if (showVisitLoggedDialog) {
     AlertDialog(
       onDismissRequest = { showVisitLoggedDialog = false },
+<<<<<<< HEAD
       icon = {
         Icon(
           Icons.Default.CheckCircle,
@@ -2932,6 +3107,12 @@ fun AshaDashboardScreen(
           "The home visit for $lastSavedVisitName was saved on this device. " +
             "$savedVisitCount visit${if (savedVisitCount == 1) "" else "s"} " +
             "now stored for this ASHA account.",
+=======
+      title = { Text("Visit Draft — Not Saved", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold) },
+      text = {
+        Text(
+          "Details for $visitPatientName are prepared in this session only. This build does not save the visit or send it to a health centre.",
+>>>>>>> origin/main
           fontFamily = ModernDisplayFontFamily
         )
       },
@@ -2940,7 +3121,11 @@ fun AshaDashboardScreen(
           onClick = { showVisitLoggedDialog = false },
           colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
         ) {
+<<<<<<< HEAD
           Text("Done", fontFamily = ModernDisplayFontFamily)
+=======
+          Text("OK", fontFamily = ModernDisplayFontFamily)
+>>>>>>> origin/main
         }
       }
     )
@@ -3006,8 +3191,13 @@ fun AshaDashboardScreen(
 fun AshaTopHeader(
   ashaName: String,
   onOpenAccount: () -> Unit,
+<<<<<<< HEAD
   modifier: Modifier = Modifier,
   photoDocumentId: String = ""
+=======
+  onBack: () -> Unit,
+  modifier: Modifier = Modifier
+>>>>>>> origin/main
 ) {
   Row(
     modifier = modifier
@@ -3016,20 +3206,41 @@ fun AshaTopHeader(
     horizontalArrangement = Arrangement.SpaceBetween,
     verticalAlignment = Alignment.CenterVertically
   ) {
+<<<<<<< HEAD
     // Left: Circular role ASHA badge + Name (Clickable -> onOpenAccount)
+=======
+    ScreenBackButton(
+      onBack = onBack,
+      contentDescription = "Back"
+    )
+    Spacer(modifier = Modifier.width(6.dp))
+    // Left: Circular role ASHA badge + Name + Sub-Centre (Clickable -> onOpenAccount)
+>>>>>>> origin/main
     Row(
       verticalAlignment = Alignment.CenterVertically,
       modifier = Modifier
         .weight(1f, fill = false)
+<<<<<<< HEAD
         .clip(RoundedCornerShape(14.dp))
         .clickable(onClickLabel = "Open ASHA account") { onOpenAccount() }
         .padding(vertical = 2.dp, horizontal = 2.dp)
     ) {
       Box(
+=======
+        .clip(RoundedCornerShape(12.dp))
+        .clickable { onOpenAccount() }
+        .padding(vertical = 2.dp, horizontal = 2.dp)
+    ) {
+      Image(
+        painter = painterResource(R.drawable.asha_worker),
+        contentDescription = "ASHA Badge",
+        contentScale = ContentScale.Crop,
+>>>>>>> origin/main
         modifier = Modifier
           .size(44.dp)
           .clip(CircleShape)
           .border(1.5.dp, MaterialTheme.colorScheme.secondary, CircleShape)
+<<<<<<< HEAD
       ) {
         ApprovalProfilePhoto(
           photoDocumentId = photoDocumentId,
@@ -3059,6 +3270,19 @@ fun AshaTopHeader(
           overflow = TextOverflow.Ellipsis
         )
       }
+=======
+      )
+      Spacer(modifier = Modifier.width(10.dp))
+      Text(
+        text = ashaName,
+        fontFamily = ModernDisplayFontFamily,
+        fontWeight = FontWeight.Bold,
+        fontSize = 15.sp,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
+>>>>>>> origin/main
     }
 
     // Right: ASHA View pill + Modern Theme Toggle Button on exact same horizontal line

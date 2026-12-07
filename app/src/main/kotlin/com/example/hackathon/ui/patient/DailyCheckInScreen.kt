@@ -104,6 +104,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import com.example.hackathon.ui.shared.SpeakerGifButton
+<<<<<<< HEAD
+=======
+import androidx.compose.material3.LinearProgressIndicator
+>>>>>>> origin/main
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -1602,6 +1606,7 @@ fun DailyCheckInScreen(
   val lastProblem = lastProblemId?.let { symptomId ->
     problemTiles.firstOrNull { it.id == symptomId }?.defaultLabel
   }
+<<<<<<< HEAD
   val adaptiveQuestionProgress = if (adaptiveQuestions.isEmpty()) {
     1f
   } else {
@@ -1622,6 +1627,13 @@ fun DailyCheckInScreen(
       CheckInStep.TRIAGE_RESULT,
       CheckInStep.NOTES_OPTIONAL,
       CheckInStep.SUMMARY_CONFIRM -> 1f
+=======
+  val bpAccent = if (bpStep in 1..7) LocalHealthColors.current.danger else MaterialTheme.colorScheme.primary
+  val checkInProgress by animateFloatAsState(
+    targetValue = when (currentStep) {
+      CheckInStep.BLOOD_PRESSURE_STROKE ->
+        (1f + (bpStep + 2).coerceAtMost(11) / 11f) / CheckInStep.entries.size
+>>>>>>> origin/main
 
       else -> (currentStep.ordinal + 1).toFloat() / CheckInStep.entries.size
     },
@@ -1679,6 +1691,16 @@ fun DailyCheckInScreen(
               maxLines = 1,
               overflow = TextOverflow.Ellipsis
             )
+<<<<<<< HEAD
+=======
+            Text(
+              text = "HealthPulse",
+              fontFamily = ModernDisplayFontFamily,
+              fontSize = 11.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+>>>>>>> origin/main
           }
 
           Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1834,6 +1856,52 @@ fun DailyCheckInScreen(
                 .padding(16.dp),
               verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
+<<<<<<< HEAD
+=======
+              Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+              ) {
+                Column(
+                  modifier = Modifier.padding(16.dp),
+                  verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                  Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                      Icons.Default.Mic,
+                      contentDescription = null,
+                      tint = MaterialTheme.colorScheme.primary,
+                      modifier = Modifier.size(22.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                      Text(
+                        text = "Just want to speak?",
+                        fontFamily = ModernDisplayFontFamily,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                      )
+                      Text(
+                        text = "Record a voice note without answering the questions.",
+                        fontSize = 11.5.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                      )
+                    }
+                  }
+                  Button(
+                    onClick = { voiceFirstMode = true },
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth().height(46.dp)
+                  ) {
+                    Text("Record voice note only", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                  }
+                }
+              }
+
+>>>>>>> origin/main
               CheckInQuestionCard(
                 eyebrow = "QUICK CHECK",
                 question = "How do you feel today?",
@@ -1935,6 +2003,16 @@ fun DailyCheckInScreen(
                   Text("Back", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
               }
+<<<<<<< HEAD
+=======
+               LinearProgressIndicator(
+                 progress = { (bpStep + 2).coerceAtMost(11) / 11f },
+                modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(percent = 50)),
+                color = bpAccent,
+                trackColor = bpAccent.copy(alpha = 0.14f)
+              )
+
+>>>>>>> origin/main
               when (bpStep) {
                 -1 -> CheckInQuestionCard(
                   eyebrow = "BEFORE YOU MEASURE",
@@ -2925,12 +3003,16 @@ fun DailyCheckInScreen(
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.primaryContainer)
                         ) {
+<<<<<<< HEAD
                           coil.compose.AsyncImage(
                             model = "file:///android_asset/add_medicine.png",
                             contentDescription = "Increase",
                             contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                             modifier = Modifier.size(24.dp)
                           )
+=======
+                          Icon(Icons.Default.Add, contentDescription = "Increase", tint = MaterialTheme.colorScheme.primary)
+>>>>>>> origin/main
                         }
                       }
 

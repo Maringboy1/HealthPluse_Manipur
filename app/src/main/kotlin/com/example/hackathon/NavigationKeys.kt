@@ -105,9 +105,12 @@ data object ReportsNavKey : NavKey
 data object HealthPassNavKey : NavKey
 
 @Serializable
+<<<<<<< HEAD
 data object HealthCardNavKey : NavKey
 
 @Serializable
+=======
+>>>>>>> origin/main
 data object LiveEmergencyTrackingNavKey : NavKey
 
 @Serializable

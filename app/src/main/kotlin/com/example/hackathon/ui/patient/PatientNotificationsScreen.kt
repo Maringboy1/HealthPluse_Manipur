@@ -5,7 +5,10 @@ import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+<<<<<<< HEAD
 import androidx.compose.animation.core.Animatable
+=======
+>>>>>>> origin/main
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -32,15 +35,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.Delete
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
+<<<<<<< HEAD
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+=======
+import androidx.compose.material3.Icon
+>>>>>>> origin/main
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,12 +59,16 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+<<<<<<< HEAD
 import androidx.compose.runtime.mutableStateListOf
+=======
+>>>>>>> origin/main
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+<<<<<<< HEAD
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -64,6 +78,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.hackathon.R
+=======
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+>>>>>>> origin/main
 import com.example.hackathon.data.HealthDataManager
 import com.example.hackathon.data.firebase.FirebaseHealthRepository
 import com.example.hackathon.data.model.CareCaseStatus
@@ -81,10 +101,15 @@ import com.example.hackathon.ui.theme.AppMotion
 import com.example.hackathon.ui.theme.AppRadius
 import com.example.hackathon.ui.theme.AppSpacing
 import com.example.hackathon.ui.theme.AppTouchTarget
+<<<<<<< HEAD
 import com.example.hackathon.ui.theme.LocalHealthColors
 import com.example.hackathon.ui.theme.ModernDisplayFontFamily
 import com.example.hackathon.ui.theme.rememberSystemAnimationsEnabled
 import kotlinx.coroutines.launch
+=======
+import com.example.hackathon.ui.theme.ModernDisplayFontFamily
+import com.example.hackathon.ui.theme.rememberSystemAnimationsEnabled
+>>>>>>> origin/main
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -133,6 +158,7 @@ object SeenUpdatesStore {
   }
 }
 
+<<<<<<< HEAD
 private enum class UpdatesFilter(val label: String) {
   ALL("All"),
   REPLIES("Replies"),
@@ -143,6 +169,8 @@ private fun sharedCaseHasReply(sharedCase: SharedCase): Boolean =
   !sharedCase.isRevoked &&
     (providerReplyText(sharedCase).isNotBlank() || sharedCase.providerVoiceReplyUrl.isNotBlank())
 
+=======
+>>>>>>> origin/main
 @Composable
 fun PatientNotificationsScreen(
   onBackClick: () -> Unit = {},
@@ -163,6 +191,7 @@ fun PatientNotificationsScreen(
     onDispose { registration?.remove() }
   }
 
+<<<<<<< HEAD
   val hiddenUpdateIds = remember { mutableStateListOf<String>() }
   val updates = remember(sharedCases, hiddenUpdateIds.size) {
     sharedCases
@@ -172,12 +201,21 @@ fun PatientNotificationsScreen(
   }
   val appContext = LocalContext.current.applicationContext
   val updateDeletedText = stringResource(R.string.updates_delete_done)
+=======
+  val updates = remember(sharedCases) {
+    sharedCases
+      .filterNot { it.isRevoked }
+      .sortedByDescending { it.createdAt }
+  }
+  val appContext = LocalContext.current.applicationContext
+>>>>>>> origin/main
   LaunchedEffect(updates) {
     if (updates.isEmpty()) return@LaunchedEffect
     SeenUpdatesStore.markAllSeen(appContext, updates)
     onUpdateSeen()
   }
 
+<<<<<<< HEAD
   var filter by remember { mutableStateOf(UpdatesFilter.ALL) }
   val replyCount = updates.count(::sharedCaseHasReply)
   val waitingCount = updates.size - replyCount
@@ -189,6 +227,8 @@ fun PatientNotificationsScreen(
     }
   }
 
+=======
+>>>>>>> origin/main
   Column(
     modifier = Modifier
       .fillMaxSize()
@@ -196,11 +236,15 @@ fun PatientNotificationsScreen(
   ) {
     ModernScreenHeader(
       title = "Updates",
+<<<<<<< HEAD
       subtitle = when {
         updates.isEmpty() -> "Replies from your care team"
         waitingCount > 0 -> "$replyCount replied · $waitingCount waiting"
         else -> "$replyCount ${if (replyCount == 1) "reply" else "replies"} from your care team"
       },
+=======
+      subtitle = if (updates.isEmpty()) null else "${updates.size} shared",
+>>>>>>> origin/main
       onBack = onBackClick
     )
 
@@ -220,7 +264,11 @@ fun PatientNotificationsScreen(
         item {
           HealthStateCard(
             title = "No updates yet",
+<<<<<<< HEAD
             message = "Doctor and ASHA replies will appear here after you share a check-in.",
+=======
+            message = "Doctor and ASHA replies will appear here.",
+>>>>>>> origin/main
             icon = Icons.Default.Notifications,
             tone = HealthTone.NEUTRAL,
             modifier = Modifier.scrollReveal()
@@ -228,6 +276,7 @@ fun PatientNotificationsScreen(
         }
       } else {
         item {
+<<<<<<< HEAD
           UpdatesOverviewCard(
             replyCount = replyCount,
             waitingCount = waitingCount,
@@ -406,6 +455,20 @@ private fun UpdatesFilterRow(
           selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
         )
       )
+=======
+          HealthSectionHeader(
+            title = "Care updates",
+            subtitle = "Replies shared by your care team"
+          )
+        }
+        items(updates, key = { it.id }) { sharedCase ->
+          SharedCaseHistoryCard(
+            sharedCase = sharedCase,
+            onUpdateSeen = onUpdateSeen
+          )
+        }
+      }
+>>>>>>> origin/main
     }
   }
 }
@@ -413,6 +476,7 @@ private fun UpdatesFilterRow(
 @Composable
 private fun SharedCaseHistoryCard(
   sharedCase: SharedCase,
+<<<<<<< HEAD
   onUpdateSeen: () -> Unit,
   onDelete: () -> Unit
 ) {
@@ -438,6 +502,11 @@ private fun SharedCaseHistoryCard(
   } else {
     Modifier
   }
+=======
+  onUpdateSeen: () -> Unit
+) {
+  val appContext = LocalContext.current
+>>>>>>> origin/main
   val status = careCaseStatusFor(sharedCase)
   val hasReply = providerReplyText(sharedCase).isNotBlank() || sharedCase.providerVoiceReplyUrl.isNotBlank()
   val recipients = listOfNotNull(
@@ -448,6 +517,7 @@ private fun SharedCaseHistoryCard(
     ?: sharedCase.sharedNotes.firstOrNull()?.transcriptText?.takeIf(String::isNotBlank)
     ?: sharedCase.sharedNotes.firstOrNull()?.typedText?.takeIf(String::isNotBlank)
 
+<<<<<<< HEAD
   HealthSurfaceCard(modifier = cardModifier, tonalElevation = 0.dp) {
     Row(verticalAlignment = Alignment.Top) {
       SharedCaseDateBadge(
@@ -587,6 +657,74 @@ private fun SharedCaseDateBadge(timestamp: Long, accent: HealthTone) {
         fontFamily = ModernDisplayFontFamily,
         fontWeight = FontWeight.SemiBold,
         style = MaterialTheme.typography.labelSmall
+=======
+  HealthSurfaceCard(modifier = Modifier, tonalElevation = 0.dp) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Text(
+        text = shortDateTimeLabel(sharedCase.createdAt),
+        fontFamily = ModernDisplayFontFamily,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.weight(1f, fill = false)
+      )
+      Spacer(modifier = Modifier.width(AppSpacing.sm))
+      HealthStatusPill(text = status.label, tone = statusTone(status))
+    }
+
+    Text(
+      text = recipients,
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+      modifier = Modifier.padding(top = AppSpacing.xs)
+    )
+
+    if (summary != null) {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(top = AppSpacing.md)
+      ) {
+        Box(
+          modifier = Modifier
+            .width(3.dp)
+            .heightIn(min = 36.dp)
+            .background(
+              MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+              RoundedCornerShape(percent = 50)
+            )
+        )
+        Spacer(modifier = Modifier.width(AppSpacing.md))
+        Text(
+          text = summary.trim(),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          maxLines = 3,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.weight(1f)
+        )
+      }
+    }
+
+    if (hasReply) {
+      ProviderReplyCard(
+        sharedCase = sharedCase,
+        modifier = Modifier.padding(top = AppSpacing.md),
+        onOpened = {
+          SeenUpdatesStore.markSeen(appContext, sharedCase)
+          onUpdateSeen()
+        }
+      )
+    } else {
+      HealthStatusPill(
+        text = "Awaiting reply",
+        tone = HealthTone.NEUTRAL,
+        modifier = Modifier.padding(top = AppSpacing.md)
+>>>>>>> origin/main
       )
     }
   }

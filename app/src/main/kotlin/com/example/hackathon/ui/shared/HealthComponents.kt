@@ -202,7 +202,10 @@ fun HealthPrimaryButton(
   modifier: Modifier = Modifier.fillMaxWidth(),
   enabled: Boolean = true,
   leadingIcon: ImageVector? = null,
+<<<<<<< HEAD
   leadingContent: (@Composable () -> Unit)? = null,
+=======
+>>>>>>> origin/main
   shape: Shape = RoundedCornerShape(AppRadius.control)
 ) {
   Button(
@@ -218,6 +221,7 @@ fun HealthPrimaryButton(
       disabledElevation = 0.dp
     )
   ) {
+<<<<<<< HEAD
     when {
       leadingContent != null -> {
         leadingContent()
@@ -227,6 +231,11 @@ fun HealthPrimaryButton(
         Icon(imageVector = leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(AppSpacing.sm))
       }
+=======
+    if (leadingIcon != null) {
+      Icon(imageVector = leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+      Spacer(Modifier.width(AppSpacing.sm))
+>>>>>>> origin/main
     }
     Text(
       text = text,
@@ -246,11 +255,15 @@ fun HealthSecondaryButton(
   enabled: Boolean = true,
   tonal: Boolean = false,
   leadingIcon: ImageVector? = null,
+<<<<<<< HEAD
   leadingContent: (@Composable () -> Unit)? = null,
+=======
+>>>>>>> origin/main
   shape: Shape = RoundedCornerShape(AppRadius.control)
 ) {
   val buttonModifier = modifier.heightIn(min = AppTouchTarget.dp)
   val content: @Composable RowScope.() -> Unit = {
+<<<<<<< HEAD
     when {
       leadingContent != null -> {
         leadingContent()
@@ -260,6 +273,11 @@ fun HealthSecondaryButton(
         Icon(imageVector = leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(AppSpacing.sm))
       }
+=======
+    if (leadingIcon != null) {
+      Icon(imageVector = leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+      Spacer(Modifier.width(AppSpacing.sm))
+>>>>>>> origin/main
     }
     Text(
       text = text,
@@ -302,7 +320,10 @@ fun HealthDangerButton(
   modifier: Modifier = Modifier.fillMaxWidth(),
   enabled: Boolean = true,
   leadingIcon: ImageVector? = null,
+<<<<<<< HEAD
   leadingContent: (@Composable () -> Unit)? = null,
+=======
+>>>>>>> origin/main
   shape: Shape = RoundedCornerShape(AppRadius.control)
 ) {
   val health = LocalHealthColors.current
@@ -325,6 +346,7 @@ fun HealthDangerButton(
       disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
     )
   ) {
+<<<<<<< HEAD
     when {
       leadingContent != null -> {
         leadingContent()
@@ -334,6 +356,11 @@ fun HealthDangerButton(
         Icon(imageVector = leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(AppSpacing.sm))
       }
+=======
+    if (leadingIcon != null) {
+      Icon(imageVector = leadingIcon, contentDescription = null, modifier = Modifier.size(18.dp))
+      Spacer(Modifier.width(AppSpacing.sm))
+>>>>>>> origin/main
     }
     Text(
       text = text,

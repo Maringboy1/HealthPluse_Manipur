@@ -1,7 +1,10 @@
 package com.example.hackathon.data
 
 import android.content.Context
+<<<<<<< HEAD
 import com.example.hackathon.R
+=======
+>>>>>>> origin/main
 import com.example.hackathon.data.model.DailyHealthLog
 import com.example.hackathon.data.model.PatientNote
 import com.example.hackathon.data.model.PatientProfile
@@ -89,20 +92,29 @@ object CareConnectionManager {
     rangeEnd: Long = 0L,
     voiceNoteUrl: String = "",
     voiceNoteDurationSec: Int = 0,
+<<<<<<< HEAD
     sharedCheckInAudioUrls: Map<String, String> = emptyMap(),
     sharedReports: List<String> = emptyList(),
     attachedReportTitles: List<String> = emptyList()
+=======
+    sharedCheckInAudioUrls: Map<String, String> = emptyMap()
+>>>>>>> origin/main
   ): SharedCase {
     require(patient.uid.isNotBlank()) { "Patient must be signed in before sharing health details." }
     require(doctorId.isNotBlank() || ashaId.isNotBlank()) {
       "Select an approved doctor or ASHA worker before sharing health details."
     }
+<<<<<<< HEAD
     if (checkIns.isNotEmpty()) {
       require(rangeStart > 0L && rangeEnd >= rangeStart) { "Select a valid check-in date range." }
     }
     require(checkIns.isNotEmpty() || sharedReports.isNotEmpty()) {
       "Select at least one report or check-in before sharing."
     }
+=======
+    require(rangeStart > 0L && rangeEnd >= rangeStart) { "Select a valid check-in date range." }
+    require(checkIns.isNotEmpty()) { "No check-ins are available in the selected date range." }
+>>>>>>> origin/main
     val locationValues = listOf(sharedLatitude, sharedLongitude, sharedLocationAccuracyMeters, sharedLocationAt)
     require(locationValues.all { it == null } || locationValues.all { it != null }) {
       "Share a complete GPS location or turn location sharing off."
@@ -128,11 +140,15 @@ object CareConnectionManager {
       sharedLatitude = sharedLatitude,
       sharedLongitude = sharedLongitude,
       sharedLocationAccuracyMeters = sharedLocationAccuracyMeters
+<<<<<<< HEAD
     ) + if (attachedReportTitles.isEmpty()) "" else
       "\n" + (context?.getString(
         R.string.reports_attached_label,
         attachedReportTitles.joinToString(", ")
       ) ?: attachedReportTitles.joinToString(", "))
+=======
+    )
+>>>>>>> origin/main
 
     val briefJson = JSONObject().apply {
       put("summary", summary)
@@ -144,7 +160,10 @@ object CareConnectionManager {
       put("doctorName", doctorName)
       put("lastUpdatedAt", System.currentTimeMillis())
       put("checkInHistoryCount", checkIns.size)
+<<<<<<< HEAD
       put("reports", JSONArray(sharedReports))
+=======
+>>>>>>> origin/main
       put("rangeStart", rangeStart)
       put("rangeEnd", rangeEnd)
       put(
@@ -192,7 +211,11 @@ object CareConnectionManager {
       chiefComplaint = latestLog?.bodyRegion?.ifBlank { "General health check" } ?: "No check-in submitted",
       briefJson = briefJson,
       sharedNotes = listOfNotNull(latestNote),
+<<<<<<< HEAD
       sharedReports = listOf(summary) + sharedReports,
+=======
+      sharedReports = listOf(summary),
+>>>>>>> origin/main
       isRevoked = false,
       createdAt = System.currentTimeMillis(),
       doctorReply = "",

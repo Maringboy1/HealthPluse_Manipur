@@ -693,7 +693,11 @@ class FirebaseHealthRepository {
     if (error !is FirebaseAuthInvalidUserException) return error
     val intake = when (expectedRole) {
       "DOCTOR" -> "Clinical Intake"
+<<<<<<< HEAD
       "ASHA_WORKER" -> "New ASHA"
+=======
+      "ASHA_WORKER" -> "ASHA Roster"
+>>>>>>> origin/main
       else -> "registration"
     }
     val message = "This account is no longer active. Open $intake to submit a new registration."
@@ -712,7 +716,11 @@ class FirebaseHealthRepository {
       )
       "REMOVED" -> {
         val isDoctor = accountType == "Doctor"
+<<<<<<< HEAD
         val intake = if (isDoctor) "Clinical Intake" else "New ASHA"
+=======
+        val intake = if (isDoctor) "Clinical Intake" else "ASHA Roster"
+>>>>>>> origin/main
         throw ProviderAccessRemovedException(
           "$accountType access was removed by the district authority. Open $intake to submit a new registration.",
           if (isDoctor) "DOCTOR" else "ASHA_WORKER"

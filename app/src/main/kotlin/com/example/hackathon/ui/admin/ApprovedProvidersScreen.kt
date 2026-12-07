@@ -11,7 +11,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,7 +73,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+<<<<<<< HEAD
 import androidx.compose.ui.window.DialogProperties
+=======
+>>>>>>> origin/main
 import com.example.hackathon.data.firebase.FirebaseHealthRepository
 import com.example.hackathon.data.model.AshaProfile
 import com.example.hackathon.data.model.DoctorProfile
@@ -559,7 +565,10 @@ fun ApprovedProvidersScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             removalReason = ""
           }
         },
+<<<<<<< HEAD
         properties = DialogProperties(decorFitsSystemWindows = false),
+=======
+>>>>>>> origin/main
         title = {
           Text(
             text = "Remove ${target.name}?",
@@ -568,12 +577,16 @@ fun ApprovedProvidersScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
           )
         },
         text = {
+<<<<<<< HEAD
           Column(
             modifier = Modifier
               .imePadding()
               .heightIn(max = 440.dp)
               .verticalScroll(rememberScrollState())
           ) {
+=======
+          Column {
+>>>>>>> origin/main
             Text(
               text = "Their app access will end immediately, their public directory entry will be removed, and they must submit a new registration before using the app again.",
               fontSize = 13.sp,

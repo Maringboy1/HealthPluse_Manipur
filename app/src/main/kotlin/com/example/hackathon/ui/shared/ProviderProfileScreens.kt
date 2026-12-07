@@ -10,7 +10,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -248,7 +251,10 @@ private fun ProfileShell(
     modifier = modifier
       .fillMaxSize()
       .verticalScroll(rememberScrollState())
+<<<<<<< HEAD
       .imePadding()
+=======
+>>>>>>> origin/main
       .padding(horizontal = 20.dp, vertical = 12.dp),
     verticalArrangement = Arrangement.spacedBy(14.dp)
   ) {

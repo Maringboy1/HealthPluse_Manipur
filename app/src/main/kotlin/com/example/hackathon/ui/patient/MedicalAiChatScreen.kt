@@ -2,8 +2,11 @@ package com.example.hackathon.ui.patient
 
 import com.example.hackathon.ui.shared.ScreenBackButton
 
+<<<<<<< HEAD
 import android.content.ClipData
 import android.content.ClipboardManager
+=======
+>>>>>>> origin/main
 import android.content.Context
 import android.content.Intent
 import android.media.MediaPlayer
@@ -30,10 +33,14 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+<<<<<<< HEAD
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
+=======
+import androidx.compose.foundation.clickable
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,7 +51,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -60,15 +70,20 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+<<<<<<< HEAD
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+=======
+import androidx.compose.material.icons.Icons
+>>>>>>> origin/main
 
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Stop
+<<<<<<< HEAD
 import androidx.compose.material.icons.rounded.AddComment
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.ArrowUpward
@@ -78,6 +93,8 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Stop
+=======
+>>>>>>> origin/main
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -85,14 +102,20 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+<<<<<<< HEAD
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+=======
+>>>>>>> origin/main
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+<<<<<<< HEAD
 import androidx.compose.runtime.derivedStateOf
+=======
+>>>>>>> origin/main
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -102,6 +125,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -113,6 +137,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+=======
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+>>>>>>> origin/main
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -141,7 +172,10 @@ import com.example.hackathon.ui.theme.AppMotion
 import com.example.hackathon.ui.theme.AppRadius
 import com.example.hackathon.ui.theme.AppSpacing
 import com.example.hackathon.ui.theme.HackathonAppTheme
+<<<<<<< HEAD
 import com.example.hackathon.ui.theme.LocalHealthColors
+=======
+>>>>>>> origin/main
 import com.example.hackathon.ui.theme.ModernDisplayFontFamily
 import com.example.hackathon.ui.theme.ThemeManager
 import com.example.hackathon.ui.theme.rememberSystemAnimationsEnabled
@@ -346,6 +380,7 @@ fun MedicalAiChatScreen(
   }
   var isInputFocused by remember { mutableStateOf(false) }
   var isTyping by remember { mutableStateOf(false) }
+<<<<<<< HEAD
   var streamingMessageId by remember { mutableStateOf<String?>(null) }
   var newestMessageIndex by remember { mutableStateOf(0) }
   var speechJob by remember { mutableStateOf<Job?>(null) }
@@ -363,6 +398,16 @@ fun MedicalAiChatScreen(
   val clipboardManager = remember(context) {
     context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
   }
+=======
+  var streamingMessageIndex by remember { mutableStateOf<Int?>(null) }
+  var newestMessageIndex by remember { mutableStateOf(0) }
+  var speechJob by remember { mutableStateOf<Job?>(null) }
+  var activeSpeechPlayer by remember { mutableStateOf<MediaPlayer?>(null) }
+  var activeSpeechFile by remember { mutableStateOf<File?>(null) }
+  var speakingMessageIndex by remember { mutableStateOf<Int?>(null) }
+  var isSpeechLoading by remember { mutableStateOf(false) }
+  var isHistoryPressed by remember { mutableStateOf(false) }
+>>>>>>> origin/main
   val historyAnimationsEnabled = remember(context) {
     Settings.Global.getFloat(
       context.contentResolver,
@@ -376,6 +421,7 @@ fun MedicalAiChatScreen(
     label = "historyIconPress"
   )
 
+<<<<<<< HEAD
   val isAtBottom by remember { derivedStateOf { !listState.canScrollForward } }
   val isDragged by listState.interactionSource.collectIsDraggedAsState()
   val isBusy = isTyping || streamingMessageId != null || isSpeechLoading || speakingMessageId != null
@@ -390,6 +436,8 @@ fun MedicalAiChatScreen(
     }
   }
 
+=======
+>>>>>>> origin/main
   val rememberedSessions = remember { MedibotChatHistoryStore.load(context) }
   val rememberedSession = remember(rememberedSessions) {
     val rememberedId = MedibotActiveChatState.sessionId
@@ -420,7 +468,11 @@ fun MedicalAiChatScreen(
     activeSpeechFile?.delete()
     activeSpeechFile = null
     LocaleManager.stopSpeaking()
+<<<<<<< HEAD
     speakingMessageId = null
+=======
+    speakingMessageIndex = null
+>>>>>>> origin/main
     isSpeechLoading = false
   }
 
@@ -445,40 +497,57 @@ fun MedicalAiChatScreen(
 
   fun startNewChat(skipPersist: Boolean = false) {
     if (!skipPersist) persistActiveSession()
+<<<<<<< HEAD
     requestToken += 1
     responseJob?.cancel()
     responseJob = null
+=======
+>>>>>>> origin/main
     stopSpeech()
     messages.clear()
     activeSessionId = null
     inputText = ""
     isTyping = false
+<<<<<<< HEAD
     streamingMessageId = null
     newestMessageIndex = 0
     autoFollow = true
     unreadCount = 0
+=======
+    streamingMessageIndex = null
+    newestMessageIndex = 0
+>>>>>>> origin/main
     MedibotActiveChatState.resetForNewAppSession()
   }
 
   fun resumeSession(session: ChatSession) {
+<<<<<<< HEAD
     requestToken += 1
     responseJob?.cancel()
     responseJob = null
+=======
+>>>>>>> origin/main
     stopSpeech()
     messages.clear()
     messages.addAll(session.messages)
     activeSessionId = session.id
     inputText = ""
     isTyping = false
+<<<<<<< HEAD
     streamingMessageId = null
     newestMessageIndex = messages.lastIndex.coerceAtLeast(0)
     autoFollow = true
     unreadCount = 0
+=======
+    streamingMessageIndex = null
+    newestMessageIndex = messages.lastIndex.coerceAtLeast(0)
+>>>>>>> origin/main
     MedibotActiveChatState.sessionId = session.id
     MedibotActiveChatState.messages = messages.toList()
     persistActiveSession()
   }
 
+<<<<<<< HEAD
   fun copyToClipboard(text: String) {
     val clean = text.trim()
     if (clean.isEmpty()) return
@@ -505,6 +574,8 @@ fun MedicalAiChatScreen(
     streamingMessageId = null
   }
 
+=======
+>>>>>>> origin/main
   LaunchedEffect(messages.size) {
     if (messages.isNotEmpty()) persistActiveSession()
   }
@@ -558,6 +629,7 @@ fun MedicalAiChatScreen(
     "108 Red-Flags" to "What are the dangerous red flag symptoms where I must call 108 emergency?"
   )
 
+<<<<<<< HEAD
   suspend fun streamBotResponse(
     rawText: String,
     actions: List<String>,
@@ -572,20 +644,35 @@ fun MedicalAiChatScreen(
     messages.add(
       ChatMessage(
         id = botId,
+=======
+  suspend fun streamBotResponse(rawText: String, actions: List<String>, remainingThinkingMs: Long = 0L) {
+    if (remainingThinkingMs > 0L) delay(remainingThinkingMs)
+    isTyping = false
+    val cleanText = AiTextCleaner.clean(rawText)
+    val botMsgIndex = messages.size
+    messages.add(
+      ChatMessage(
+>>>>>>> origin/main
         sender = ChatSender.AI_DOCTOR_ASSISTANT,
         text = "",
         actionButtons = emptyList()
       )
     )
     newestMessageIndex = botMsgIndex
+<<<<<<< HEAD
     streamingMessageId = botId
     if (!autoFollow) unreadCount += 1
 
     var completed = false
+=======
+    streamingMessageIndex = botMsgIndex
+
+>>>>>>> origin/main
     try {
       val words = cleanText.split(' ')
       val builder = StringBuilder()
       words.forEachIndexed { index, word ->
+<<<<<<< HEAD
         if (token != requestToken) return
         if (index > 0) builder.append(' ')
         builder.append(word)
@@ -596,12 +683,20 @@ fun MedicalAiChatScreen(
             }
           }
           if (autoFollow && (index % 10 == 1 || index == words.lastIndex)) {
+=======
+        if (index > 0) builder.append(' ')
+        builder.append(word)
+        if (index % 2 == 1 || index == words.lastIndex) {
+          messages[botMsgIndex] = messages[botMsgIndex].copy(text = builder.toString())
+          if (index % 10 == 1 || index == words.lastIndex) {
+>>>>>>> origin/main
             listState.scrollToItem(messages.size - 1)
           }
           delay(28)
         }
       }
 
+<<<<<<< HEAD
       messages.getOrNull(botMsgIndex)?.let { current ->
         if (current.id == botId) {
           messages[botMsgIndex] = current.copy(text = cleanText, actionButtons = actions)
@@ -627,10 +722,25 @@ fun MedicalAiChatScreen(
         isTyping = false
       }
       if (wasPresent) persistActiveSession()
+=======
+      messages[botMsgIndex] = messages[botMsgIndex].copy(
+        text = cleanText,
+        actionButtons = actions
+      )
+      listState.animateScrollToItem(messages.size - 1)
+    } finally {
+      messages.getOrNull(botMsgIndex)?.let { current ->
+        messages[botMsgIndex] = current.copy(text = cleanText, actionButtons = actions)
+      }
+      streamingMessageIndex = null
+      isTyping = false
+      persistActiveSession()
+>>>>>>> origin/main
     }
   }
 
   fun sendMessage(text: String) {
+<<<<<<< HEAD
     val trimmed = text.trim()
     if (trimmed.isEmpty() || isTyping || streamingMessageId != null) return
     stopSpeech()
@@ -641,17 +751,30 @@ fun MedicalAiChatScreen(
     val userMsg = ChatMessage(
       sender = ChatSender.PATIENT,
       text = trimmed
+=======
+    if (text.isBlank() || isTyping) return
+    keyboardController?.hide()
+    val userMsg = ChatMessage(
+      sender = ChatSender.PATIENT,
+      text = text
+>>>>>>> origin/main
     )
     messages.add(userMsg)
     newestMessageIndex = messages.lastIndex
     inputText = ""
     isTyping = true
+<<<<<<< HEAD
 
     val token = requestToken + 1
     requestToken = token
     persistActiveSession()
 
     responseJob = scope.launch {
+=======
+    persistActiveSession()
+
+    scope.launch {
+>>>>>>> origin/main
       val requestStartedAt = System.currentTimeMillis()
       try {
         val history = messages.dropLast(1).takeLast(6).map {
@@ -669,12 +792,20 @@ fun MedicalAiChatScreen(
         } else {
           null
         }
+<<<<<<< HEAD
         val aiAnswer = aiService.answerMedicalQuestion(trimmed, history, personalizedContext)
         streamBotResponse(
           rawText = aiAnswer.text,
           actions = aiAnswer.suggestedActions,
           remainingThinkingMs = remainingThinkingMs(requestStartedAt),
           token = token
+=======
+        val aiAnswer = aiService.answerMedicalQuestion(text, history, personalizedContext)
+        streamBotResponse(
+          rawText = aiAnswer.text,
+          actions = aiAnswer.suggestedActions,
+          remainingThinkingMs = remainingThinkingMs(requestStartedAt)
+>>>>>>> origin/main
         )
       } catch (error: CancellationException) {
         throw error
@@ -683,6 +814,7 @@ fun MedicalAiChatScreen(
         streamBotResponse(
           rawText = "I couldn't reach the live AI service. Check your connection and try again.",
           actions = listOf("Try again"),
+<<<<<<< HEAD
           remainingThinkingMs = remainingThinkingMs(requestStartedAt),
           token = token
         )
@@ -691,6 +823,12 @@ fun MedicalAiChatScreen(
           isTyping = false
           responseJob = null
         }
+=======
+          remainingThinkingMs = remainingThinkingMs(requestStartedAt)
+        )
+      } finally {
+        isTyping = false
+>>>>>>> origin/main
       }
     }
   }
@@ -705,10 +843,16 @@ fun MedicalAiChatScreen(
     }
   }
 
+<<<<<<< HEAD
   LaunchedEffect(messages.size, isTyping) {
     if (autoFollow) {
       val target = (listState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)
       if (target > 0) listState.animateScrollToItem(target)
+=======
+  LaunchedEffect(messages.size) {
+    if (messages.size > 1) {
+      listState.animateScrollToItem(messages.size - 1)
+>>>>>>> origin/main
     }
   }
 
@@ -717,6 +861,7 @@ fun MedicalAiChatScreen(
       .fillMaxSize()
       .background(MaterialTheme.colorScheme.background)
   ) {
+<<<<<<< HEAD
     // Header content stays crisp above the fade overlay (zIndex 1).
     Box(
       modifier = Modifier
@@ -731,10 +876,21 @@ fun MedicalAiChatScreen(
         speakingMessageId != null -> "Speaking…"
         else -> "AI health assistant"
       }
+=======
+    Surface(
+      modifier = Modifier
+        .align(Alignment.TopCenter)
+        .fillMaxWidth(),
+      shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+      color = MaterialTheme.colorScheme.surface,
+      tonalElevation = 3.dp
+    ) {
+>>>>>>> origin/main
       Row(
         modifier = Modifier
           .fillMaxWidth()
           .statusBarsPadding()
+<<<<<<< HEAD
           .heightIn(min = 76.dp)
           .padding(horizontal = 10.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -771,6 +927,24 @@ fun MedicalAiChatScreen(
               .border(2.dp, MaterialTheme.colorScheme.background, CircleShape)
           )
         }
+=======
+          .heightIn(min = 72.dp)
+          .padding(horizontal = 12.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        ScreenBackButton(onBack = onBackClick)
+        Spacer(modifier = Modifier.width(6.dp))
+        AsyncImage(
+          model = MEDIBOT_GIF_URI,
+          contentDescription = "MediBot",
+          imageLoader = gifImageLoader,
+          contentScale = ContentScale.Crop,
+          modifier = Modifier
+            .size(42.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.primaryContainer)
+        )
+>>>>>>> origin/main
         Spacer(modifier = Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
           Text(
@@ -782,6 +956,7 @@ fun MedicalAiChatScreen(
             softWrap = false,
             overflow = TextOverflow.Ellipsis
           )
+<<<<<<< HEAD
           Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
               modifier = Modifier
@@ -816,6 +991,18 @@ fun MedicalAiChatScreen(
           )
         }
         Spacer(modifier = Modifier.width(2.dp))
+=======
+          Text(
+            text = if (isTyping) "MediBot is thinking ..." else "Health information assistant",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
+        Spacer(modifier = Modifier.width(4.dp))
+>>>>>>> origin/main
         IconButton(
           onClick = {
             if (isHistoryPressed) return@IconButton
@@ -831,9 +1018,15 @@ fun MedicalAiChatScreen(
             }
           },
           modifier = Modifier
+<<<<<<< HEAD
             .size(46.dp)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.72f))
+=======
+            .size(50.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+>>>>>>> origin/main
             .graphicsLayer {
               val scale = if (historyAnimationsEnabled) historyIconScale else 1f
               scaleX = scale
@@ -841,15 +1034,23 @@ fun MedicalAiChatScreen(
             }
         ) {
           Icon(
+<<<<<<< HEAD
             imageVector = Icons.Rounded.History,
             contentDescription = "Chat history",
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(21.dp)
+=======
+            imageVector = Icons.Default.History,
+            contentDescription = "Chat history",
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(24.dp)
+>>>>>>> origin/main
           )
         }
       }
     }
 
+<<<<<<< HEAD
     // Frosted glass fade drawn above the message list but below the header content,
     // so messages fade out as they scroll underneath — mirrors the bottom composer bar.
     Box(
@@ -876,6 +1077,17 @@ fun MedicalAiChatScreen(
       verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
       itemsIndexed(messages, key = { _, msg -> msg.id }) { index, msg ->
+=======
+    LazyColumn(
+      state = listState,
+      modifier = Modifier
+        .fillMaxSize()
+        .padding(top = 112.dp, bottom = 104.dp),
+      contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp),
+      verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+      itemsIndexed(messages, key = { index, _ -> "chat-message-$index" }) { index, msg ->
+>>>>>>> origin/main
         val isUser = msg.sender == ChatSender.PATIENT
         AnimatedVisibility(
           visible = true,
@@ -894,6 +1106,7 @@ fun MedicalAiChatScreen(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.End
             ) {
+<<<<<<< HEAD
               Box(
                 modifier = Modifier
                   .widthIn(max = 296.dp)
@@ -916,20 +1129,31 @@ fun MedicalAiChatScreen(
                   .pointerInput(msg.id) {
                     detectTapGestures(onLongPress = { copyToClipboard(msg.text) })
                   }
+=======
+              Surface(
+                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 4.dp, bottomStart = 20.dp),
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.widthIn(max = 290.dp)
+>>>>>>> origin/main
               ) {
                 Text(
                   text = msg.text,
                   color = MaterialTheme.colorScheme.onPrimary,
+<<<<<<< HEAD
                   style = MaterialTheme.typography.bodyLarge.copy(
                     fontFamily = ModernDisplayFontFamily,
                     fontWeight = FontWeight.Medium,
                     lineHeight = 22.sp
                   ),
+=======
+                  style = MaterialTheme.typography.bodyLarge,
+>>>>>>> origin/main
                   modifier = Modifier.padding(horizontal = 16.dp, vertical = 11.dp)
                 )
               }
             }
           } else {
+<<<<<<< HEAD
             Row(
               modifier = Modifier
                 .fillMaxWidth()
@@ -992,6 +1216,24 @@ fun MedicalAiChatScreen(
 
                 AnimatedVisibility(
                   visible = streamingMessageId != msg.id && msg.text.isNotBlank(),
+=======
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                if (msg.text.isNotBlank()) {
+                  Text(
+                    text = buildAiResponseText(
+                      text = msg.text,
+                      headingColor = MaterialTheme.colorScheme.onSurface
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                      fontFamily = ModernDisplayFontFamily,
+                      fontWeight = FontWeight.Bold
+                    )
+                  )
+                }
+                AnimatedVisibility(
+                  visible = streamingMessageIndex != index,
+>>>>>>> origin/main
                   enter = fadeIn(animationSpec = tween(180)),
                   exit = fadeOut(animationSpec = tween(120))
                 ) {
@@ -1001,6 +1243,7 @@ fun MedicalAiChatScreen(
                     verticalAlignment = Alignment.CenterVertically
                   ) {
                     Surface(
+<<<<<<< HEAD
                       shape = RoundedCornerShape(percent = 50),
                       color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
                       border = BorderStroke(
@@ -1121,6 +1364,123 @@ fun MedicalAiChatScreen(
                             modifier = Modifier.size(18.dp)
                           )
                         }
+=======
+                      shape = RoundedCornerShape(AppRadius.control),
+                      color = MaterialTheme.colorScheme.surface,
+                      border = BorderStroke(
+                        0.75.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                      ),
+                      tonalElevation = 0.dp,
+                      modifier = Modifier.size(40.dp)
+                    ) {
+                      IconButton(
+                        onClick = {
+                          if (speakingMessageIndex == index || isSpeechLoading) {
+                            stopSpeech()
+                          } else {
+                            stopSpeech()
+                            speakingMessageIndex = index
+                            isSpeechLoading = true
+                            speechJob = scope.launch {
+                              val audio = fetchSpeechAudio(context, msg.text)
+                              if (!isActive) {
+                                audio?.delete()
+                                return@launch
+                              }
+                              isSpeechLoading = false
+                              if (audio != null) {
+                                activeSpeechFile = audio
+                                val player = MediaPlayer()
+                                try {
+                                  player.setDataSource(audio.absolutePath)
+                                  player.setOnCompletionListener { mediaPlayer ->
+                                    mediaPlayer.release()
+                                    activeSpeechPlayer = null
+                                    activeSpeechFile?.delete()
+                                    activeSpeechFile = null
+                                    speakingMessageIndex = null
+                                  }
+                                  player.setOnErrorListener { mediaPlayer, _, _ ->
+                                    mediaPlayer.release()
+                                    activeSpeechPlayer = null
+                                    activeSpeechFile?.delete()
+                                    activeSpeechFile = null
+                                    speakingMessageIndex = null
+                                    true
+                                  }
+                                  player.prepare()
+                                  player.start()
+                                  activeSpeechPlayer = player
+                                } catch (error: Exception) {
+                                  runCatching { player.release() }
+                                  activeSpeechPlayer = null
+                                  activeSpeechFile?.delete()
+                                  activeSpeechFile = null
+                                  LocaleManager.speakAloud(context, msg.text) {
+                                    speakingMessageIndex = null
+                                  }
+                                }
+                              } else {
+                                LocaleManager.speakAloud(context, msg.text) {
+                                  speakingMessageIndex = null
+                                }
+                              }
+                            }
+                          }
+                        },
+                        modifier = Modifier.size(40.dp)
+                      ) {
+                        when {
+                          isSpeechLoading && speakingMessageIndex == index -> CircularProgressIndicator(
+                            modifier = Modifier.size(17.dp),
+                            strokeWidth = 1.8.dp
+                          )
+                          speakingMessageIndex == index -> Icon(
+                            imageVector = Icons.Filled.Stop,
+                            contentDescription = "Stop response audio",
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(17.dp)
+                          )
+                          else -> Icon(
+                            painter = painterResource(R.drawable.voice),
+                            contentDescription = "Read response aloud",
+                            modifier = Modifier.size(17.dp)
+                          )
+                        }
+                      }
+                    }
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Surface(
+                      shape = RoundedCornerShape(AppRadius.control),
+                      color = MaterialTheme.colorScheme.surface,
+                      border = BorderStroke(
+                        0.75.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+                      ),
+                      tonalElevation = 0.dp,
+                      modifier = Modifier.size(40.dp)
+                    ) {
+                      IconButton(
+                        onClick = {
+                          val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, msg.text)
+                          }
+                          context.startActivity(
+                            Intent.createChooser(shareIntent, "Share MediBot response")
+                          )
+                        },
+                        enabled = msg.text.isNotBlank(),
+                        modifier = Modifier.size(40.dp)
+                      ) {
+                        Icon(
+                          imageVector = Icons.Filled.Share,
+                          contentDescription = "Share response",
+                          tint = MaterialTheme.colorScheme.primary,
+                          modifier = Modifier.size(17.dp)
+                        )
+>>>>>>> origin/main
                       }
                     }
                   }
@@ -1129,7 +1489,10 @@ fun MedicalAiChatScreen(
             }
           }
         }
+<<<<<<< HEAD
       }
+=======
+>>>>>>> origin/main
 
       if (isTyping) {
         item(key = "thinking-indicator") {
@@ -1147,6 +1510,7 @@ fun MedicalAiChatScreen(
     }
 
     // Pinned input area - stays at the bottom, directly above the keyboard
+<<<<<<< HEAD
     Box(
       modifier = Modifier
         .align(Alignment.BottomCenter)
@@ -1213,11 +1577,71 @@ fun MedicalAiChatScreen(
                   },
                   style = MaterialTheme.typography.labelMedium,
                   fontWeight = FontWeight.SemiBold
+=======
+    Column(
+      modifier = Modifier
+        .align(Alignment.BottomCenter)
+        .fillMaxWidth()
+        .navigationBarsPadding()
+        .padding(horizontal = 14.dp, vertical = 6.dp)
+    ) {
+      // Dynamic Suggestion Questions floating horizontally in a modern row directly above input
+      val currentSuggestions = remember(messages.size, isTyping) {
+        val lastBotMsg = messages.lastOrNull { it.sender == ChatSender.AI_DOCTOR_ASSISTANT && it.actionButtons.isNotEmpty() }
+        if (lastBotMsg != null && lastBotMsg.actionButtons.isNotEmpty()) {
+          lastBotMsg.actionButtons.map { action ->
+            val label = if (action.length > 24) action.take(21) + "..." else action
+            label to action
+          }
+        } else {
+          commonQuestions
+        }
+      }
+
+      AnimatedVisibility(
+        visible = currentSuggestions.isNotEmpty() && !isTyping && !isInputFocused,
+        enter = fadeIn(animationSpec = tween(160)) + expandVertically(
+          animationSpec = tween(180, easing = FastOutSlowInEasing)
+        ),
+        exit = fadeOut(animationSpec = tween(120)) + shrinkVertically(animationSpec = tween(150)),
+        label = "chatSuggestions"
+      ) {
+        LazyRow(
+          modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          contentPadding = PaddingValues(horizontal = 2.dp)
+        ) {
+          items(currentSuggestions) { (chipLabel, promptQuery) ->
+            Surface(
+              shape = RoundedCornerShape(percent = 50),
+              color = MaterialTheme.colorScheme.surfaceVariant,
+              border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+              modifier = Modifier.clickable { sendMessage(promptQuery) }
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Icon(
+                  imageVector = Icons.Default.AutoAwesome,
+                  contentDescription = null,
+                  tint = MaterialTheme.colorScheme.primary,
+                  modifier = Modifier.size(14.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                  text = chipLabel,
+                  style = MaterialTheme.typography.labelMedium,
+                  fontWeight = FontWeight.SemiBold,
+                  color = MaterialTheme.colorScheme.onSurface,
+                  maxLines = 1
+>>>>>>> origin/main
                 )
               }
             }
           }
         }
+<<<<<<< HEAD
 
         // Dynamic suggestion prompts floating horizontally above the composer.
         val currentSuggestions = remember(
@@ -1436,6 +1860,90 @@ fun MedicalAiChatScreen(
         .align(Alignment.BottomCenter)
         .padding(start = 16.dp, end = 16.dp, bottom = 132.dp)
     )
+=======
+      }
+
+      // Slim modern composer: one flat surface, no nested text-field outline.
+      Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+          0.75.dp,
+          MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+        ),
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
+        modifier = Modifier.fillMaxWidth()
+      ) {
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AppSpacing.sm, vertical = AppSpacing.xs),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          OutlinedTextField(
+            value = inputText,
+            onValueChange = { inputText = it },
+            placeholder = {
+              Text(
+                "Ask HealthPulse AI anything...",
+                fontSize = 13.5.sp,
+                fontFamily = ModernDisplayFontFamily,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis
+              )
+            },
+            modifier = Modifier
+              .weight(1f)
+              .heightIn(min = 48.dp)
+              .onFocusChanged { isInputFocused = it.isFocused },
+            shape = RoundedCornerShape(14.dp),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Send),
+            keyboardActions = KeyboardActions(onSend = { sendMessage(inputText) }),
+            colors = OutlinedTextFieldDefaults.colors(
+              focusedBorderColor = Color.Transparent,
+              unfocusedBorderColor = Color.Transparent,
+              focusedContainerColor = Color.Transparent,
+              unfocusedContainerColor = Color.Transparent,
+              focusedTextColor = MaterialTheme.colorScheme.onSurface,
+              unfocusedTextColor = MaterialTheme.colorScheme.onSurface
+            )
+          )
+
+          Spacer(modifier = Modifier.width(6.dp))
+
+          // Slim send control with a 48dp touch target and a smaller visual pill.
+          Box(
+            modifier = Modifier.size(48.dp),
+            contentAlignment = Alignment.Center
+          ) {
+            IconButton(
+              onClick = { sendMessage(inputText) },
+              enabled = inputText.isNotBlank() && !isTyping,
+              modifier = Modifier
+                .size(42.dp)
+                .clip(CircleShape)
+                .background(
+                  if (inputText.isNotBlank()) MaterialTheme.colorScheme.primary
+                  else MaterialTheme.colorScheme.surfaceVariant
+                )
+            ) {
+              Icon(
+                imageVector = Icons.AutoMirrored.Filled.Send,
+                contentDescription = "Send",
+                tint = if (inputText.isNotBlank()) MaterialTheme.colorScheme.onPrimary
+                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                modifier = Modifier.size(17.dp)
+              )
+            }
+          }
+        }
+      }
+    }
+>>>>>>> origin/main
 
   }
 }

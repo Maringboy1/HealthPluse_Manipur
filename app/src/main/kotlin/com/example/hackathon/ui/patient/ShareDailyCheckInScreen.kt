@@ -1,7 +1,11 @@
 package com.example.hackathon.ui.patient
 import com.example.hackathon.ui.theme.LocalHealthColors
 
+<<<<<<< HEAD
 import com.example.hackathon.ui.shared.ModernScreenHeader
+=======
+import com.example.hackathon.ui.shared.ScreenBackButton
+>>>>>>> origin/main
 
 import android.Manifest
 import android.app.DatePickerDialog
@@ -9,6 +13,7 @@ import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+<<<<<<< HEAD
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -17,6 +22,10 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+=======
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+>>>>>>> origin/main
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +48,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Description
@@ -46,25 +56,49 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
+=======
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
+>>>>>>> origin/main
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+<<<<<<< HEAD
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+=======
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+>>>>>>> origin/main
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
+<<<<<<< HEAD
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+=======
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+>>>>>>> origin/main
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -79,6 +113,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> origin/main
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -296,8 +334,12 @@ fun ShareDailyCheckInScreen(
         val cutoff = now - days * SHARE_DAY_MS
         customStart = cutoff
         customEnd = now
+<<<<<<< HEAD
         selectedCheckInIds = checkInHistory
           .filter { it.timestamp in cutoff..now }
+=======
+        selectedCheckInIds = checkInHistory.filter { it.timestamp >= cutoff }
+>>>>>>> origin/main
           .mapTo(mutableSetOf(), DailyHealthLog::id)
       }
       CheckInRangeMode.CUSTOM -> {
@@ -364,11 +406,62 @@ fun ShareDailyCheckInScreen(
       .background(MaterialTheme.colorScheme.background)
   ) {
     Column(modifier = Modifier.fillMaxSize()) {
+<<<<<<< HEAD
       ModernScreenHeader(
         title = "Share check-in",
         subtitle = "Send check-in details to your care team",
         onBack = onBackClick
       )
+=======
+      Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+        color = MaterialTheme.colorScheme.surface,
+        tonalElevation = 3.dp
+      ) {
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .heightIn(min = 72.dp)
+            .padding(horizontal = 12.dp, vertical = 14.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          ScreenBackButton(onBack = onBackClick)
+          Spacer(modifier = Modifier.size(8.dp))
+          Box(
+            modifier = Modifier
+              .size(42.dp)
+              .clip(CircleShape)
+              .background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center
+          ) {
+            Icon(
+              imageVector = Icons.Default.Share,
+              contentDescription = null,
+              tint = MaterialTheme.colorScheme.primary,
+              modifier = Modifier.size(22.dp)
+            )
+          }
+          Spacer(modifier = Modifier.size(10.dp))
+          Column(modifier = Modifier.weight(1f)) {
+            Text(
+              text = "Share daily check-in",
+              style = MaterialTheme.typography.titleMedium,
+              fontFamily = ModernDisplayFontFamily,
+              fontWeight = FontWeight.Bold,
+              color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+              text = "Send check-in details to your care team",
+              style = MaterialTheme.typography.labelSmall,
+              fontFamily = ModernDisplayFontFamily,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+          }
+        }
+      }
+>>>>>>> origin/main
 
       Column(
         modifier = Modifier
@@ -376,6 +469,7 @@ fun ShareDailyCheckInScreen(
           .navigationBarsPadding()
           .imePadding()
       ) {
+<<<<<<< HEAD
         AnimatedContent(
           targetState = step,
           modifier = Modifier.weight(1f),
@@ -388,6 +482,44 @@ fun ShareDailyCheckInScreen(
           StepHeading(
             title = "Who should receive this?",
             supporting = "Pick a doctor or ASHA worker from your care team."
+=======
+        Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+          Text(
+            text = "Step ${step + 1} of 4",
+            fontFamily = ModernDisplayFontFamily,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f)
+          )
+          Text(
+            text = when (step) {
+              0 -> "Recipient"
+              1 -> "Check-ins"
+              2 -> "Note"
+              else -> "Review"
+            },
+            fontFamily = ModernDisplayFontFamily,
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+          )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        LinearProgressIndicator(
+          progress = { (step + 1) / 4f },
+          modifier = Modifier.fillMaxWidth(),
+          color = MaterialTheme.colorScheme.primary,
+          trackColor = MaterialTheme.colorScheme.primaryContainer
+        )
+      }
+
+      when (step) {
+        0 -> {
+          StepHeading(
+            title = "Who should receive this?",
+            subtitle = "Choose a doctor, an ASHA worker, or both. Your own team appears first."
+>>>>>>> origin/main
           )
           if (selectedDoctor != null || selectedAsha != null) {
             Row(
@@ -419,6 +551,7 @@ fun ShareDailyCheckInScreen(
               .fillMaxWidth()
               .padding(horizontal = 20.dp, vertical = 8.dp)
           ) {
+<<<<<<< HEAD
             val roleColors = SegmentedButtonDefaults.colors(
               activeContainerColor = MaterialTheme.colorScheme.primary,
               activeContentColor = MaterialTheme.colorScheme.onPrimary,
@@ -427,30 +560,43 @@ fun ShareDailyCheckInScreen(
               inactiveContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
               inactiveBorderColor = MaterialTheme.colorScheme.outlineVariant
             )
+=======
+>>>>>>> origin/main
             SegmentedButton(
               selected = selectedRole == "DOCTOR",
               onClick = { selectedRole = "DOCTOR" },
               shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+<<<<<<< HEAD
               colors = roleColors,
               icon = { Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(18.dp)) }
             ) {
               Text("Doctors", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp)
             }
+=======
+              icon = { Icon(Icons.Default.Person, contentDescription = null) }
+            ) { Text("Doctors") }
+>>>>>>> origin/main
             SegmentedButton(
               selected = selectedRole == "ASHA_WORKER",
               onClick = { selectedRole = "ASHA_WORKER" },
               shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+<<<<<<< HEAD
               colors = roleColors,
               icon = { Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(18.dp)) }
             ) {
               Text("ASHA workers", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp)
             }
+=======
+              icon = { Icon(Icons.Default.Person, contentDescription = null) }
+            ) { Text("ASHA workers") }
+>>>>>>> origin/main
           }
           OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
             modifier = Modifier
               .fillMaxWidth()
+<<<<<<< HEAD
               .padding(horizontal = 20.dp, vertical = 6.dp),
             singleLine = true,
             shape = RoundedCornerShape(16.dp),
@@ -495,6 +641,28 @@ fun ShareDailyCheckInScreen(
               focusedTextColor = MaterialTheme.colorScheme.onSurface,
               unfocusedTextColor = MaterialTheme.colorScheme.onSurface
             )
+=======
+              .height(52.dp)
+              .padding(horizontal = 20.dp, vertical = 4.dp),
+            singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            placeholder = {
+              Text(
+                text = "Search name, email or place",
+                fontSize = 12.sp,
+                maxLines = 1,
+                softWrap = false
+              )
+            },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            trailingIcon = {
+              if (query.isNotBlank()) {
+                IconButton(onClick = { searchQuery = "" }) {
+                  Icon(Icons.Default.Close, contentDescription = "Clear search")
+                }
+              }
+            }
+>>>>>>> origin/main
           )
           providerError?.let { StepMessage(text = it, isError = true, onRetry = { refreshToken += 1 }) }
           if (isLoadingProviders) {
@@ -562,7 +730,11 @@ fun ShareDailyCheckInScreen(
         1 -> {
           StepHeading(
             title = "Choose the check-ins",
+<<<<<<< HEAD
             supporting = "Select the visits you want to share and the time range."
+=======
+            subtitle = "Start with a preset, then fine-tune the list manually. Every selected check-in is included."
+>>>>>>> origin/main
           )
           Column(
             modifier = Modifier
@@ -570,6 +742,7 @@ fun ShareDailyCheckInScreen(
               .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
           ) {
+<<<<<<< HEAD
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
               RangeButton("Last 7 days", rangeMode == CheckInRangeMode.LAST_7, Modifier.weight(1f)) {
                 applyRange(CheckInRangeMode.LAST_7)
@@ -580,6 +753,26 @@ fun ShareDailyCheckInScreen(
               RangeButton("Custom range", rangeMode == CheckInRangeMode.CUSTOM, Modifier.weight(1f)) {
                 applyRange(CheckInRangeMode.CUSTOM)
               }
+=======
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+              RangeButton("Last 7 days", rangeMode == CheckInRangeMode.LAST_7, Modifier.weight(1f)) {
+                applyRange(CheckInRangeMode.LAST_7)
+              }
+              RangeButton("Last 20 days", rangeMode == CheckInRangeMode.LAST_20, Modifier.weight(1f)) {
+                applyRange(CheckInRangeMode.LAST_20)
+              }
+              RangeButton("Last 30 days", rangeMode == CheckInRangeMode.LAST_30, Modifier.weight(1f)) {
+                applyRange(CheckInRangeMode.LAST_30)
+              }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+              RangeButton("Custom range", rangeMode == CheckInRangeMode.CUSTOM, Modifier.weight(1f)) {
+                applyRange(CheckInRangeMode.CUSTOM)
+              }
+              RangeButton("Pick manually", rangeMode == CheckInRangeMode.MANUAL, Modifier.weight(1f)) {
+                applyRange(CheckInRangeMode.MANUAL)
+              }
+>>>>>>> origin/main
             }
             if (rangeMode == CheckInRangeMode.CUSTOM) {
               Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -655,7 +848,11 @@ fun ShareDailyCheckInScreen(
         2 -> {
           StepHeading(
             title = "Add a note",
+<<<<<<< HEAD
             supporting = "Add context that helps your care team understand your day."
+=======
+            subtitle = "Optional. Add a written note, a voice note, both, or neither."
+>>>>>>> origin/main
           )
           Column(
             modifier = Modifier
@@ -666,16 +863,25 @@ fun ShareDailyCheckInScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
           ) {
             Surface(
+<<<<<<< HEAD
               shape = RoundedCornerShape(20.dp),
               color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
               border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
               tonalElevation = 2.dp
             ) {
               Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+=======
+              shape = RoundedCornerShape(16.dp),
+              color = MaterialTheme.colorScheme.surface,
+              border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+              Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+>>>>>>> origin/main
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable {
                   addTextNote = !addTextNote
                   if (!addTextNote) textNote = ""
                 }) {
+<<<<<<< HEAD
                   Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
                     Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
                       Icon(Icons.Default.Description, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(20.dp))
@@ -683,6 +889,11 @@ fun ShareDailyCheckInScreen(
                   }
                   Spacer(modifier = Modifier.size(12.dp))
                   Column(modifier = Modifier.weight(1f)) {
+=======
+                  Checkbox(checked = addTextNote, onCheckedChange = null)
+                  Spacer(modifier = Modifier.size(8.dp))
+                  Column {
+>>>>>>> origin/main
                     Text("Text note", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold)
                     Text(
                       text = "Write anything your care team should know.",
@@ -690,15 +901,22 @@ fun ShareDailyCheckInScreen(
                       color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                   }
+<<<<<<< HEAD
                   Switch(checked = addTextNote, onCheckedChange = { addTextNote = it; if (!it) textNote = "" })
+=======
+>>>>>>> origin/main
                 }
                 if (addTextNote) {
                   OutlinedTextField(
                     value = textNote,
                     onValueChange = { textNote = it },
                     modifier = Modifier.fillMaxWidth().height(140.dp),
+<<<<<<< HEAD
                     shape = RoundedCornerShape(18.dp),
                     label = { Text("Your note") },
+=======
+                    shape = RoundedCornerShape(14.dp),
+>>>>>>> origin/main
                     placeholder = { Text("For example: BP was high after work today.") },
                     maxLines = 6
                   )
@@ -706,12 +924,20 @@ fun ShareDailyCheckInScreen(
               }
             }
             Surface(
+<<<<<<< HEAD
               shape = RoundedCornerShape(20.dp),
               color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
               border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
               tonalElevation = 2.dp
             ) {
               Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+=======
+              shape = RoundedCornerShape(16.dp),
+              color = MaterialTheme.colorScheme.surface,
+              border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+              Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+>>>>>>> origin/main
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable {
                   if (addVoiceNote) {
                     stopVoiceIfRecording()
@@ -723,6 +949,7 @@ fun ShareDailyCheckInScreen(
                     addVoiceNote = true
                   }
                 }) {
+<<<<<<< HEAD
                   Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
                     Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
                       Icon(Icons.Default.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(20.dp))
@@ -730,6 +957,11 @@ fun ShareDailyCheckInScreen(
                   }
                   Spacer(modifier = Modifier.size(12.dp))
                   Column(modifier = Modifier.weight(1f)) {
+=======
+                  Checkbox(checked = addVoiceNote, onCheckedChange = null)
+                  Spacer(modifier = Modifier.size(8.dp))
+                  Column {
+>>>>>>> origin/main
                     Text("Voice note", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold)
                     Text(
                       text = "Record up to 60 seconds.",
@@ -737,6 +969,7 @@ fun ShareDailyCheckInScreen(
                       color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                   }
+<<<<<<< HEAD
                   Switch(checked = addVoiceNote, onCheckedChange = {
                     if (it) addVoiceNote = true else {
                       stopVoiceIfRecording()
@@ -746,6 +979,8 @@ fun ShareDailyCheckInScreen(
                       addVoiceNote = false
                     }
                   })
+=======
+>>>>>>> origin/main
                 }
                 if (addVoiceNote) {
                   Row(
@@ -797,7 +1032,11 @@ fun ShareDailyCheckInScreen(
         else -> {
           StepHeading(
             title = "Confirm sharing details",
+<<<<<<< HEAD
             supporting = "Review what will be shared before you send."
+=======
+            subtitle = "Check everything below before sending it to your care team."
+>>>>>>> origin/main
           )
           Column(
             modifier = Modifier
@@ -808,6 +1047,7 @@ fun ShareDailyCheckInScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
           ) {
             Surface(
+<<<<<<< HEAD
               shape = RoundedCornerShape(20.dp),
               color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
               border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
@@ -835,6 +1075,13 @@ fun ShareDailyCheckInScreen(
                   )
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+=======
+              shape = RoundedCornerShape(18.dp),
+              color = MaterialTheme.colorScheme.surface,
+              border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+              Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+>>>>>>> origin/main
                 SummaryLine("Recipients", recipientSummary)
                 SummaryLine("Check-ins", "${selectedCheckIns.size} selected")
                 SummaryLine(
@@ -847,10 +1094,15 @@ fun ShareDailyCheckInScreen(
             Text(
               text = "Included check-ins",
               fontFamily = ModernDisplayFontFamily,
+<<<<<<< HEAD
               fontSize = 15.sp,
               fontWeight = FontWeight.Bold,
               color = MaterialTheme.colorScheme.onSurface,
               modifier = Modifier.padding(top = 2.dp)
+=======
+              fontSize = 13.sp,
+              fontWeight = FontWeight.Bold
+>>>>>>> origin/main
             )
             Surface(
               shape = RoundedCornerShape(16.dp),
@@ -867,12 +1119,15 @@ fun ShareDailyCheckInScreen(
           }
         }
       }
+<<<<<<< HEAD
           }
         }
 
       HorizontalDivider(
         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
       )
+=======
+>>>>>>> origin/main
 
       Row(
         modifier = Modifier
@@ -887,6 +1142,7 @@ fun ShareDailyCheckInScreen(
           enabled = !isSharing,
           modifier = Modifier
             .weight(1f)
+<<<<<<< HEAD
             .height(52.dp),
           shape = RoundedCornerShape(16.dp)
         ) {
@@ -895,6 +1151,12 @@ fun ShareDailyCheckInScreen(
             fontFamily = ModernDisplayFontFamily,
             fontWeight = FontWeight.SemiBold
           )
+=======
+            .height(50.dp),
+          shape = RoundedCornerShape(14.dp)
+        ) {
+          Text(if (step == 3) "Cancel" else "Back")
+>>>>>>> origin/main
         }
         Button(
           onClick = {
@@ -939,8 +1201,13 @@ fun ShareDailyCheckInScreen(
           },
           modifier = Modifier
             .weight(1.4f)
+<<<<<<< HEAD
             .height(52.dp),
           shape = RoundedCornerShape(16.dp)
+=======
+            .height(50.dp),
+          shape = RoundedCornerShape(14.dp)
+>>>>>>> origin/main
         ) {
           if (isSharing) {
             CircularProgressIndicator(
@@ -955,8 +1222,11 @@ fun ShareDailyCheckInScreen(
                 2 -> "Review details"
                 else -> "Confirm and share"
               },
+<<<<<<< HEAD
               fontFamily = ModernDisplayFontFamily,
               fontWeight = FontWeight.Bold,
+=======
+>>>>>>> origin/main
               maxLines = 1,
               overflow = TextOverflow.Ellipsis
             )
@@ -969,6 +1239,7 @@ fun ShareDailyCheckInScreen(
 }
 
 @Composable
+<<<<<<< HEAD
 private fun StepHeading(title: String, supporting: String? = null) {
   Column(
     modifier = Modifier
@@ -1009,12 +1280,30 @@ private fun StepHeading(title: String, supporting: String? = null) {
         modifier = Modifier.padding(start = 44.dp)
       )
     }
+=======
+private fun StepHeading(title: String, subtitle: String) {
+  Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
+    Text(
+      text = title,
+      fontFamily = ModernDisplayFontFamily,
+      fontSize = 20.sp,
+      fontWeight = FontWeight.Bold
+    )
+    Text(
+      text = subtitle,
+      fontFamily = ModernDisplayFontFamily,
+      fontSize = 12.5.sp,
+      color = MaterialTheme.colorScheme.onSurfaceVariant,
+      modifier = Modifier.padding(top = 4.dp)
+    )
+>>>>>>> origin/main
   }
 }
 
 @Composable
 private fun StepMessage(text: String, isError: Boolean, onRetry: (() -> Unit)?) {
   Surface(
+<<<<<<< HEAD
     shape = RoundedCornerShape(14.dp),
     color = if (isError) {
       MaterialTheme.colorScheme.errorContainer
@@ -1038,15 +1327,30 @@ private fun StepMessage(text: String, isError: Boolean, onRetry: (() -> Unit)?) 
         },
         modifier = Modifier.size(18.dp)
       )
+=======
+    shape = RoundedCornerShape(12.dp),
+    color = if (isError) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
+    modifier = Modifier.fillMaxWidth()
+  ) {
+    Row(
+      modifier = Modifier.padding(12.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+>>>>>>> origin/main
       Text(
         text = text,
         fontFamily = ModernDisplayFontFamily,
         fontSize = 12.sp,
+<<<<<<< HEAD
         color = if (isError) {
           MaterialTheme.colorScheme.onErrorContainer
         } else {
           MaterialTheme.colorScheme.onPrimaryContainer
         },
+=======
+        color = if (isError) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.primary,
+>>>>>>> origin/main
         modifier = Modifier.weight(1f)
       )
       if (onRetry != null) {
@@ -1076,6 +1380,7 @@ private fun BoxStepLoading(modifier: Modifier = Modifier) {
 
 @Composable
 private fun RangeButton(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+<<<<<<< HEAD
   Surface(
     onClick = onClick,
     modifier = modifier.height(38.dp),
@@ -1096,6 +1401,18 @@ private fun RangeButton(text: String, selected: Boolean, modifier: Modifier = Mo
         maxLines = 1
       )
     }
+=======
+  OutlinedButton(
+    onClick = onClick,
+    modifier = modifier.height(44.dp),
+    shape = RoundedCornerShape(12.dp),
+    colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
+      containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+      contentColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    )
+  ) {
+    Text(text, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+>>>>>>> origin/main
   }
 }
 
@@ -1106,6 +1423,7 @@ private fun RecipientRow(
   selected: Boolean,
   onToggle: () -> Unit
 ) {
+<<<<<<< HEAD
   val displayName = if (role == "DOCTOR" && !member.name.startsWith("Dr.", ignoreCase = true)) {
     "Dr. ${member.name}"
   } else {
@@ -1138,11 +1456,21 @@ private fun RecipientRow(
       }
     ),
     tonalElevation = if (selected) 0.dp else 1.dp,
+=======
+  Surface(
+    shape = RoundedCornerShape(14.dp),
+    color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+    border = BorderStroke(
+      1.dp,
+      if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    ),
+>>>>>>> origin/main
     modifier = Modifier
       .fillMaxWidth()
       .clickable(onClick = onToggle)
   ) {
     Row(
+<<<<<<< HEAD
       modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
@@ -1157,10 +1485,27 @@ private fun RecipientRow(
           text = displayName,
           fontFamily = ModernDisplayFontFamily,
           fontSize = 13.5.sp,
+=======
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Checkbox(checked = selected, onCheckedChange = { onToggle() })
+      Spacer(modifier = Modifier.size(8.dp))
+      Column(modifier = Modifier.weight(1f)) {
+        Text(
+          text = if (role == "DOCTOR" && !member.name.startsWith("Dr.", ignoreCase = true)) {
+            "Dr. ${member.name}"
+          } else {
+            member.name.ifBlank { "Provider no longer listed" }
+          },
+          fontFamily = ModernDisplayFontFamily,
+          fontSize = 13.sp,
+>>>>>>> origin/main
           fontWeight = FontWeight.Bold,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis
         )
+<<<<<<< HEAD
         if (details.isNotBlank()) {
           Text(
             text = details,
@@ -1202,6 +1547,32 @@ private fun SelectionIndicator(selected: Boolean, size: Int = 24) {
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onPrimary,
         modifier = Modifier.size((size * 0.58f).dp)
+=======
+        Text(
+          text = if (role == "DOCTOR") {
+            listOf(member.specialty, member.facility, member.district)
+              .filter { it.isNotBlank() }
+              .joinToString(" · ")
+              .ifBlank { member.email }
+          } else {
+            listOf(member.assignedVillage, member.district)
+              .filter { it.isNotBlank() }
+              .joinToString(" · ")
+              .ifBlank { member.email }
+          },
+          fontFamily = ModernDisplayFontFamily,
+          fontSize = 11.sp,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+      Spacer(modifier = Modifier.size(10.dp))
+      ApprovalProfilePhoto(
+        photoDocumentId = member.photoDocumentId,
+        fallbackIcon = Icons.Default.Person,
+        size = 42.dp
+>>>>>>> origin/main
       )
     }
   }
@@ -1215,6 +1586,7 @@ private fun ShareCheckInRow(
   readOnly: Boolean = false
 ) {
   Surface(
+<<<<<<< HEAD
     shape = RoundedCornerShape(16.dp),
     color = if (selected) {
       MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
@@ -1230,6 +1602,11 @@ private fun ShareCheckInRow(
       }
     ),
     tonalElevation = if (selected) 0.dp else 1.dp,
+=======
+    shape = RoundedCornerShape(12.dp),
+    color = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f) else MaterialTheme.colorScheme.surface,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+>>>>>>> origin/main
     modifier = if (readOnly) {
       Modifier.fillMaxWidth()
     } else {
@@ -1237,6 +1614,7 @@ private fun ShareCheckInRow(
     }
   ) {
     Row(
+<<<<<<< HEAD
       modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
@@ -1268,6 +1646,25 @@ private fun ShareCheckInRow(
       Column(modifier = Modifier.weight(1f)) {
         Text(
           text = log.overallFeeling.ifBlank { "Daily check-in" },
+=======
+      modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      if (readOnly) {
+        Icon(
+          imageVector = Icons.Default.Check,
+          contentDescription = null,
+          tint = LocalHealthColors.current.success,
+          modifier = Modifier.size(20.dp)
+        )
+      } else {
+        Checkbox(checked = selected, onCheckedChange = { onToggle() })
+      }
+      Spacer(modifier = Modifier.size(8.dp))
+      Column(modifier = Modifier.weight(1f)) {
+        Text(
+          text = "${formatShareDate(log.timestamp)} · ${log.overallFeeling}",
+>>>>>>> origin/main
           fontFamily = ModernDisplayFontFamily,
           fontSize = 12.5.sp,
           fontWeight = FontWeight.Bold,
@@ -1288,8 +1685,11 @@ private fun ShareCheckInRow(
           overflow = TextOverflow.Ellipsis
         )
       }
+<<<<<<< HEAD
       Spacer(Modifier.size(10.dp))
       SelectionIndicator(selected = selected, size = 22)
+=======
+>>>>>>> origin/main
     }
   }
 }

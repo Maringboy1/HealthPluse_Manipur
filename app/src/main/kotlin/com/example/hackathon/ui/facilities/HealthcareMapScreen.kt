@@ -12,12 +12,17 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+<<<<<<< HEAD
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+=======
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+>>>>>>> origin/main
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,11 +39,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+=======
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -50,21 +60,33 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+<<<<<<< HEAD
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FilterList
+<<<<<<< HEAD
+=======
+import androidx.compose.material.icons.filled.HelpOutline
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.LocalPhone
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
+<<<<<<< HEAD
+=======
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -104,12 +126,17 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+<<<<<<< HEAD
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.res.stringResource
+=======
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+>>>>>>> origin/main
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -121,10 +148,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+<<<<<<< HEAD
 import coil.ImageLoader
 import coil.compose.AsyncImage
 import coil.decode.GifDecoder
 import com.example.hackathon.R
+=======
+import coil.compose.AsyncImage
+>>>>>>> origin/main
 import com.example.hackathon.data.emergency.LiveLocationManager
 import com.example.hackathon.data.model.FacilityLocationValidation
 import com.example.hackathon.data.model.FacilityOpenStatus
@@ -149,6 +180,10 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 
 private const val SAVED_FACILITIES_KEY = "manipur-care-saved-v1"
+<<<<<<< HEAD
+=======
+private const val HELP_SEEN_KEY = "manipur-help-seen-v1"
+>>>>>>> origin/main
 
 /**
  * Fully native map screen. MapLibre renders Manipur boundaries and published facility pins;
@@ -163,6 +198,7 @@ fun HealthcareMapScreen(
 ) {
   val context = LocalContext.current
   val lifecycleOwner = LocalLifecycleOwner.current
+<<<<<<< HEAD
   val density = LocalDensity.current
   val scope = rememberCoroutineScope()
   val focusRequester = remember { FocusRequester() }
@@ -171,6 +207,10 @@ fun HealthcareMapScreen(
       .components { add(GifDecoder.Factory()) }
       .build()
   }
+=======
+  val scope = rememberCoroutineScope()
+  val focusRequester = remember { FocusRequester() }
+>>>>>>> origin/main
 
   val facilities = remember { FacilitiesRepository.getFacilities(context) }
   val districtCentres = remember { NativeMapGeometry.districtCentres(context) }
@@ -178,7 +218,11 @@ fun HealthcareMapScreen(
 
   val darkMap = LocalAppThemeIsDark.current
   var language by remember { mutableStateOf(MapLanguage.ENGLISH) }
+<<<<<<< HEAD
   var satellite by remember { mutableStateOf(true) }
+=======
+  var satellite by remember { mutableStateOf(false) }
+>>>>>>> origin/main
   var query by remember { mutableStateOf("") }
   var searchFocused by remember { mutableStateOf(false) }
   var suggestionIndex by remember { mutableIntStateOf(-1) }
@@ -189,8 +233,13 @@ fun HealthcareMapScreen(
   var selectedFacilityId by remember { mutableStateOf<String?>(null) }
   var savedIds by remember { mutableStateOf(loadSavedFacilities(context)) }
   var panelExpanded by remember { mutableStateOf(false) }
+<<<<<<< HEAD
   var inlineSearch by remember { mutableStateOf(false) }
   var hideUi by remember { mutableStateOf(false) }
+=======
+  var hideUi by remember { mutableStateOf(false) }
+  var helpVisible by remember { mutableStateOf(!prefs.getBoolean(HELP_SEEN_KEY, false)) }
+>>>>>>> origin/main
   var sosVisible by remember { mutableStateOf(false) }
   var suggestMode by remember { mutableStateOf(false) }
   var suggestedPin by remember { mutableStateOf<Pair<Double, Double>?>(null) }
@@ -208,11 +257,17 @@ fun HealthcareMapScreen(
   var toast by remember { mutableStateOf<String?>(null) }
   var locationRequestedByUser by remember { mutableStateOf(false) }
   var mapViewRef by remember { mutableStateOf<MapView?>(null) }
+<<<<<<< HEAD
   var headerHeight by remember { mutableStateOf(0.dp) }
 
   val liveLocation by LiveLocationManager.liveLocation.collectAsState()
   val controller = remember { NativeMapController(context) }
   LaunchedEffect(controller) { controller.applyBasemap(true) }
+=======
+
+  val liveLocation by LiveLocationManager.liveLocation.collectAsState()
+  val controller = remember { NativeMapController(context) }
+>>>>>>> origin/main
 
   val locationPermissionLauncher = rememberLauncherForActivityResult(
     ActivityResultContracts.RequestMultiplePermissions()
@@ -249,6 +304,14 @@ fun HealthcareMapScreen(
     toast = message
   }
 
+<<<<<<< HEAD
+=======
+  fun markHelpSeen() {
+    helpVisible = false
+    prefs.edit().putBoolean(HELP_SEEN_KEY, true).apply()
+  }
+
+>>>>>>> origin/main
   fun clearSelectedFacility() {
     selectedFacilityId = null
     routeResult = null
@@ -329,7 +392,10 @@ fun HealthcareMapScreen(
         controller.flyTo(suggestion.latitude, suggestion.longitude, 13.5)
       }
     }
+<<<<<<< HEAD
     inlineSearch = false
+=======
+>>>>>>> origin/main
     searchFocused = false
     suggestionIndex = -1
   }
@@ -348,8 +414,11 @@ fun HealthcareMapScreen(
         selectedDistrict = null
         clearSelectedFacility()
         panelExpanded = true
+<<<<<<< HEAD
         inlineSearch = false
         searchFocused = false
+=======
+>>>>>>> origin/main
         controller.flyTo(place.latitude, place.longitude, 13.5)
       } else {
         showToast("No Manipur place matched that search.")
@@ -491,6 +560,10 @@ fun HealthcareMapScreen(
   BackHandler(enabled = true) {
     when {
       sosVisible -> sosVisible = false
+<<<<<<< HEAD
+=======
+      helpVisible -> markHelpSeen()
+>>>>>>> origin/main
       hideUi -> hideUi = false
       suggestMode -> {
         suggestMode = false
@@ -498,20 +571,27 @@ fun HealthcareMapScreen(
         onSiteAttested = false
         controller.setDroppedPin(null, null)
       }
+<<<<<<< HEAD
       selectedFacilityId != null -> {
         clearSelectedFacility()
         panelExpanded = true
       }
+=======
+      selectedFacilityId != null -> clearSelectedFacility()
+>>>>>>> origin/main
       selectedPlace != null || selectedDistrict != null -> {
         selectedPlace = null
         selectedDistrict = null
       }
+<<<<<<< HEAD
       inlineSearch -> {
         inlineSearch = false
         query = ""
         searchFocused = false
         suggestions = emptyList()
       }
+=======
+>>>>>>> origin/main
       searchFocused || query.isNotBlank() -> {
         query = ""
         searchFocused = false
@@ -522,12 +602,39 @@ fun HealthcareMapScreen(
     }
   }
 
+<<<<<<< HEAD
   Box(
+=======
+  Column(
+>>>>>>> origin/main
     modifier = modifier
       .fillMaxSize()
       .background(MaterialTheme.colorScheme.background)
   ) {
+<<<<<<< HEAD
     AndroidView(
+=======
+    ModernScreenHeader(
+      title = "Facility map",
+      subtitle = "Native map · published pins only · verify before travel",
+      onBack = onBackClick,
+      actions = {
+        MapLanguageToggle(
+          language = language,
+          onToggle = {
+            language = if (language == MapLanguage.ENGLISH) {
+              MapLanguage.MEITEILON
+            } else {
+              MapLanguage.ENGLISH
+            }
+          }
+        )
+      }
+    )
+
+    Box(modifier = Modifier.fillMaxSize()) {
+      AndroidView(
+>>>>>>> origin/main
         modifier = Modifier.fillMaxSize(),
         factory = { factoryContext ->
           runCatching<android.view.View> {
@@ -551,19 +658,28 @@ fun HealthcareMapScreen(
         Column(
           modifier = Modifier
             .align(Alignment.TopEnd)
+<<<<<<< HEAD
             .padding(start = 12.dp, top = headerHeight + 12.dp, end = 12.dp, bottom = 12.dp),
+=======
+            .padding(12.dp),
+>>>>>>> origin/main
           verticalArrangement = Arrangement.spacedBy(8.dp),
           horizontalAlignment = Alignment.End
         ) {
           MapControlButton(
             icon = Icons.Filled.Layers,
+<<<<<<< HEAD
             label = if (satellite) "Satellite" else "Terrain",
+=======
+            label = if (satellite) "Satellite" else "Roadmap",
+>>>>>>> origin/main
             contentDescription = "Toggle basemap"
           ) {
             satellite = !satellite
             controller.applyBasemap(satellite)
           }
           MapControlButton(Icons.Filled.MyLocation, "Locate", "Show my location") { requestLocation() }
+<<<<<<< HEAD
           MapControlButton(
             icon = Icons.Filled.Warning,
             label = stringResource(R.string.sos_send),
@@ -571,6 +687,10 @@ fun HealthcareMapScreen(
             gifModel = "file:///android_asset/sos.gif",
             imageLoader = gifImageLoader
           ) { sosVisible = true }
+=======
+          MapControlButton(Icons.Filled.Warning, "SOS", "Emergency help") { sosVisible = true }
+          MapControlButton(Icons.Filled.HelpOutline, "Help", "Map legend") { helpVisible = true }
+>>>>>>> origin/main
           MapControlButton(Icons.Filled.Download, "Offline", "Cache current view offline") {
             controller.cacheCurrentView { message -> showToast(message) }
           }
@@ -580,7 +700,11 @@ fun HealthcareMapScreen(
         MapControlButton(
           modifier = Modifier
             .align(Alignment.TopEnd)
+<<<<<<< HEAD
             .padding(start = 12.dp, top = headerHeight + 12.dp, end = 12.dp, bottom = 12.dp),
+=======
+            .padding(12.dp),
+>>>>>>> origin/main
           icon = Icons.Filled.Layers,
           label = mapText(language, "showUI"),
           contentDescription = "Show map controls"
@@ -607,6 +731,30 @@ fun HealthcareMapScreen(
         }
       }
 
+<<<<<<< HEAD
+=======
+      Surface(
+        modifier = Modifier
+          .align(Alignment.BottomCenter)
+          .padding(bottom = if (panelExpanded || selectedFacility != null) 0.dp else 12.dp),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)
+      ) {
+        Text(
+          text = String.format(
+            "%.4f, %.4f · z%.1f · ~%d m",
+            cameraInfo.first,
+            cameraInfo.second,
+            cameraInfo.third,
+            mapScaleMeters(cameraInfo.first, cameraInfo.third)
+          ),
+          modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+          style = MaterialTheme.typography.labelSmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+      }
+
+>>>>>>> origin/main
       if (!hideUi && selectedFacility == null && !suggestMode) {
         DirectoryPanel(
           expanded = panelExpanded,
@@ -615,8 +763,11 @@ fun HealthcareMapScreen(
           onQueryChange = { query = it },
           searchFocused = searchFocused,
           onFocusChange = { searchFocused = it },
+<<<<<<< HEAD
           inlineSearch = inlineSearch,
           onInlineSearchChange = { inlineSearch = it },
+=======
+>>>>>>> origin/main
           focusRequester = focusRequester,
           suggestionIndex = suggestionIndex,
           onSuggestionIndexChange = { suggestionIndex = it },
@@ -633,12 +784,30 @@ fun HealthcareMapScreen(
           facilities = filteredFacilities,
           savedIds = savedIds,
           language = language,
+<<<<<<< HEAD
+=======
+          onReset = {
+            query = ""
+            selectedDistrict = null
+            selectedPlace = null
+            tierFilter = "all"
+            serviceFilter = "any"
+            clearSelectedFacility()
+            controller.setDroppedPin(null, null)
+            routingOriginPin = null
+            controller.showAllManipur()
+          },
+>>>>>>> origin/main
           onDistrictClick = { selectedDistrict = it; panelExpanded = true; flyToDistrict(it) },
           onFacilityClick = { selectedFacilityId = it; panelExpanded = false },
           onToggleSaved = { id ->
             savedIds = if (savedIds.contains(id)) savedIds - id else savedIds + id
+<<<<<<< HEAD
           },
           mapReady = mapReady
+=======
+          }
+>>>>>>> origin/main
         )
       }
 
@@ -652,10 +821,13 @@ fun HealthcareMapScreen(
           routeLoading = routeLoading,
           routeOrigin = routeOrigin,
           onRouteModeChange = { routeMode = it },
+<<<<<<< HEAD
           onBackToList = {
             clearSelectedFacility()
             panelExpanded = true
           },
+=======
+>>>>>>> origin/main
           onClose = ::clearSelectedFacility,
           onToggleSaved = {
             savedIds = if (savedIds.contains(facility.id)) savedIds - facility.id else savedIds + facility.id
@@ -704,6 +876,7 @@ fun HealthcareMapScreen(
         )
       }
 
+<<<<<<< HEAD
       AnimatedVisibility(
         visible = sosVisible,
         modifier = Modifier.zIndex(3f),
@@ -718,6 +891,9 @@ fun HealthcareMapScreen(
             targetOffsetY = { it / 14 }
           )
       ) {
+=======
+      if (sosVisible) {
+>>>>>>> origin/main
         val sosLatitude = if (locationAvailable) liveLocation.latitude else cameraInfo.first
         val sosLongitude = if (locationAvailable) liveLocation.longitude else cameraInfo.second
         EmergencyHelpOverlay(
@@ -740,6 +916,13 @@ fun HealthcareMapScreen(
         )
       }
 
+<<<<<<< HEAD
+=======
+      if (helpVisible) {
+        HelpOverlay(language = language, onClose = ::markHelpSeen)
+      }
+
+>>>>>>> origin/main
       toast?.let { message ->
         Surface(
           modifier = Modifier
@@ -756,6 +939,7 @@ fun HealthcareMapScreen(
           )
         }
       }
+<<<<<<< HEAD
 
       ModernScreenHeader(
         modifier = Modifier
@@ -778,6 +962,10 @@ fun HealthcareMapScreen(
         }
       )
     }
+=======
+    }
+  }
+>>>>>>> origin/main
 }
 
 @Composable
@@ -829,8 +1017,11 @@ private fun MapControlButton(
   label: String?,
   contentDescription: String,
   modifier: Modifier = Modifier,
+<<<<<<< HEAD
   gifModel: Any? = null,
   imageLoader: ImageLoader? = null,
+=======
+>>>>>>> origin/main
   onClick: () -> Unit
 ) {
   Surface(
@@ -847,6 +1038,7 @@ private fun MapControlButton(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
+<<<<<<< HEAD
       if (gifModel != null && imageLoader != null) {
         AsyncImage(
           model = gifModel,
@@ -860,6 +1052,9 @@ private fun MapControlButton(
       } else {
         Icon(icon, contentDescription = contentDescription, modifier = Modifier.size(18.dp))
       }
+=======
+      Icon(icon, contentDescription = contentDescription, modifier = Modifier.size(18.dp))
+>>>>>>> origin/main
       if (!label.isNullOrBlank()) {
         Text(label, style = MaterialTheme.typography.labelMedium)
       }
@@ -875,8 +1070,11 @@ private fun BoxScope.DirectoryPanel(
   onQueryChange: (String) -> Unit,
   searchFocused: Boolean,
   onFocusChange: (Boolean) -> Unit,
+<<<<<<< HEAD
   inlineSearch: Boolean,
   onInlineSearchChange: (Boolean) -> Unit,
+=======
+>>>>>>> origin/main
   focusRequester: FocusRequester,
   suggestionIndex: Int,
   onSuggestionIndexChange: (Int) -> Unit,
@@ -893,14 +1091,22 @@ private fun BoxScope.DirectoryPanel(
   facilities: List<HealthcareFacility>,
   savedIds: Set<String>,
   language: MapLanguage,
+<<<<<<< HEAD
   onDistrictClick: (String) -> Unit,
   onFacilityClick: (String) -> Unit,
   onToggleSaved: (String) -> Unit,
   mapReady: Boolean = true
+=======
+  onReset: () -> Unit,
+  onDistrictClick: (String) -> Unit,
+  onFacilityClick: (String) -> Unit,
+  onToggleSaved: (String) -> Unit
+>>>>>>> origin/main
 ) {
   var activeFilterTab by remember { mutableStateOf("care") }
   var filtersOpen by remember { mutableStateOf(false) }
   val hasActiveFilters = tierFilter != "all" || serviceFilter != "any"
+<<<<<<< HEAD
 
   LaunchedEffect(inlineSearch) {
     if (inlineSearch) {
@@ -918,10 +1124,14 @@ private fun BoxScope.DirectoryPanel(
     }
   }
 
+=======
+  val facilitiesCountLabel = "${facilities.size} published"
+>>>>>>> origin/main
   Surface(
     modifier = Modifier
       .align(Alignment.BottomCenter)
       .padding(horizontal = 12.dp, vertical = 12.dp)
+<<<<<<< HEAD
       .imePadding()
       .then(
         when {
@@ -931,6 +1141,16 @@ private fun BoxScope.DirectoryPanel(
             .heightIn(max = 680.dp)
           inlineSearch -> Modifier.fillMaxWidth()
           else -> Modifier.widthIn(max = 260.dp)
+=======
+      .then(
+        if (expanded) {
+          Modifier
+            .fillMaxWidth()
+            .fillMaxHeight(0.82f)
+            .heightIn(max = 680.dp)
+        } else {
+          Modifier.widthIn(max = 260.dp)
+>>>>>>> origin/main
         }
       ),
     shape = RoundedCornerShape(28.dp),
@@ -940,6 +1160,7 @@ private fun BoxScope.DirectoryPanel(
       MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
     ),
     tonalElevation = 0.dp,
+<<<<<<< HEAD
     shadowElevation = if (mapReady) 10.dp else 0.dp
   ) {
     if (!expanded) {
@@ -1088,11 +1309,46 @@ private fun BoxScope.DirectoryPanel(
           Text(
             text = mapText(language, "healthcare"),
             modifier = Modifier.weight(1f),
+=======
+    shadowElevation = 10.dp
+  ) {
+    if (!expanded) {
+      Row(
+        modifier = Modifier
+          .clip(RoundedCornerShape(AppRadius.floating))
+          .clickable(
+            role = Role.Button,
+            onClickLabel = "Expand healthcare facilities",
+            onClick = onToggle
+          )
+          .padding(horizontal = 18.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        Surface(
+          shape = CircleShape,
+          color = MaterialTheme.colorScheme.primaryContainer,
+          contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+          modifier = Modifier.size(36.dp)
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = Icons.Filled.Search,
+              contentDescription = null,
+              modifier = Modifier.size(18.dp)
+            )
+          }
+        }
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = mapText(language, "healthcare"),
+>>>>>>> origin/main
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
           )
+<<<<<<< HEAD
           if (hasActiveFilters) {
             Box(
               modifier = Modifier
@@ -1107,6 +1363,29 @@ private fun BoxScope.DirectoryPanel(
             modifier = Modifier.size(18.dp)
           )
         }
+=======
+          Text(
+            text = "$facilitiesCountLabel · Tap to open",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
+        if (hasActiveFilters) {
+          Box(
+            modifier = Modifier
+              .size(8.dp)
+              .clip(CircleShape)
+              .background(MaterialTheme.colorScheme.primary)
+          )
+        }
+        Icon(
+          imageVector = Icons.Filled.ExpandLess,
+          contentDescription = "Expand directory",
+          modifier = Modifier.size(18.dp)
+        )
+>>>>>>> origin/main
       }
     } else {
       Column(
@@ -1127,6 +1406,7 @@ private fun BoxScope.DirectoryPanel(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)
       ) {
+<<<<<<< HEAD
         Text(
           text = mapText(language, "healthcare"),
           modifier = Modifier.weight(1f),
@@ -1136,6 +1416,23 @@ private fun BoxScope.DirectoryPanel(
           maxLines = 1,
           overflow = TextOverflow.Ellipsis
         )
+=======
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = mapText(language, "healthcare"),
+            fontFamily = ModernDisplayFontFamily,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+          Text(
+            text = "Search, filter and open published records",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+          )
+        }
+>>>>>>> origin/main
         Surface(
           shape = RoundedCornerShape(AppRadius.control),
           color = MaterialTheme.colorScheme.primaryContainer,
@@ -1238,11 +1535,29 @@ private fun BoxScope.DirectoryPanel(
                 .verticalScroll(rememberScrollState())
             ) {
               suggestions.forEachIndexed { index, suggestion ->
+<<<<<<< HEAD
                 SuggestionRow(
                   suggestion = suggestion,
                   active = index == suggestionIndex,
                   onClick = { onSuggestionClick(suggestion) }
                 )
+=======
+                val active = index == suggestionIndex
+                Surface(
+                  modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onSuggestionClick(suggestion) }
+                    .padding(vertical = 2.dp),
+                  shape = RoundedCornerShape(AppRadius.control),
+                  color = if (active) MaterialTheme.colorScheme.primaryContainer
+                  else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                ) {
+                  Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)) {
+                    Text(suggestion.label, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(suggestion.meta, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                  }
+                }
+>>>>>>> origin/main
               }
             }
           }
@@ -1399,6 +1714,34 @@ private fun BoxScope.DirectoryPanel(
             }
           }
 
+<<<<<<< HEAD
+=======
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Text(
+              text = "Published facilities",
+              style = MaterialTheme.typography.titleSmall,
+              fontWeight = FontWeight.Bold,
+              maxLines = 1
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              TextButton(onClick = onReset) { Text(mapText(language, "allManipur")) }
+              if (district != null) {
+                Text(
+                  text = district,
+                  style = MaterialTheme.typography.labelMedium,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis
+                )
+              }
+            }
+          }
+
+>>>>>>> origin/main
           LazyColumn(
             modifier = Modifier
               .fillMaxWidth()
@@ -1424,6 +1767,7 @@ private fun BoxScope.DirectoryPanel(
 }
 
 @Composable
+<<<<<<< HEAD
 private fun SuggestionRow(
   suggestion: SearchSuggestion,
   active: Boolean,
@@ -1457,6 +1801,8 @@ private fun SuggestionRow(
 }
 
 @Composable
+=======
+>>>>>>> origin/main
 private fun DirectoryFilterTab(
   label: String,
   selected: Boolean,
@@ -1592,7 +1938,11 @@ private fun FacilityRow(
       }
       IconButton(onClick = onToggleSaved) {
         Icon(
+<<<<<<< HEAD
           imageVector = if (isSaved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+=======
+          imageVector = if (isSaved) Icons.Filled.Star else Icons.Filled.StarBorder,
+>>>>>>> origin/main
           contentDescription = if (isSaved) "Remove saved facility" else "Save facility",
           tint = if (isSaved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -1611,7 +1961,10 @@ private fun BoxScope.FacilityDetailPanel(
   routeLoading: Boolean,
   routeOrigin: Pair<Double, Double>?,
   onRouteModeChange: (String) -> Unit,
+<<<<<<< HEAD
   onBackToList: () -> Unit,
+=======
+>>>>>>> origin/main
   onClose: () -> Unit,
   onToggleSaved: () -> Unit,
   onNavigate: () -> Unit,
@@ -1623,6 +1976,7 @@ private fun BoxScope.FacilityDetailPanel(
   onBook: () -> Unit,
   onSuggestPin: () -> Unit
 ) {
+<<<<<<< HEAD
   val status = facility.getOperatingInfo()
   val phone = facility.phone.ifBlank { facility.phoneNumber }
   val services = (facility.services + facility.specialties + facility.knownServices).distinct()
@@ -1640,12 +1994,18 @@ private fun BoxScope.FacilityDetailPanel(
     else -> MaterialTheme.colorScheme.onErrorContainer
   }
 
+=======
+>>>>>>> origin/main
   Surface(
     modifier = Modifier
       .align(Alignment.BottomCenter)
       .fillMaxWidth()
+<<<<<<< HEAD
       .fillMaxHeight(0.9f)
       .heightIn(max = 640.dp),
+=======
+      .heightIn(max = 560.dp),
+>>>>>>> origin/main
     shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
     color = MaterialTheme.colorScheme.surface,
     border = BorderStroke(
@@ -1655,6 +2015,7 @@ private fun BoxScope.FacilityDetailPanel(
     tonalElevation = 0.dp,
     shadowElevation = 10.dp
   ) {
+<<<<<<< HEAD
     Column(modifier = Modifier.fillMaxSize()) {
       Column(
         modifier = Modifier.padding(
@@ -1916,6 +2277,127 @@ private fun BoxScope.FacilityDetailPanel(
           OutlinedButton(onClick = onSuggestPin, modifier = Modifier.fillMaxWidth()) {
             Text(mapText(language, "suggestPin"))
           }
+=======
+    Column(
+      modifier = Modifier
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.md),
+      verticalArrangement = Arrangement.spacedBy(AppSpacing.md)
+    ) {
+      Box(
+        modifier = Modifier
+          .align(Alignment.CenterHorizontally)
+          .padding(bottom = AppSpacing.sm)
+          .size(width = 36.dp, height = 4.dp)
+          .clip(CircleShape)
+          .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.75f))
+      )
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = onClose) { Text(mapText(language, "back")) }
+        Spacer(Modifier.weight(1f))
+        IconButton(onClick = onToggleSaved) {
+          Icon(
+            if (isSaved) Icons.Filled.Star else Icons.Filled.StarBorder,
+            contentDescription = "Save facility"
+          )
+        }
+        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Close") }
+      }
+      Text(facility.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+      Text("${facility.id} · ${facility.district} · ${facility.type}", style = MaterialTheme.typography.labelMedium)
+      val status = facility.getOperatingInfo()
+      Text(
+        status.label,
+        style = MaterialTheme.typography.labelLarge,
+        color = when (status.status) {
+          FacilityOpenStatus.OPEN_24_7 -> MaterialTheme.colorScheme.primary
+          FacilityOpenStatus.REPORTED, FacilityOpenStatus.UNVERIFIED -> MaterialTheme.colorScheme.onSurfaceVariant
+          else -> MaterialTheme.colorScheme.error
+        }
+      )
+      if (status.status == FacilityOpenStatus.REPORTED || status.status == FacilityOpenStatus.UNVERIFIED) {
+        Text(status.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+      if (!facility.hasUsableMapPin) {
+        Text(mapText(language, "addressOnly"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+      }
+      Text(
+        text = "FACILITY DETAILS",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+      DetailRow("Address", listOf(facility.address, facility.pincode).filter { it.isNotBlank() }.joinToString(" · "))
+      DetailRow("Hours", facility.openingHours)
+      DetailRow("Beds", if (facility.bedCount > 0) facility.bedCount.toString() else "Not published")
+      DetailRow("Phone", facility.phone.ifBlank { facility.phoneNumber }.ifBlank { "Not published" })
+      DetailRow("Ownership", facility.ownership.ifBlank { "Not published" })
+      DetailRow(
+        mapText(language, "plusCode"),
+        if (facility.hasUsableMapPin) OpenLocationCode.encode(facility.latitude, facility.longitude) else "Unavailable without a verified pin"
+      )
+      if ((facility.services + facility.specialties + facility.knownServices).isNotEmpty()) {
+        Text(
+          (facility.services + facility.specialties + facility.knownServices).distinct().joinToString(" · "),
+          style = MaterialTheme.typography.bodySmall
+        )
+      }
+      if (facility.abPmjayListed == true) {
+        Text("PM-JAY listed · confirm current empanelment with the facility.", style = MaterialTheme.typography.labelSmall)
+      }
+      if (facility.directoryNotes.isNotBlank()) {
+        Text(facility.directoryNotes, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+      }
+
+      HorizontalDivider()
+      Text(
+        text = "ROUTE",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+      Text("Route", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+      Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf("drive" to "Drive", "walk" to "Walk", "cycle" to "Cycle").forEach { (key, label) ->
+          FilterChip(selected = routeMode == key, onClick = { onRouteModeChange(key) }, label = { Text(label) })
+        }
+      }
+      when {
+        routeLoading -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+          Text("Calculating route…", style = MaterialTheme.typography.bodySmall)
+        }
+        routeResult != null -> Text(
+          text = if (routeResult!!.isFallback) {
+            "Direct distance ${formatDistance(routeResult!!.distanceKm)} · live road route unavailable."
+          } else {
+            "${formatDistance(routeResult!!.distanceKm)} · about ${routeResult!!.etaMinutes} min · ${routeMode.lowercase()} route"
+          },
+          style = MaterialTheme.typography.bodySmall
+        )
+        routeOrigin == null || !facility.hasUsableMapPin ->
+          Text("Enable location or long-press the map to drop a route origin.", style = MaterialTheme.typography.bodySmall)
+      }
+
+      Text(
+        text = "ACTIONS",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+      Row(
+        modifier = Modifier.horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)
+      ) {
+        Button(onClick = onNavigate, enabled = facility.hasUsableMapPin) { Text(mapText(language, "navigate")) }
+        OutlinedButton(onClick = onCall) { Text(mapText(language, "call")) }
+        OutlinedButton(onClick = onAmbulance) { Text("Ambulance 108") }
+        OutlinedButton(onClick = onAmbulance102) { Text("102") }
+        OutlinedButton(onClick = onCopyCoordinates, enabled = facility.hasUsableMapPin) { Text("Copy coordinates") }
+        OutlinedButton(onClick = onShare) { Text(mapText(language, "shareNative")) }
+      }
+      Button(onClick = onBook, modifier = Modifier.fillMaxWidth()) { Text(mapText(language, "bookOnline")) }
+      if (!facility.hasUsableMapPin) {
+        OutlinedButton(onClick = onSuggestPin, modifier = Modifier.fillMaxWidth()) {
+          Text(mapText(language, "suggestPin"))
+>>>>>>> origin/main
         }
       }
     }
@@ -2005,6 +2487,14 @@ private fun EmergencyHelpOverlay(
   val mapsUrl = "https://maps.google.com/?q=${String.format("%.5f", latitude)},${String.format("%.5f", longitude)}"
   val coordinateLabel = if (isCurrentLocation) "My last available location" else "Map center (not my confirmed location)"
   val message = "${mapText(language, "iNeedHelp")} $coordinateLabel: ${String.format("%.5f, %.5f", latitude, longitude)} Plus Code: $plusCode $mapsUrl".take(300)
+<<<<<<< HEAD
+=======
+  val honestyText = if (isCurrentLocation) {
+    "Last available device location. No emergency call is made; no delivery is confirmed."
+  } else {
+    "Map center, not your confirmed location. No emergency call is made; no delivery is confirmed."
+  }
+>>>>>>> origin/main
   val helplines = listOf(
     "112" to "Emergency",
     "108" to "Ambulance",
@@ -2021,13 +2511,18 @@ private fun EmergencyHelpOverlay(
   }
 
   Surface(
+<<<<<<< HEAD
     modifier = Modifier
       .fillMaxSize()
       .zIndex(3f),
+=======
+    modifier = Modifier.fillMaxSize(),
+>>>>>>> origin/main
     color = MaterialTheme.colorScheme.surface
   ) {
     Column(
       modifier = Modifier
+<<<<<<< HEAD
         .fillMaxSize()
         .statusBarsPadding()
         .navigationBarsPadding()
@@ -2041,10 +2536,18 @@ private fun EmergencyHelpOverlay(
         ),
         verticalAlignment = Alignment.CenterVertically
       ) {
+=======
+        .verticalScroll(rememberScrollState())
+        .padding(20.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+>>>>>>> origin/main
         Surface(
           shape = CircleShape,
           color = MaterialTheme.colorScheme.errorContainer,
           contentColor = MaterialTheme.colorScheme.error,
+<<<<<<< HEAD
           modifier = Modifier.size(44.dp)
         ) {
           Box(contentAlignment = Alignment.Center) {
@@ -2052,6 +2555,15 @@ private fun EmergencyHelpOverlay(
           }
         }
         Spacer(Modifier.width(AppSpacing.sm))
+=======
+          modifier = Modifier.size(40.dp)
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(Icons.Filled.Warning, contentDescription = null, modifier = Modifier.size(22.dp))
+          }
+        }
+        Spacer(Modifier.width(10.dp))
+>>>>>>> origin/main
         Column(modifier = Modifier.weight(1f)) {
           Text(
             text = mapText(language, "sosTools"),
@@ -2067,6 +2579,7 @@ private fun EmergencyHelpOverlay(
             overflow = TextOverflow.Ellipsis
           )
         }
+<<<<<<< HEAD
         IconButton(onClick = onClose) {
           Icon(Icons.Filled.Close, contentDescription = "Close")
         }
@@ -2104,10 +2617,48 @@ private fun EmergencyHelpOverlay(
                 text = coordinateLabel,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+=======
+        IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Close") }
+      }
+
+      Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f)
+      ) {
+        Text(
+          text = honestyText,
+          modifier = Modifier.padding(14.dp),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurface
+        )
+      }
+
+      Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+      ) {
+        Column(
+          modifier = Modifier.padding(16.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+          DetailRow(coordinateLabel, String.format("%.5f, %.5f", latitude, longitude))
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+              Text(
+                text = mapText(language, "plusCode"),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+              )
+              Text(
+                text = plusCode,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+>>>>>>> origin/main
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
               )
             }
+<<<<<<< HEAD
             Text(
               text = String.format("%.5f, %.5f", latitude, longitude),
               style = MaterialTheme.typography.titleMedium,
@@ -2198,10 +2749,17 @@ private fun EmergencyHelpOverlay(
                 onClick = { onCall(phone) },
                 modifier = Modifier.fillMaxWidth(),
                 primary = true
+=======
+            IconButton(onClick = { onCopy("Plus Code", plusCode) }) {
+              Icon(
+                imageVector = Icons.Filled.ContentCopy,
+                contentDescription = mapText(language, "copy")
+>>>>>>> origin/main
               )
             }
           }
         }
+<<<<<<< HEAD
 
         Text(
           text = mapText(language, "helplines"),
@@ -2227,11 +2785,81 @@ private fun EmergencyHelpOverlay(
                       Intent(Intent.ACTION_VIEW, Uri.parse("https://esanjeevani.mohfw.gov.in/"))
                     )
                   }
+=======
+      }
+
+      if (!liveAvailable) {
+        SosActionButton(
+          text = "Turn on location",
+          onClick = onRequestLocation,
+          modifier = Modifier.fillMaxWidth()
+        )
+      }
+
+      if (nearest != null) {
+        val phone = nearest.first.phone.ifBlank { nearest.first.phoneNumber }
+        Surface(
+          shape = RoundedCornerShape(18.dp),
+          color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+        ) {
+          Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+          ) {
+            Text(
+              text = mapText(language, "nearest"),
+              style = MaterialTheme.typography.labelSmall,
+              color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            Text(
+              text = nearest.first.name,
+              style = MaterialTheme.typography.titleSmall,
+              fontWeight = FontWeight.Bold,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis
+            )
+            Text(
+              text = formatDistance(nearest.second),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            SosActionButton(
+              text = "${mapText(language, "callNow")} $phone",
+              onClick = { onCall(phone) },
+              modifier = Modifier.fillMaxWidth(),
+              primary = true
+            )
+          }
+        }
+      }
+
+      Text(
+        text = mapText(language, "helplines"),
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold
+      )
+      helplines.chunked(2).forEach { row ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          row.forEach { (number, label) ->
+            SosHelplineButton(
+              number = number,
+              label = label,
+              modifier = Modifier.weight(1f)
+            ) {
+              if (number.all { it.isDigit() }) {
+                onCall(number)
+              } else {
+                runCatching {
+                  overlayContext.startActivity(
+                    Intent(Intent.ACTION_VIEW, Uri.parse("https://esanjeevani.mohfw.gov.in/"))
+                  )
+>>>>>>> origin/main
                 }
               }
             }
           }
         }
+<<<<<<< HEAD
 
         Row(
           modifier = Modifier.fillMaxWidth(),
@@ -2299,6 +2927,32 @@ private fun SosCallTile(
         text = label,
         style = MaterialTheme.typography.labelSmall,
         maxLines = 1,
+=======
+      }
+
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SosActionButton(
+          text = mapText(language, "sendSms"),
+          onClick = ::sendSms,
+          modifier = Modifier.weight(1f)
+        )
+        SosActionButton(
+          text = mapText(language, "sendWhatsapp"),
+          onClick = { onShare(message) },
+          modifier = Modifier.weight(1f)
+        )
+        SosActionButton(
+          text = mapText(language, "shareNative"),
+          onClick = { onShare(message) },
+          modifier = Modifier.weight(1f)
+        )
+      }
+      Text(
+        text = mapText(language, "privacySos"),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 2,
+>>>>>>> origin/main
         overflow = TextOverflow.Ellipsis
       )
     }
@@ -2374,8 +3028,45 @@ private fun SosHelplineButton(
   }
 }
 
+<<<<<<< HEAD
+=======
+@Composable
+private fun BoxScope.HelpOverlay(language: MapLanguage, onClose: () -> Unit) {
+  Surface(
+    modifier = Modifier
+      .align(Alignment.Center)
+      .padding(24.dp)
+      .fillMaxWidth(),
+    shape = RoundedCornerShape(24.dp),
+    color = MaterialTheme.colorScheme.surface,
+    tonalElevation = 4.dp
+  ) {
+    Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Text("Map legend & tips", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+      Text("Red pin · emergency, tertiary or district hospital", style = MaterialTheme.typography.bodySmall)
+      Text("Blue pin · community health centre", style = MaterialTheme.typography.bodySmall)
+      Text("Green pin · primary health centre", style = MaterialTheme.typography.bodySmall)
+      Text("Purple pin · private or diagnostic facility", style = MaterialTheme.typography.bodySmall)
+      Text("Numbered circle · grouped facilities; tap to zoom in", style = MaterialTheme.typography.bodySmall)
+      Text("Long-press the map to drop a route origin.", style = MaterialTheme.typography.bodySmall)
+      Text("Only published coordinates appear as pins. Address-only facilities stay in the directory.", style = MaterialTheme.typography.bodySmall)
+      Text("Use arrow keys to choose a result, Enter to open, Escape to close.", style = MaterialTheme.typography.labelSmall)
+      Text(mapText(language, "verifyNote"), style = MaterialTheme.typography.labelSmall)
+      Button(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text("Got it") }
+    }
+  }
+}
+
+>>>>>>> origin/main
 private fun loadSavedFacilities(context: Context): Set<String> {
   val prefs = context.getSharedPreferences("healthpulse-map", Context.MODE_PRIVATE)
   return prefs.getStringSet(SAVED_FACILITIES_KEY, emptySet()) ?: emptySet()
 }
 
+<<<<<<< HEAD
+=======
+private fun mapScaleMeters(latitude: Double, zoom: Double): Int {
+  val metersPerPixel = 156543.03392 * cos(Math.toRadians(latitude)) / Math.pow(2.0, zoom)
+  return (metersPerPixel * 100).roundToInt()
+}
+>>>>>>> origin/main

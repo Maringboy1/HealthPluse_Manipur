@@ -226,7 +226,10 @@ flowchart TD
 - Opens a native interactive Manipur healthcare map with search, filters, routing, SOS, and saved places.
 - Moves appointment, payment, and QR ticket handling to a real service URL supplied by an administrator.
 - Keeps weak-network behavior honest with local drafts, queued sync, backoff, retry, and SMS/dialer SOS.
+<<<<<<< HEAD
 - Generates an **offline emergency health card** with a QR code containing blood group, allergies, emergency contact, current medicines, and last vitals — scannable by any doctor, ASHA worker, or paramedic without internet.
+=======
+>>>>>>> origin/main
 
 ---
 
@@ -277,7 +280,10 @@ flowchart TD
 - **Notices:** health camps, vaccination, outbreak warnings, expiry, and read-aloud.
 - **Schemes:** CMHT, PM-JAY, JSSK information with voice summaries.
 - **Health Pass:** dedicated future-facing screen; QR issuance is not claimed as complete.
+<<<<<<< HEAD
 - **Emergency health card:** one tap from Home or Profile opens a full-screen offline QR card with blood group, allergies, emergency contact, current medicines, and last vitals. Includes consent gate, Hide/Renew controls, and a share sheet.
+=======
+>>>>>>> origin/main
 - **Profile:** theme control, privacy-conscious AI preference, device-local consent acknowledgement, feedback email draft.
 
 ### 2. Doctor
@@ -291,7 +297,10 @@ flowchart TD
 - Local visit summaries from deterministic Kotlin rules, not a certified diagnosis.
 - Real local KPIs: shared cases, red-priority count, AI-handover availability, active notices.
 - Notice and e-prescription wording clearly says what is local and what has not been sent.
+<<<<<<< HEAD
 - **Scan health card:** on the Patients tab, a "Scan a health card" button opens the photo picker, decodes the patient's emergency QR, and shows blood group, allergies, contact, medicines, and vitals with a staleness warning if the card is more than 30 days old.
+=======
+>>>>>>> origin/main
 
 ### 3. ASHA worker
 
@@ -303,7 +312,10 @@ flowchart TD
 - Receives village SOS alerts when Firebase messaging is deployed/configured.
 - Shows real receipt counts only when available; otherwise says receipts are unavailable.
 - Home-visit logging is clearly labelled **draft only** and not saved/sent.
+<<<<<<< HEAD
 - **Scan health card:** on the roster screen, a "Scan a patient health card" button decodes the emergency QR and displays blood group, allergies, contact, medicines, and vitals for field use.
+=======
+>>>>>>> origin/main
 
 ### 4. Administrator
 
@@ -483,8 +495,13 @@ Only the showcase material is kept here. The project source code is not included
 | **Medicine change history** | Patients see who changed a medicine, when, and why. | Medication events are appended to the care timeline and shown beside adherence. |
 | **Medication adherence loop** | Reminders connect to care review. | Marking taken or missed is recorded; missed doses can trigger ASHA follow-up only with consent. |
 | **Family caregiver mode** | A trusted family member can help with limited access. | Explicit patient consent defines which actions are allowed and can be revoked. |
+<<<<<<< HEAD
 | **Accessible emergency card** ✅ Now | Blood group, allergies, conditions, and emergency contact are available offline. | A minimal patient-held QR shows verified essentials; sensitive PDFs are not encoded into the QR. |
 | **Patient-held QR health pass** ✅ Now | Faster identification at a facility. | A signed QR contains minimal verified data and expires or refreshes under policy. |
+=======
+| **Accessible emergency card** | Blood group, allergies, conditions, and emergency contact are available offline. | A minimal patient-held QR shows verified essentials; sensitive PDFs are not encoded into the QR. |
+| **Patient-held QR health pass** | Faster identification at a facility. | A signed QR contains minimal verified data and expires or refreshes under policy. |
+>>>>>>> origin/main
 | **Personal health record** | Labs, prescriptions, vaccinations, MCH records, and visit summaries live together. | Each item carries source, date, and visibility; patient-controlled sharing applies. |
 | **Trusted source badges** | Approved doctor, verified ASHA, and data freshness are visible. | Badges come from server records and last-verified dates, not from local guesses. |
 | **Personalised AI assistant** | AI can use relevant health context with consent. | Only allow-listed broad labels are used; names, phones, addresses, IDs, UIDs, and health-card numbers stay excluded. |
@@ -615,8 +632,12 @@ Only the showcase material is kept here. The project source code is not included
 - User and admin Kotlin compilation passed.
 - User and admin unit-test suites passed.
 - User and admin debug APK assembly passed.
+<<<<<<< HEAD
 - Health card QR payload round-trip unit tests added and passing.
 - Regression tests cover native-map assets and library, no-localhost booking, payment/ticket bridge, floating bar placement and entrance, splash gating, safe MapLibre initialization, role navigation, status honesty, backend rules, facility parsing/filtering, speech policy, AI context allow-listing, and health card payload round-trip.
+=======
+- Regression tests cover native-map assets and library, no-localhost booking, payment/ticket bridge, floating bar placement and entrance, splash gating, safe MapLibre initialization, role navigation, status honesty, backend rules, facility parsing/filtering, speech policy, and AI context allow-listing.
+>>>>>>> origin/main
 - Previous builds were installed and smoke-tested on a USB device; the latest placement/splash/map-startup fixes require device reconnection to install.
 - Public GitHub tree and all README asset links were checked; the repository contains only `README.md`, `LICENSE`, and `assets/`.
 
@@ -638,7 +659,11 @@ Only the showcase material is kept here. The project source code is not included
 
 ## 🧾 Document status
 
+<<<<<<< HEAD
 - **Last updated:** 7 December 2026.
+=======
+- **Last updated:** 29 November 2026.
+>>>>>>> origin/main
 - **Scope:** GitHub showcase README, license, and logo only.
 - **Source code:** private during the hackathon for security; planned to be open sourced after the hackathon.
 

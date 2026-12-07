@@ -1,5 +1,6 @@
 package com.example.hackathon.ui.admin
 
+<<<<<<< HEAD
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -9,6 +10,10 @@ import android.net.Uri
 import android.provider.Settings
 import android.provider.Telephony
 import androidx.core.graphics.drawable.toBitmap
+=======
+import android.graphics.BitmapFactory
+import android.provider.Settings
+>>>>>>> origin/main
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -27,8 +32,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -43,7 +51,10 @@ import androidx.compose.material.icons.Icons
 
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Campaign
+<<<<<<< HEAD
 import androidx.compose.material.icons.automirrored.filled.Chat
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -59,7 +70,10 @@ import androidx.compose.material.icons.filled.Phone
 
 
 import androidx.compose.material.icons.filled.Shield
+<<<<<<< HEAD
 import androidx.compose.material.icons.filled.Sms
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.VerifiedUser
 
 import androidx.compose.material3.AlertDialog
@@ -87,7 +101,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+<<<<<<< HEAD
 import androidx.compose.runtime.saveable.rememberSaveable
+=======
+>>>>>>> origin/main
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
@@ -102,8 +119,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.layout.ContentScale
+<<<<<<< HEAD
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+=======
+>>>>>>> origin/main
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -191,8 +211,13 @@ fun AdminDashboardScreen(
   var rejectionTargetId by remember { mutableStateOf("") }
   var rejectionReasonInput by remember { mutableStateOf("") }
 
+<<<<<<< HEAD
   // Ready-to-send approval email shown after the approval write succeeds
   var approvedNoticeTarget by remember { mutableStateOf<ApprovalNoticeDraft?>(null) }
+=======
+  // Email queue confirmation shown after the approval write succeeds
+  var approvedNoticeTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
+>>>>>>> origin/main
 
   val communityAlerts by CommunityAlertsManager.alerts.collectAsState()
   val activeCommunityAlerts = remember(communityAlerts) { CommunityAlertsManager.activeAlerts() }
@@ -236,10 +261,16 @@ fun AdminDashboardScreen(
         adminName
       ).fold(
         onSuccess = {
+<<<<<<< HEAD
           val draft = buildDoctorApprovalNotice(doctor, adminName)
           approvedNoticeTarget = draft
           selectedDoctorForReview = null
           Toast.makeText(context, "Doctor account approved. Choose WhatsApp, SMS or Email to send the notice.", Toast.LENGTH_LONG).show()
+=======
+          approvedNoticeTarget = doctor.email to doctor.name
+          selectedDoctorForReview = null
+          Toast.makeText(context, "Doctor account approved. Automatic email notification is queued when backend email is configured.", Toast.LENGTH_LONG).show()
+>>>>>>> origin/main
         },
         onFailure = { error ->
           Toast.makeText(context, error.localizedMessage ?: "Could not approve this account.", Toast.LENGTH_LONG).show()
@@ -266,10 +297,16 @@ fun AdminDashboardScreen(
         assignedVillage = assignedVillage
       ).fold(
         onSuccess = {
+<<<<<<< HEAD
           val draft = buildAshaApprovalNotice(asha, assignedVillage, adminName)
           approvedNoticeTarget = draft
           selectedAshaForReview = null
           Toast.makeText(context, "ASHA approved and assigned to $assignedVillage. Choose WhatsApp, SMS or Email to send the notice.", Toast.LENGTH_LONG).show()
+=======
+          approvedNoticeTarget = asha.email to asha.name
+          selectedAshaForReview = null
+          Toast.makeText(context, "ASHA approved and assigned to $assignedVillage.", Toast.LENGTH_LONG).show()
+>>>>>>> origin/main
         },
         onFailure = { error ->
           Toast.makeText(context, error.localizedMessage ?: "Could not approve this account.", Toast.LENGTH_LONG).show()
@@ -884,10 +921,14 @@ fun AdminDashboardScreen(
         shape = RoundedCornerShape(AppRadius.section),
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
+<<<<<<< HEAD
         properties = DialogProperties(
           usePlatformDefaultWidth = false,
           decorFitsSystemWindows = false
         ),
+=======
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+>>>>>>> origin/main
         title = {
           Row(verticalAlignment = Alignment.CenterVertically) {
             ApprovalProfilePhoto(
@@ -917,10 +958,14 @@ fun AdminDashboardScreen(
         },
         text = {
           Column(
+<<<<<<< HEAD
             modifier = Modifier
               .heightIn(max = 460.dp)
               .verticalScroll(rememberScrollState())
               .imePadding(),
+=======
+            modifier = Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()),
+>>>>>>> origin/main
             verticalArrangement = Arrangement.spacedBy(8.dp)
           ) {
             DossierDetailRow(
@@ -1045,10 +1090,14 @@ fun AdminDashboardScreen(
         shape = RoundedCornerShape(AppRadius.section),
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
+<<<<<<< HEAD
         properties = DialogProperties(
           usePlatformDefaultWidth = false,
           decorFitsSystemWindows = false
         ),
+=======
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+>>>>>>> origin/main
         title = {
           Text(
             text = "Specify Rejection Reason",
@@ -1058,12 +1107,16 @@ fun AdminDashboardScreen(
           )
         },
         text = {
+<<<<<<< HEAD
           Column(
             modifier = Modifier
               .imePadding()
               .heightIn(max = 420.dp)
               .verticalScroll(rememberScrollState())
           ) {
+=======
+          Column {
+>>>>>>> origin/main
             Text(
               text = "Provide the administrative basis for rejection. This note will be recorded in the audit log and communicated to the applicant.",
               fontSize = 12.sp,
@@ -1111,6 +1164,7 @@ fun AdminDashboardScreen(
     }
 
     // =========================================================================
+<<<<<<< HEAD
     // APPROVAL NOTICE — CHOOSE EMAIL / WHATSAPP / SMS, THEN SEND
     // =========================================================================
     approvedNoticeTarget?.let { draft ->
@@ -1127,10 +1181,18 @@ fun AdminDashboardScreen(
       AlertDialog(
         onDismissRequest = { approvedNoticeTarget = null },
         properties = DialogProperties(decorFitsSystemWindows = false),
+=======
+    // APPROVAL EMAIL DISPATCH CONFIRMATION DIALOG
+    // =========================================================================
+    approvedNoticeTarget?.let { (email, name) ->
+      AlertDialog(
+        onDismissRequest = { approvedNoticeTarget = null },
+>>>>>>> origin/main
         shape = RoundedCornerShape(AppRadius.section),
         containerColor = MaterialTheme.colorScheme.surface,
         tonalElevation = 0.dp,
         icon = {
+<<<<<<< HEAD
           Icon(
             Icons.Default.Campaign,
             contentDescription = null,
@@ -1141,6 +1203,13 @@ fun AdminDashboardScreen(
         title = {
           Text(
             text = "Send approval notice",
+=======
+          Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = LocalHealthColors.current.success, modifier = Modifier.size(36.dp))
+        },
+        title = {
+          Text(
+            text = "Account Approved",
+>>>>>>> origin/main
             fontFamily = ModernDisplayFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
@@ -1148,6 +1217,7 @@ fun AdminDashboardScreen(
           )
         },
         text = {
+<<<<<<< HEAD
           Column(
             modifier = Modifier
               .imePadding()
@@ -1269,10 +1339,36 @@ fun AdminDashboardScreen(
                 )
               }
             }
+=======
+          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+              text = "$name has been activated. Once the backend and email sender are configured, an automatic email will be queued for:",
+              fontSize = 12.5.sp,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Surface(
+              shape = RoundedCornerShape(8.dp),
+              color = MaterialTheme.colorScheme.surfaceVariant,
+              modifier = Modifier.fillMaxWidth()
+            ) {
+              Text(
+                text = email,
+                fontFamily = ModernDisplayFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.sp,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(vertical = 8.dp)
+              )
+            }
+>>>>>>> origin/main
           }
         },
         confirmButton = {
           Button(
+<<<<<<< HEAD
             onClick = {
               val opened = launchApprovalNotice(
                 context = context,
@@ -1290,10 +1386,14 @@ fun AdminDashboardScreen(
               }
             },
             enabled = draft.isAvailable(selectedChannel),
+=======
+            onClick = { approvedNoticeTarget = null },
+>>>>>>> origin/main
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
             shape = RoundedCornerShape(AppRadius.control),
             modifier = Modifier.heightIn(min = 44.dp)
           ) {
+<<<<<<< HEAD
             Icon(
               imageVector = when (selectedChannel) {
                 ApprovalChannel.EMAIL -> Icons.Default.Email
@@ -1312,6 +1412,9 @@ fun AdminDashboardScreen(
         dismissButton = {
           TextButton(onClick = { approvedNoticeTarget = null }) {
             Text("Cancel", fontFamily = ModernDisplayFontFamily)
+=======
+            Text("Done")
+>>>>>>> origin/main
           }
         }
       )
@@ -1320,10 +1423,14 @@ fun AdminDashboardScreen(
     if (showNoticeComposer) {
       AlertDialog(
         onDismissRequest = { showNoticeComposer = false },
+<<<<<<< HEAD
         properties = DialogProperties(
           usePlatformDefaultWidth = false,
           decorFitsSystemWindows = false
         ),
+=======
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+>>>>>>> origin/main
         modifier = Modifier.fillMaxWidth(0.94f),
         title = {
           Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1334,10 +1441,14 @@ fun AdminDashboardScreen(
         },
         text = {
           Column(
+<<<<<<< HEAD
             modifier = Modifier
               .heightIn(max = 520.dp)
               .verticalScroll(rememberScrollState())
               .imePadding(),
+=======
+            modifier = Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()),
+>>>>>>> origin/main
             verticalArrangement = Arrangement.spacedBy(10.dp)
           ) {
             Text(
@@ -1463,8 +1574,12 @@ private val approvalPhotoFailures = mutableSetOf<String>()
 internal fun ApprovalProfilePhoto(
   photoDocumentId: String,
   fallbackIcon: ImageVector,
+<<<<<<< HEAD
   size: Dp,
   fallbackDrawableRes: Int? = null
+=======
+  size: Dp
+>>>>>>> origin/main
 ) {
   val photo by produceState<ImageBitmap?>(initialValue = null, key1 = photoDocumentId) {
     value = null
@@ -1506,6 +1621,7 @@ internal fun ApprovalProfilePhoto(
         contentScale = ContentScale.Crop,
         modifier = Modifier.fillMaxSize()
       )
+<<<<<<< HEAD
     } else if (fallbackDrawableRes != null) {
       Image(
         painter = painterResource(fallbackDrawableRes),
@@ -1513,6 +1629,8 @@ internal fun ApprovalProfilePhoto(
         contentScale = ContentScale.Crop,
         modifier = Modifier.fillMaxSize()
       )
+=======
+>>>>>>> origin/main
     } else {
       Icon(fallbackIcon, contentDescription = "Profile photo unavailable", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(size * 0.52f))
     }
@@ -1922,6 +2040,7 @@ private fun EmptyPendingState(title: String, subtitle: String) {
     }
   }
 }
+<<<<<<< HEAD
 
 
 private const val APPROVAL_PREFS = "approval_notice_prefs"
@@ -2300,3 +2419,5 @@ private fun ApprovalChannelChip(
     }
   }
 }
+=======
+>>>>>>> origin/main

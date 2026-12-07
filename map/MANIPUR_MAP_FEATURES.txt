@@ -1,0 +1,200 @@
+================================================================================
+MANIPUR HEALTHCARE MAP — FEATURE DOCUMENTATION & ROADMAP
+================================================================================
+File documented : manipur_healthcare_map.html  (single-file, zero-build web app)
+Map engine      : MapLibre GL JS (CDN)
+Data            : Embedded facility directory (127 facilities, 16 districts)
+Boundary data   : Manipur state + district polygons (LGD 2024 via BharatAtlas)
+Last updated    : 2026-11-29
+
+--------------------------------------------------------------------------------
+1. WHAT THIS APP IS
+--------------------------------------------------------------------------------
+A single self-contained HTML file that renders an interactive map of Manipur
+showing every healthcare facility in the embedded directory. It works offline
+for cached areas, supports light/dark themes, English/Meiteilon, and is built to
+run in a normal browser as well as inside an Android WebView wrapper.
+
+Open it by double-clicking the file or serving the folder (e.g. `python3 -m
+http.server`) and visiting the page in a browser.
+
+--------------------------------------------------------------------------------
+2. CURRENT FEATURES (already implemented)
+--------------------------------------------------------------------------------
+
+MAP & NAVIGATION
+- Deep zoom: scroll/pinch up to zoom level 19 (~30 m). Locate/Fix/Nearest/facility
+  fly-to animations zoom to level 15.
+- Basemap switch: Standard (CARTO) and Satellite imagery.
+- Theme switch: Light and Dark, independent of basemap.
+- "Manipur view" home button: fits the full state outline.
+- "Locate me": centers on the user only if inside Manipur (with accuracy circle).
+- "Drop pin": place a draggable reference pin to explore nearby care and to use as
+  a routing origin.
+- Live coordinate readout bar that follows the cursor.
+- Blank/outside-Manipur masking: everything outside the state polygon is dimmed so
+  stray roads/labels never show; the state outline stays crisp above the mask.
+- Clean-map / immersive mode: hide all controls (Esc or "Show UI" to restore).
+
+FACILITY PINS & CLUSTERS
+- Every hospital shows a YELLOW teardrop pin with a dark cross and white outline
+  (theme-independent, crisp in both light and dark).
+- Pins are HTML DOM markers (not WebGL symbols) so they render reliably in every
+  browser and theme; 127/127 visible when zoomed in.
+- Approximate-location pins are dimmed and flagged.
+- 24/7 emergency facilities get a pulsing yellow halo.
+- Low zoom: facilities collapse into numbered clusters (tap to expand/zoom).
+- High zoom: individual pins + hospital name labels fade in.
+- Hover/tap a pin or label -> tooltip + click opens the facility detail card.
+
+SEARCH & FILTERS
+- Search box: matches name, code, district, landmark, address and free place names.
+  * Live suggestions with the matched text highlighted.
+  * Full keyboard navigation (Up/Down/Enter/Esc) and "/" to focus search.
+  * Friendly "No matches" empty state.
+  * Unknown place names fall back to OpenStreetMap Nominatim geocoding.
+- Tier filters: All, 24/7 Emergency, Tertiary, District Hospital, CHC/PHC,
+  Pharmacies, CMHT, PM-JAY, Saved.
+- Service filters: Trauma/Casualty, ICU/NICU, Dialysis, Blood Bank, Maternity,
+  Diagnostic/MRI.
+- District selection (tap a district line/label) highlights and lists that district.
+- Saved facilities (star) persist in localStorage; "Saved" filter shows them.
+- Reset button returns to the full state.
+
+FACILITY DETAIL CARD
+- Code, ownership, type, district, status pill.
+- Landmark/address, OPD hours, bed capacity, map coordinates, phone.
+- Specialties/services tags and Government scheme badges (PM-JAY, CMHT).
+- Approximate-location warning + "Suggest Exact Pin" correction tool.
+- Action buttons: Navigate (Google Maps), Call, Ambulance 108, Ambulance 102,
+  Open in Maps, Copy coordinates, Share facility (native share / copy link).
+- Route summary card with travel-mode toggle (see below).
+
+ROUTING
+- Driving / Walking / Cycling modes (OSRM profiles driving/foot/bike).
+- Draws the route on the map and shows distance + estimated time.
+- 9-second timeout with straight-line fallback if live routing is unavailable.
+- Origin = your reference point (Locate me or Drop pin).
+
+SOS / EMERGENCY
+- "SOS · Nearest": finds the closest 24/7 emergency facility to your reference
+  point, flies to it, and offers navigation.
+- Emergency helplines popover (108 / 102 and related numbers).
+
+LANGUAGE
+- English <-> Meiteilon (Manipuri) toggle (EN / Meitei button); key UI strings are
+  translated via an i18n table.
+
+OFFLINE / PERFORMANCE
+- Tile cache: "Cache current view offline" stores map tiles in IndexedDB
+  (cache key manipur-tiles-v1) for offline reuse.
+- Boundary cache: last good state/district polygons saved locally and reused if the
+  network fetch fails.
+- DOM-marker pins keep rendering smooth and theme-safe.
+
+ANDROID / INTEGRATION
+- Android bridge: window.updateNativeLocation(lat,lng,accuracy) pushes device GPS
+  into the map; window.handleAndroidBack() handles the hardware back button;
+  window.AndroidMapBridge.bookAppointment(facility,district,code) hands the
+  selected facility to the app's online appointment screen.
+
+QUALITY / SAFETY
+- Data-freshness and "verify before emergency use" notes throughout.
+- Approximate coordinates are clearly flagged, never presented as exact.
+- No secrets/keys; all data is public directory data.
+
+--------------------------------------------------------------------------------
+3. DATA & SOURCES
+--------------------------------------------------------------------------------
+- Facilities: embedded JSON directory (127 records across 16 districts). Fields
+  include id, code, name, type, district, landmark, address, lat/lng, coordinate
+  status, is24x7, emergency status, OPD hours, specialties, known services, phone,
+  ambulance phone, bed capacity, ownership, source ids, and scheme listing.
+- Many records have no verified coordinates; those stay address-only in the
+  directory with no guessed map pin. The Suggest Exact Pin tool can still be
+  used to record a field-verified correction.
+- Boundaries: Local Government Directory (LGD) 2024 via BharatAtlas.
+- Basemap tiles: OpenStreetMap / CARTO; satellite imagery via the configured source.
+- Routing: OSRM public server. Geocoding fallback: OSM Nominatim.
+
+--------------------------------------------------------------------------------
+4. PROPOSED ADDITIONAL FEATURES (not yet built)
+--------------------------------------------------------------------------------
+Each item lists what it does, why it is useful, and rough complexity.
+
+A. HIGH VALUE, LOW/MEDIUM COMPLEXITY
+- A1. "Open now" real status + hours parser
+      Parse opdHours into open/closed by current time; show an "Open now" badge and
+      a filter. Useful for deciding where to go right now. (Medium)
+- A2. Nearby list sorted by distance
+      A "Nearest to me" list view using haversine from the reference point, with
+      distance shown per card. (Low)
+- A3. Deep-link / shareable view URL
+      Encode center+zoom+selected facility in the URL hash so a view can be shared
+      or bookmarked and restores on load. (Low)
+- A4. Print / export current view
+      "Print this district" or export the visible facility list to CSV for offline
+      use and field verification. (Low)
+- A5. Accessibility pass
+      Full keyboard focus order, ARIA labels, high-contrast focus rings, and screen-
+      reader announcements for search/result counts. (Low/Medium)
+- A6. Auto theme by system
+      Follow prefers-color-scheme by default with manual override. (Low)
+
+B. MEDIUM VALUE, MEDIUM COMPLEXITY
+- B1. Facility density heatmap + coverage stats
+      A toggleable heatmap layer and a stats panel (facilities per district, districts
+      with zero facilities, % with verified coords). Great for planning. (Medium)
+- B2. Compare / shortlist
+      Select 2-3 facilities to compare type, distance, services, beds side by side.
+      (Medium)
+- B3. Blood bank / pharmacy quick finder
+      One-tap "nearest blood bank" / "nearest pharmacy" using existing service data.
+      (Low/Medium)
+- B4. Route alternatives + avoid options
+      Show 1-2 route alternatives and toggles (avoid highways/tolls) from OSRM.
+      (Medium)
+- B5. Photo / image support per facility
+      Optional photo field with graceful placeholder; lightbox viewer. (Medium)
+- B6. Review / correction queue
+      Let users submit corrections (the Suggest-Pin tool exists) into a local queue
+      that can be exported for maintainers. (Medium)
+
+C. HIGHER COMPLEXITY / PLATFORM
+- C1. Installable PWA + full offline
+      Web app manifest + service worker so the whole app shell and data work offline
+      and it installs to the home screen. (Medium/High)
+- C2. Hindi + more languages
+      Extend the i18n table to Hindi and other regional languages. (Medium)
+- C3. Live data backend
+      Replace the embedded directory with a small API/CMS so facilities, hours and
+      coordinates stay current without editing the HTML. (High)
+- C4. User accounts & synced saved places
+      Cloud sync of saved facilities/notes across devices. (High)
+- C5. Emergency mode with call confirm
+      A one-screen SOS that confirms the nearest facility, dials, and shares live
+      location with a contact. (Medium/High)
+
+D. POLISH
+- D1. Onboarding hints for first-time users (beyond the current help popover).
+- D2. Subtle motion polish on pins, panel, and popovers (respecting reduced-motion).
+- D3. Map scale bar + north indicator.
+- D4. "Last updated" freshness chip per facility based on coordinate/source dates.
+
+--------------------------------------------------------------------------------
+5. SUGGESTED PRIORITY ORDER
+--------------------------------------------------------------------------------
+1) A2 Nearest list, A3 Shareable view URL, A6 Auto theme      (quick wins)
+2) A1 Open-now status, B1 Heatmap + stats, B3 Blood/pharmacy finder
+3) C1 Installable PWA + offline, A5 Accessibility, A4 CSV export
+4) B2 Compare, B4 Route alternatives, C2 Hindi
+5) C3 Live backend, C4 Accounts/sync, C5 Emergency SOS flow
+
+--------------------------------------------------------------------------------
+6. VERIFICATION NOTES
+--------------------------------------------------------------------------------
+- The app is validated with `node --check` on the extracted module and headless
+  Chrome (CDP) tests covering: deep zoom, theme switching, 127/127 pins in both
+  themes, search highlight/keyboard/no-match, travel-mode switching, and the
+  copy/share/help controls. No runtime exceptions observed.
+================================================================================

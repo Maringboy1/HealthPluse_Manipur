@@ -1,9 +1,29 @@
 package com.example.hackathon.ui.patient
 
 import android.provider.Settings
+<<<<<<< HEAD
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
+=======
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Medication
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Medication
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Medication
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.animation.core.Animatable
+>>>>>>> origin/main
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.LinearEasing
@@ -20,6 +40,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+<<<<<<< HEAD
+=======
+import androidx.compose.material3.Icon
+>>>>>>> origin/main
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -35,8 +59,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
+=======
+import androidx.compose.ui.graphics.vector.ImageVector
+>>>>>>> origin/main
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -44,8 +72,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+<<<<<<< HEAD
 import coil.compose.rememberAsyncImagePainter
 import com.example.hackathon.ui.shared.assetFileUri
+=======
+>>>>>>> origin/main
 import com.example.hackathon.ui.theme.ModernDisplayFontFamily
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -59,6 +90,7 @@ enum class PatientTab {
 }
 
 private data class BottomNavIcons(
+<<<<<<< HEAD
   val path: String
 )
 
@@ -67,6 +99,32 @@ private val MedicinesNavIcons = BottomNavIcons(assetFileUri("buttom_icons", "med
 private val AppointmentsNavIcons = BottomNavIcons(assetFileUri("buttom_icons", "appointment.png"))
 private val CareTeamNavIcons = BottomNavIcons(assetFileUri("buttom_icons", "care_team.png"))
 private val UpdatesNavIcons = BottomNavIcons(assetFileUri("buttom_icons", "updates.png"))
+=======
+  val inactive: ImageVector,
+  val active: ImageVector
+)
+
+private val HomeNavIcons = BottomNavIcons(
+  inactive = androidx.compose.material.icons.Icons.Outlined.Home,
+  active = androidx.compose.material.icons.Icons.Rounded.Home
+)
+private val MedicinesNavIcons = BottomNavIcons(
+  inactive = androidx.compose.material.icons.Icons.Outlined.Medication,
+  active = androidx.compose.material.icons.Icons.Rounded.Medication
+)
+private val AppointmentsNavIcons = BottomNavIcons(
+  inactive = androidx.compose.material.icons.Icons.Outlined.CalendarMonth,
+  active = androidx.compose.material.icons.Icons.Rounded.CalendarMonth
+)
+private val CareTeamNavIcons = BottomNavIcons(
+  inactive = androidx.compose.material.icons.Icons.Outlined.Groups,
+  active = androidx.compose.material.icons.Icons.Rounded.Groups
+)
+private val UpdatesNavIcons = BottomNavIcons(
+  inactive = androidx.compose.material.icons.Icons.Outlined.Notifications,
+  active = androidx.compose.material.icons.Icons.Rounded.Notifications
+)
+>>>>>>> origin/main
 
 @Composable
 private fun AnimatedBottomIcon(
@@ -76,6 +134,7 @@ private fun AnimatedBottomIcon(
   shakeToken: Int,
   animationsEnabled: Boolean
 ) {
+<<<<<<< HEAD
   val painter = rememberAsyncImagePainter(model = icons.path)
   val lift by animateDpAsState(
     targetValue = if (selected) (-6).dp else 0.dp,
@@ -101,6 +160,9 @@ private fun AnimatedBottomIcon(
     animationSpec = tween(200, easing = FastOutSlowInEasing),
     label = "bottom_icon_selected_scale"
   )
+=======
+  val imageVector = if (selected) icons.active else icons.inactive
+>>>>>>> origin/main
   val scale = remember { Animatable(1f) }
   val rotation = remember { Animatable(0f) }
   LaunchedEffect(shakeToken, animationsEnabled) {
@@ -123,6 +185,7 @@ private fun AnimatedBottomIcon(
       }
     }
   }
+<<<<<<< HEAD
   Image(
     painter = painter,
     contentDescription = contentDescription,
@@ -136,6 +199,17 @@ private fun AnimatedBottomIcon(
         scaleY = scale.value * selectedScale
         rotationZ = rotation.value
         alpha = iconAlpha
+=======
+  Icon(
+    imageVector = imageVector,
+    contentDescription = contentDescription,
+    modifier = Modifier
+      .size(28.dp)
+      .graphicsLayer {
+        scaleX = scale.value
+        scaleY = scale.value
+        rotationZ = rotation.value
+>>>>>>> origin/main
       }
   )
 }
@@ -146,7 +220,11 @@ private fun NavLabel(text: String) {
     text = text,
     style = MaterialTheme.typography.labelSmall.copy(
       fontFamily = ModernDisplayFontFamily,
+<<<<<<< HEAD
       fontSize = 7.5.sp
+=======
+      fontSize = 9.5.sp
+>>>>>>> origin/main
     ),
     maxLines = 1,
     softWrap = false,
@@ -215,7 +293,11 @@ fun PatientBottomBar(
       .navigationBarsPadding()
       .padding(horizontal = 16.dp)
       .padding(bottom = 4.dp)
+<<<<<<< HEAD
       .height(72.dp)
+=======
+      .height(64.dp)
+>>>>>>> origin/main
       .offset(y = hideOffset + (18.dp * (1f - appearProgress)))
       .graphicsLayer { alpha = barAlpha * appearProgress }
       .then(if (hidden) Modifier.clearAndSetSemantics {} else Modifier),
@@ -230,7 +312,11 @@ fun PatientBottomBar(
       verticalAlignment = Alignment.CenterVertically
     ) {
       NavigationBarItem(
+<<<<<<< HEAD
         modifier = Modifier.weight(1f).height(72.dp),
+=======
+        modifier = Modifier.weight(1f).height(64.dp),
+>>>>>>> origin/main
         enabled = barVisible && !collapsed,
         selected = activeTab == PatientTab.HOME,
         onClick = { handleTabClick(PatientTab.HOME) },
@@ -248,7 +334,11 @@ fun PatientBottomBar(
         colors = itemColors
       )
       NavigationBarItem(
+<<<<<<< HEAD
         modifier = Modifier.weight(1f).height(72.dp),
+=======
+        modifier = Modifier.weight(1f).height(64.dp),
+>>>>>>> origin/main
         enabled = barVisible && !collapsed,
         selected = activeTab == PatientTab.MEDICINES,
         onClick = { handleTabClick(PatientTab.MEDICINES) },
@@ -266,7 +356,11 @@ fun PatientBottomBar(
         colors = itemColors
       )
       NavigationBarItem(
+<<<<<<< HEAD
         modifier = Modifier.weight(1f).height(72.dp),
+=======
+        modifier = Modifier.weight(1f).height(64.dp),
+>>>>>>> origin/main
         enabled = barVisible && !collapsed,
         selected = activeTab == PatientTab.APPOINTMENTS,
         onClick = { handleTabClick(PatientTab.APPOINTMENTS) },
@@ -284,7 +378,11 @@ fun PatientBottomBar(
         colors = itemColors
       )
       NavigationBarItem(
+<<<<<<< HEAD
         modifier = Modifier.weight(1f).height(72.dp),
+=======
+        modifier = Modifier.weight(1f).height(64.dp),
+>>>>>>> origin/main
         enabled = barVisible && !collapsed,
         selected = activeTab == PatientTab.CARE_TEAM,
         onClick = { handleTabClick(PatientTab.CARE_TEAM) },
@@ -302,7 +400,11 @@ fun PatientBottomBar(
         colors = itemColors
       )
       NavigationBarItem(
+<<<<<<< HEAD
         modifier = Modifier.weight(1f).height(72.dp),
+=======
+        modifier = Modifier.weight(1f).height(64.dp),
+>>>>>>> origin/main
         enabled = barVisible && !collapsed,
         selected = activeTab == PatientTab.UPDATES,
         onClick = { handleTabClick(PatientTab.UPDATES) },

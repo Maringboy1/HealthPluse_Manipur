@@ -8,6 +8,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import com.example.hackathon.R
+<<<<<<< HEAD
 import com.example.hackathon.data.auth.ApiAuthTokenProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,17 +23,25 @@ import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+=======
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+>>>>>>> origin/main
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 object LocaleManager {
+<<<<<<< HEAD
   private const val HOSTED_TTS_URL = "https://healthpulse-manipur.vercel.app/api/tts"
   private const val HOSTED_TTS_MAX_CHARS = 1600
 
   private val speechScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
   private var hostedSpeechJob: Job? = null
 
+=======
+>>>>>>> origin/main
   private val _currentLanguage = MutableStateFlow(AppLanguage.ENGLISH)
   val currentLanguage: StateFlow<AppLanguage> = _currentLanguage.asStateFlow()
 
@@ -221,6 +230,7 @@ object LocaleManager {
     if (fallback != null && fallback != 0) {
       playAudioClip(pending.context, fallback) { pending.onCompletion?.invoke() }
     } else {
+<<<<<<< HEAD
       playHostedFallback(pending)
     }
   }
@@ -297,6 +307,9 @@ object LocaleManager {
     } catch (_: Exception) {
       runCatching { file.delete() }
       onCompletion()
+=======
+      pending.onCompletion?.invoke()
+>>>>>>> origin/main
     }
   }
 
@@ -328,8 +341,11 @@ object LocaleManager {
   }
 
   fun stopSpeaking() {
+<<<<<<< HEAD
     hostedSpeechJob?.cancel()
     hostedSpeechJob = null
+=======
+>>>>>>> origin/main
     tts?.stop()
     stopAudioClip()
     utteranceCompletions.clear()

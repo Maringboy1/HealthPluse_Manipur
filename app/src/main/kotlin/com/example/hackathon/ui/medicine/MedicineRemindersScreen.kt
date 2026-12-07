@@ -20,7 +20,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.size
@@ -34,7 +37,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+<<<<<<< HEAD
 import com.example.hackathon.ui.shared.assetFileUri
+=======
+>>>>>>> origin/main
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.Check
@@ -43,9 +49,15 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.Snooze
 import androidx.compose.material3.AlertDialog
+<<<<<<< HEAD
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+=======
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+>>>>>>> origin/main
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -65,12 +77,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+<<<<<<< HEAD
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+=======
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+>>>>>>> origin/main
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -114,6 +132,14 @@ fun MedicineRemindersScreen(
   modifier: Modifier = Modifier
 ) {
   val context = LocalContext.current
+<<<<<<< HEAD
+=======
+  val gifImageLoader = remember(context) {
+    ImageLoader.Builder(context)
+      .components { add(GifDecoder.Factory()) }
+      .build()
+  }
+>>>>>>> origin/main
   val lifecycleOwner = LocalLifecycleOwner.current
   val patient by HealthDataManager.patientProfile.collectAsState()
   val patientId = patient.uid.ifBlank { "local-device" }
@@ -127,12 +153,18 @@ fun MedicineRemindersScreen(
   var medicineName by remember { mutableStateOf("") }
   var prescribedDose by remember { mutableStateOf("") }
   var instructions by remember { mutableStateOf("") }
+<<<<<<< HEAD
   var timesPerDay by remember { mutableIntStateOf(1) }
   val doseHours = remember { mutableStateListOf(8, 13, 18, 21) }
   val doseMinutes = remember { mutableStateListOf(0, 0, 0, 0) }
   val doseTimeChosen = remember { mutableStateListOf(false, false, false, false) }
   var foodTiming by remember { mutableStateOf("After food") }
   var courseDays by remember { mutableIntStateOf(0) }
+=======
+  var selectedHour by remember { mutableIntStateOf(8) }
+  var selectedMinute by remember { mutableIntStateOf(0) }
+  var timeSelected by remember { mutableStateOf(false) }
+>>>>>>> origin/main
 
   fun refreshReminders() {
     medicines.clear()
@@ -183,6 +215,7 @@ fun MedicineRemindersScreen(
     medicineName = ""
     prescribedDose = ""
     instructions = ""
+<<<<<<< HEAD
     val defaultHours = listOf(8, 13, 18, 21)
     doseHours.indices.forEach { index ->
       doseHours[index] = defaultHours[index]
@@ -192,11 +225,17 @@ fun MedicineRemindersScreen(
     timesPerDay = 1
     foodTiming = "After food"
     courseDays = 0
+=======
+    selectedHour = 8
+    selectedMinute = 0
+    timeSelected = false
+>>>>>>> origin/main
     showAddDialog = true
   }
 
   fun saveReminder() {
     val trimmedName = medicineName.trim()
+<<<<<<< HEAD
     val trimmedDose = prescribedDose.trim()
     val allTimesChosen = (0 until timesPerDay).all { doseTimeChosen[it] }
     if (trimmedName.isBlank() || trimmedDose.isBlank() || !allTimesChosen) return
@@ -219,6 +258,16 @@ fun MedicineRemindersScreen(
       foodTiming = foodTiming,
       courseDays = courseDays,
       startedAt = System.currentTimeMillis()
+=======
+    if (trimmedName.isBlank() || !timeSelected) return
+    val reminder = MedicineReminder(
+      id = UUID.randomUUID().toString(),
+      name = trimmedName,
+      prescribedDose = prescribedDose.trim(),
+      instructions = instructions.trim(),
+      hour = selectedHour,
+      minute = selectedMinute
+>>>>>>> origin/main
     )
     if (!MedicineReminderManager.saveReminder(context, patientId, reminder)) {
       Toast.makeText(context, "Could not save this reminder. Please try again.", Toast.LENGTH_LONG).show()
@@ -227,11 +276,15 @@ fun MedicineRemindersScreen(
     MedicineReminderManager.scheduleAll(context, patientId)
     refreshReminders()
     showAddDialog = false
+<<<<<<< HEAD
     Toast.makeText(
       context,
       "Reminder saved for ${if (timesPerDay == 1) "1 time" else "$timesPerDay times"} a day.",
       Toast.LENGTH_SHORT
     ).show()
+=======
+    Toast.makeText(context, "Daily reminder saved.", Toast.LENGTH_SHORT).show()
+>>>>>>> origin/main
     if (!PermissionManager.hasExactAlarmPermission(context)) {
       Toast.makeText(
         context,
@@ -266,10 +319,15 @@ fun MedicineRemindersScreen(
       title = "Medicines",
       subtitle = if (medicines.isEmpty()) {
         "Add your first reminder"
+<<<<<<< HEAD
       } else if (takenCount == medicines.size) {
         "All ${medicines.size} taken today"
       } else {
         "$takenCount of ${medicines.size} taken today"
+=======
+      } else {
+        "${medicines.size} daily · $takenCount taken"
+>>>>>>> origin/main
       },
       onBack = onBackClick,
       actions = {
@@ -279,17 +337,22 @@ fun MedicineRemindersScreen(
               "No medication schedule has been added."
             } else {
               "Your medicine reminders: " + medicines.joinToString(". ") {
+<<<<<<< HEAD
                 val times = it.allDoseMinutes.joinToString(" and ") { minutes ->
                   formatReminderTime(context, minutes / 60, minutes % 60)
                 }
                 val food = it.foodTiming.takeIf(String::isNotBlank)?.let { timing -> ", $timing" }.orEmpty()
                 "${it.name} at $times$food"
+=======
+                "${it.name}, ${formatReminderTime(context, it.hour, it.minute)}"
+>>>>>>> origin/main
               }
             }
             LocaleManager.speakAloud(context, spokenSchedule, R.raw.welcome_en)
           },
           contentDescription = "Listen to schedule"
         )
+<<<<<<< HEAD
         Surface(
           onClick = { beginAddingReminder() },
           shape = RoundedCornerShape(14.dp),
@@ -306,14 +369,27 @@ fun MedicineRemindersScreen(
             )
           }
         }
+=======
+        HealthSecondaryButton(
+          text = "Add",
+          onClick = { beginAddingReminder() },
+          tonal = true,
+          leadingIcon = Icons.Default.Add,
+          modifier = Modifier.widthIn(min = 120.dp)
+        )
+>>>>>>> origin/main
       }
     )
 
     LazyColumn(
       modifier = Modifier
         .fillMaxSize()
+<<<<<<< HEAD
         .weight(1f)
         .imePadding(),
+=======
+        .weight(1f),
+>>>>>>> origin/main
       contentPadding = PaddingValues(
         start = AppSpacing.lg,
         end = AppSpacing.lg,
@@ -324,12 +400,54 @@ fun MedicineRemindersScreen(
     ) {
       if (medicines.isNotEmpty()) {
         item {
+<<<<<<< HEAD
           MedicineTodayOverview(
             takenCount = takenCount,
             totalCount = medicines.size,
             progress = todayProgress,
             modifier = Modifier.scrollReveal()
           )
+=======
+          HealthSurfaceCard(
+            modifier = Modifier.scrollReveal(),
+            tonalElevation = 0.dp
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Text(
+                text = "Today",
+                style = MaterialTheme.typography.titleMedium
+              )
+              HealthStatusPill(
+                text = if (takenCount == medicines.size) {
+                  "All taken"
+                } else {
+                  "$takenCount of ${medicines.size} taken"
+                },
+                tone = if (takenCount == medicines.size) HealthTone.SUCCESS else HealthTone.INFO
+              )
+            }
+            Spacer(modifier = Modifier.height(AppSpacing.md))
+            LinearProgressIndicator(
+              progress = { todayProgress.coerceIn(0f, 1f) },
+              modifier = Modifier
+                .fillMaxWidth()
+                .height(6.dp)
+                .clip(RoundedCornerShape(percent = 50)),
+              color = LocalHealthColors.current.success,
+              trackColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+            Spacer(modifier = Modifier.height(AppSpacing.sm))
+            Text(
+              text = "Mark each reminder when it is taken. Progress is stored on this device.",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+          }
+>>>>>>> origin/main
         }
 
         item {
@@ -345,6 +463,7 @@ fun MedicineRemindersScreen(
             reminder = reminder,
             isTakenToday = isTakenToday,
             formattedTime = formatReminderTime(context, reminder.hour, reminder.minute),
+<<<<<<< HEAD
             allTimesText = reminder.allDoseMinutes.joinToString(" · ") { minutes ->
               formatReminderTime(context, minutes / 60, minutes % 60)
             },
@@ -366,6 +485,16 @@ fun MedicineRemindersScreen(
               LocaleManager.speakAloud(
                 context,
                 "${patient.name.ifBlank { "Patient" }}, your scheduled reminder is ${reminder.name} at $timesText.$doseText$foodText$courseText$instructionText",
+=======
+            onListen = {
+              val doseText = reminder.prescribedDose.takeIf(String::isNotBlank)
+                ?.let { " Dose as entered: $it." }.orEmpty()
+              val instructionText = reminder.instructions.takeIf(String::isNotBlank)
+                ?.let { " $it" }.orEmpty()
+              LocaleManager.speakAloud(
+                context,
+                "${patient.name.ifBlank { "Patient" }}, your scheduled reminder is ${reminder.name} at ${formatReminderTime(context, reminder.hour, reminder.minute)}.$doseText$instructionText",
+>>>>>>> origin/main
                 R.raw.med_reminder_alarm
               )
             },
@@ -385,6 +514,10 @@ fun MedicineRemindersScreen(
         item {
           EmptyMedicinesCard(
             modifier = Modifier.scrollReveal(),
+<<<<<<< HEAD
+=======
+            imageLoader = gifImageLoader,
+>>>>>>> origin/main
             onAdd = { beginAddingReminder() }
           )
         }
@@ -426,7 +559,11 @@ fun MedicineRemindersScreen(
       text = {
         Column(
           modifier = Modifier
+<<<<<<< HEAD
             .heightIn(max = 540.dp)
+=======
+            .heightIn(max = 420.dp)
+>>>>>>> origin/main
             .verticalScroll(rememberScrollState()),
           verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)
         ) {
@@ -447,9 +584,13 @@ fun MedicineRemindersScreen(
             shape = RoundedCornerShape(AppRadius.control),
             value = prescribedDose,
             onValueChange = { prescribedDose = it },
+<<<<<<< HEAD
             label = { Text(stringResource(R.string.dose_required)) },
             supportingText = { Text(stringResource(R.string.dose_required_helper)) },
             isError = prescribedDose.isBlank(),
+=======
+            label = { Text("Dose (optional)") },
+>>>>>>> origin/main
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
           )
@@ -460,6 +601,7 @@ fun MedicineRemindersScreen(
             label = { Text("Instructions (optional)") },
             modifier = Modifier.fillMaxWidth()
           )
+<<<<<<< HEAD
 
           Text(
             text = "Take how many times a day",
@@ -590,14 +732,53 @@ fun MedicineRemindersScreen(
               )
             }
           }
+=======
+          OutlinedButton(
+            onClick = {
+              TimePickerDialog(
+                context,
+                { _, hour, minute ->
+                  selectedHour = hour
+                  selectedMinute = minute
+                  timeSelected = true
+                },
+                selectedHour,
+                selectedMinute,
+                android.text.format.DateFormat.is24HourFormat(context)
+              ).show()
+            },
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = AppTouchTarget.dp),
+            shape = RoundedCornerShape(AppRadius.control)
+          ) {
+            Icon(
+              imageVector = Icons.Default.Alarm,
+              contentDescription = null,
+              modifier = Modifier.size(17.dp)
+            )
+            Spacer(modifier = Modifier.width(AppSpacing.sm))
+            Text(
+              text = if (timeSelected) {
+                "Daily at ${formatReminderTime(context, selectedHour, selectedMinute)}"
+              } else {
+                "Choose time"
+              }
+            )
+          }
+>>>>>>> origin/main
         }
       },
       confirmButton = {
         HealthPrimaryButton(
           text = "Save",
           onClick = { saveReminder() },
+<<<<<<< HEAD
           enabled = medicineName.isNotBlank() && prescribedDose.isNotBlank() &&
             (0 until timesPerDay).all { doseTimeChosen[it] },
+=======
+          enabled = medicineName.isNotBlank() && timeSelected,
+>>>>>>> origin/main
           modifier = Modifier
         )
       },
@@ -683,6 +864,7 @@ fun MedicineRemindersScreen(
 }
 
 @Composable
+<<<<<<< HEAD
 private fun MedicineTodayOverview(
   takenCount: Int,
   totalCount: Int,
@@ -764,6 +946,13 @@ private fun EmptyMedicinesCard(
   val imageLoader = remember(context) {
     ImageLoader.Builder(context).components { add(GifDecoder.Factory()) }.build()
   }
+=======
+private fun EmptyMedicinesCard(
+  modifier: Modifier = Modifier,
+  imageLoader: ImageLoader,
+  onAdd: () -> Unit
+) {
+>>>>>>> origin/main
   HealthSurfaceCard(modifier = modifier, tonalElevation = 0.dp) {
     Column(
       modifier = Modifier.fillMaxWidth(),
@@ -777,7 +966,11 @@ private fun EmptyMedicinesCard(
         contentAlignment = Alignment.Center
       ) {
         AsyncImage(
+<<<<<<< HEAD
           model = assetFileUri("gif_files", "medicine.gif"),
+=======
+          model = "file:///android_asset/medicine.gif",
+>>>>>>> origin/main
           contentDescription = null,
           imageLoader = imageLoader,
           contentScale = ContentScale.Fit,
@@ -789,21 +982,30 @@ private fun EmptyMedicinesCard(
         text = "No medicines added",
         fontFamily = ModernDisplayFontFamily,
         style = MaterialTheme.typography.titleMedium,
+<<<<<<< HEAD
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center
+=======
+        fontWeight = FontWeight.Bold
+>>>>>>> origin/main
       )
       Text(
         text = "Add a medicine and time to build your daily schedule.",
         style = MaterialTheme.typography.bodySmall,
+<<<<<<< HEAD
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(top = AppSpacing.xs, start = AppSpacing.md, end = AppSpacing.md)
+=======
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+>>>>>>> origin/main
       )
       Spacer(modifier = Modifier.height(AppSpacing.lg))
       HealthPrimaryButton(
         text = "Add medicine",
         onClick = onAdd,
+<<<<<<< HEAD
         leadingContent = {
           AsyncImage(
             model = assetFileUri("", "add_medicine.png"),
@@ -859,6 +1061,10 @@ private fun MedicineChoiceChip(
         fontWeight = FontWeight.SemiBold,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
+=======
+        leadingIcon = Icons.Default.Add,
+        modifier = Modifier.fillMaxWidth(0.7f)
+>>>>>>> origin/main
       )
     }
   }
@@ -869,7 +1075,10 @@ private fun MedicineReminderCard(
   reminder: MedicineReminder,
   isTakenToday: Boolean,
   formattedTime: String,
+<<<<<<< HEAD
   allTimesText: String,
+=======
+>>>>>>> origin/main
   onListen: () -> Unit,
   onSnooze: () -> Unit,
   onMarkTaken: () -> Unit,
@@ -878,9 +1087,12 @@ private fun MedicineReminderCard(
   val health = LocalHealthColors.current
   val detail = listOfNotNull(
     reminder.prescribedDose.takeIf(String::isNotBlank)?.let { "Dose $it" },
+<<<<<<< HEAD
     allTimesText.takeIf { reminder.timesPerDay > 1 },
     reminder.foodTiming.takeIf(String::isNotBlank),
     if (reminder.courseDays > 0) "${reminder.courseDays}-day course" else "Ongoing course",
+=======
+>>>>>>> origin/main
     reminder.instructions.takeIf(String::isNotBlank)
   ).joinToString(" · ")
 
@@ -911,7 +1123,11 @@ private fun MedicineReminderCard(
               color = if (isTakenToday) health.onSuccessContainer else MaterialTheme.colorScheme.onPrimaryContainer
             )
             Text(
+<<<<<<< HEAD
               text = if (reminder.timesPerDay > 1) "${reminder.timesPerDay}× daily" else "Daily",
+=======
+              text = "Daily",
+>>>>>>> origin/main
               style = MaterialTheme.typography.labelSmall,
               color = if (isTakenToday) health.onSuccessContainer else MaterialTheme.colorScheme.onPrimaryContainer
             )

@@ -25,7 +25,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
+=======
+>>>>>>> origin/main
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -419,9 +422,13 @@ fun NearbyFacilitiesScreen(
 
     // Scrollable List: Search Bar sits at the top item so scrolling down naturally hides it!
     LazyColumn(
+<<<<<<< HEAD
       modifier = Modifier
         .fillMaxSize()
         .imePadding(),
+=======
+      modifier = Modifier.fillMaxSize(),
+>>>>>>> origin/main
       contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
