@@ -56,6 +56,18 @@
 
 ---
 
+## 📸 Screenshots
+
+| Opening screen | User / role selection | Patient dashboard |
+|---|---|---|
+| ![Opening](screenshorts/opening.jpeg) | ![User selection](screenshorts/user_seletion.jpeg) | ![Patient](screenshorts/patient.jpeg) |
+
+| Online booking | Native Manipur healthcare map |
+|---|---|
+| ![Online booking](screenshorts/online_booking.jpeg) | ![Map](screenshorts/map.jpeg) |
+
+---
+
 ## 🧭 How the full product will work
 
 > **Status key:** **Now** = working prototype · **Next** = planned first production pass · **Later** = planned after real services are deployed. No future item is shown as already live.
