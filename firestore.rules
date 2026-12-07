@@ -1,0 +1,526 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function owns(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function activeAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admin_users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/admin_users/$(request.auth.uid)).data.active == true;
+    }
+
+    function approvedDoctor(uid) {
+      return exists(/databases/$(database)/documents/doctors/$(uid)) &&
+        get(/databases/$(database)/documents/doctors/$(uid)).data.verificationStatus == 'APPROVED';
+    }
+
+    function approvedAsha(uid) {
+      return exists(/databases/$(database)/documents/asha_workers/$(uid)) &&
+        get(/databases/$(database)/documents/asha_workers/$(uid)).data.verificationStatus == 'APPROVED';
+    }
+
+    function patientAccount() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/patients/$(request.auth.uid));
+    }
+
+    function patientOrAdmin() {
+      return patientAccount() || activeAdmin();
+    }
+
+    function isAdminNotice(notice) {
+      return notice.get('createdByRole', '') == 'ADMIN';
+    }
+
+    function validNoticeCreate(notice) {
+      return (
+        activeAdmin() &&
+        notice.get('createdByRole', '') == 'ADMIN' &&
+        notice.get('createdByUid', '') == request.auth.uid
+      ) || (
+        (approvedAsha(request.auth.uid) || approvedDoctor(request.auth.uid)) &&
+        notice.get('createdByRole', '') in ['ASHA', 'DOCTOR'] &&
+        notice.get('createdByUid', '') == request.auth.uid
+      );
+    }
+
+    function ownsMchRecord(data) {
+      return signedIn() && data.get('patientUid', '') == request.auth.uid;
+    }
+
+    function canReadSharedMch(data) {
+      return activeAdmin() ||
+        (approvedAsha(request.auth.uid) && data.get('shareWithAsha', false) == true);
+    }
+
+    function validMchBase(data, recordId) {
+      return data.get('id', '') == recordId &&
+        data.get('patientUid', '') is string && data.get('patientUid', '').size() > 0 &&
+        data.get('guardianUid', '') is string &&
+        data.get('shareWithAsha', false) is bool &&
+        data.get('createdAt', 0) is int &&
+        data.get('updatedAt', 0) is int;
+    }
+
+    function validMotherMch(data, recordId) {
+      return validMchBase(data, recordId) && data.get('fullName', '') is string;
+    }
+
+    function validChildMch(data, recordId) {
+      return validMchBase(data, recordId) && data.get('fullName', '') is string;
+    }
+
+    function validAncMch(data, recordId) {
+      return validMchBase(data, recordId) && data.get('milestoneKey', '') is string;
+    }
+
+    function validVaccinationMch(data, recordId) {
+      return validMchBase(data, recordId) && data.get('vaccineCode', '') is string;
+    }
+
+    function validGrowthMch(data, recordId) {
+      return validMchBase(data, recordId) && data.get('measuredAt', 0) is int;
+    }
+
+    function validDangerSignMch(data, recordId) {
+      return validMchBase(data, recordId) &&
+        data.get('signs', []) is list &&
+        data.get('emergencyReviewAdvised', false) is bool;
+    }
+
+    function validPatientProfile(data, uid) {
+      return data.uid == uid &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+        data.phone is string && data.phone.matches('^\\+91[6-9][0-9]{9}$') &&
+        data.district is string && data.district.size() > 0 && data.district.size() <= 100 &&
+        data.age is int && data.age >= 0 && data.age <= 120 &&
+        data.gender in ['Female', 'Male', 'Other'] &&
+        data.village is string && data.village.size() > 0 && data.village.size() <= 200 &&
+        data.bloodGroup in ['A+', 'B+', 'O+', 'AB+', 'A-', 'B-', 'O-', 'AB-'] &&
+        (!('sosPhone' in data) ||
+          (data.sosPhone is string && data.sosPhone.size() <= 20 &&
+            (data.sosPhone.size() == 0 ||
+              data.sosPhone.matches('^\\+?[0-9][0-9 ()-]{8,19}$'))));
+    }
+
+    function validCareTeamLink(data, memberId) {
+      return data.keys().hasOnly(['uid', 'role', 'addedAt']) &&
+        data.keys().hasAll(['uid', 'role', 'addedAt']) &&
+        data.uid is string && data.uid == memberId &&
+        data.addedAt is int &&
+        ((data.role == 'DOCTOR' && approvedDoctor(memberId)) ||
+         (data.role == 'ASHA_WORKER' && approvedAsha(memberId)));
+    }
+
+    function validApprovalPhoto(data) {
+      return data.keys().hasOnly(['image', 'contentType', 'createdAt']) &&
+        data.keys().hasAll(['image', 'contentType', 'createdAt']) &&
+        data.image is bytes && data.image.size() <= 512 * 1024 &&
+        data.contentType == 'image/jpeg' &&
+        data.createdAt is int;
+    }
+
+    function hasPendingApplicationAfter(uid) {
+      return (existsAfter(/databases/$(database)/documents/doctors/$(uid)) &&
+          getAfter(/databases/$(database)/documents/doctors/$(uid)).data.photoDocumentId == uid &&
+          getAfter(/databases/$(database)/documents/doctors/$(uid)).data.verificationStatus == 'PENDING_APPROVAL') ||
+        (existsAfter(/databases/$(database)/documents/asha_workers/$(uid)) &&
+          getAfter(/databases/$(database)/documents/asha_workers/$(uid)).data.photoDocumentId == uid &&
+          getAfter(/databases/$(database)/documents/asha_workers/$(uid)).data.verificationStatus == 'PENDING_APPROVAL');
+    }
+
+    function validSharedCase(data) {
+      return data.patientId is string && data.patientId.size() > 0 &&
+        data.doctorId is string &&
+        (data.doctorId.size() > 0 || (data.ashaId is string && data.ashaId.size() > 0)) &&
+        data.isRevoked is bool &&
+        (!('rangeStart' in data) || data.rangeStart is int) &&
+        (!('rangeEnd' in data) || data.rangeEnd is int) &&
+        (!('rangeStart' in data) || !('rangeEnd' in data) || data.rangeEnd >= data.rangeStart) &&
+        (!('includedCheckIns' in data) || data.includedCheckIns is list) &&
+        (!('voiceNoteUrl' in data) || data.voiceNoteUrl is string) &&
+        (!('voiceNoteDurationSec' in data) || data.voiceNoteDurationSec is int) &&
+        (!('providerVoiceReplyUrl' in data) || data.providerVoiceReplyUrl is string) &&
+        (!('providerVoiceReplyDurationSec' in data) || data.providerVoiceReplyDurationSec is int) &&
+        (!('replyProviderName' in data) || data.replyProviderName is string) &&
+        (!('replyProviderRole' in data) || data.replyProviderRole is string) &&
+        (
+          (!('sharedLatitude' in data) && !('sharedLongitude' in data) &&
+           !('sharedLocationAccuracyMeters' in data) && !('sharedLocationAt' in data)) ||
+          ('sharedLatitude' in data && 'sharedLongitude' in data &&
+           'sharedLocationAccuracyMeters' in data && 'sharedLocationAt' in data &&
+           data.sharedLatitude == null && data.sharedLongitude == null &&
+           data.sharedLocationAccuracyMeters == null && data.sharedLocationAt == null) ||
+          ('sharedLatitude' in data && 'sharedLongitude' in data &&
+           'sharedLocationAccuracyMeters' in data && 'sharedLocationAt' in data &&
+           data.sharedLatitude is number && data.sharedLatitude >= -90 && data.sharedLatitude <= 90 &&
+           data.sharedLongitude is number && data.sharedLongitude >= -180 && data.sharedLongitude <= 180 &&
+           data.sharedLocationAccuracyMeters is number && data.sharedLocationAccuracyMeters >= 0 &&
+           data.sharedLocationAt is int)
+        ) &&
+        data.keys().hasOnly([
+          'id', 'patientId', 'patientName', 'patientAge', 'patientGender',
+          'patientVillage', 'doctorId', 'doctorName', 'doctorSpecialty',
+          'ashaId', 'ashaName',
+          'riskLevel', 'chiefComplaint', 'briefJson', 'sharedNotes',
+          'sharedReports', 'isRevoked', 'createdAt', 'doctorReply',
+          'doctorReviewed', 'syncStatus', 'patientPhotoUri',
+          'sharedLatitude', 'sharedLongitude', 'sharedLocationAccuracyMeters',
+          'sharedLocationAt', 'rangeStart', 'rangeEnd', 'includedCheckIns',
+          'voiceNoteUrl', 'voiceNoteDurationSec', 'providerVoiceReplyUrl',
+          'providerVoiceReplyDurationSec', 'replyProviderName', 'replyProviderRole',
+          'revokedAt', 'updatedAt'
+        ]);
+    }
+
+    function validSharedCaseRecipient(data) {
+      return (data.doctorId is string && data.doctorId.size() > 0 &&
+          approvedDoctor(data.doctorId) &&
+          (!('ashaId' in data) || data.ashaId == '' || approvedAsha(data.ashaId))) ||
+        (data.doctorId is string && data.doctorId.size() == 0 &&
+          'ashaId' in data && data.ashaId is string && data.ashaId.size() > 0 &&
+          approvedAsha(data.ashaId));
+    }
+
+    function validSharedCaseReply(data) {
+      return data.get('doctorReviewed', false) == true &&
+        data.get('doctorReply', '') is string &&
+        data.get('doctorReply', '').size() <= 2000 &&
+        data.get('providerVoiceReplyUrl', '') is string &&
+        data.get('providerVoiceReplyUrl', '').size() <= 2048 &&
+        data.get('providerVoiceReplyDurationSec', 0) is int &&
+        data.get('providerVoiceReplyDurationSec', 0) >= 0 &&
+        data.get('providerVoiceReplyDurationSec', 0) <= 600 &&
+        (data.get('doctorReply', '').size() > 0 ||
+          (data.get('providerVoiceReplyUrl', '').size() > 0 &&
+            data.get('providerVoiceReplyDurationSec', 0) > 0)) &&
+        (!('replyProviderName' in data) ||
+          (data.get('replyProviderName', '') is string &&
+            data.get('replyProviderName', '').size() <= 100)) &&
+        (!('replyProviderRole' in data) ||
+          data.get('replyProviderRole', '') in ['DOCTOR', 'ASHA_WORKER']) &&
+        data.get('updatedAt', 0) is int;
+    }
+
+    match /admin_users/{adminId} {
+      allow get: if owns(adminId);
+      allow list, create, update, delete: if false;
+    }
+
+    match /patients/{patientId} {
+      allow get: if owns(patientId) || activeAdmin();
+      allow list: if activeAdmin();
+      allow create: if owns(patientId) &&
+        validPatientProfile(request.resource.data, patientId);
+      allow update: if owns(patientId) &&
+        validPatientProfile(request.resource.data, patientId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'age', 'gender', 'district', 'village', 'pinCode',
+          'bloodGroup', 'allergies', 'emergencyContact', 'sosPhone', 'insurance'
+        ]) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.email == resource.data.email &&
+        request.resource.data.phone == resource.data.phone &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+
+      match /care_team/{memberId} {
+        allow get, list: if owns(patientId);
+        allow create: if owns(patientId) && validCareTeamLink(request.resource.data, memberId);
+        allow update: if false;
+        allow delete: if owns(patientId);
+      }
+
+      match /check_ins/{checkInId} {
+        allow read, delete: if owns(patientId);
+        allow create, update: if owns(patientId) &&
+          request.resource.data.patientId == patientId;
+      }
+
+      match /patient_notes/{noteId} {
+        allow read, delete: if owns(patientId);
+        allow create, update: if owns(patientId) &&
+          request.resource.data.patientId == patientId;
+      }
+
+      match /briefs/{briefId} {
+        allow read, delete: if owns(patientId);
+        allow create, update: if owns(patientId) &&
+          request.resource.data.patientId == patientId;
+      }
+
+      match /logs/{logId} {
+        allow read, delete: if owns(patientId);
+        allow create, update: if owns(patientId) &&
+          request.resource.data.patientId == patientId;
+      }
+
+      match /{nestedCollection}/{documentId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /doctors/{doctorId} {
+      allow get: if owns(doctorId) || activeAdmin();
+      allow list: if activeAdmin();
+      allow create: if owns(doctorId) &&
+        request.resource.data.uid == doctorId &&
+        request.resource.data.verificationStatus == 'PENDING_APPROVAL' &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 &&
+        request.resource.data.photoDocumentId == doctorId &&
+        existsAfter(/databases/$(database)/documents/approval_photos/$(doctorId));
+      allow update: if
+        (activeAdmin() &&
+          request.resource.data.verificationStatus in ['APPROVED', 'REJECTED', 'REMOVED'] &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'verificationStatus', 'reviewedBy', 'reviewedAt', 'district',
+            'rejectionReason', 'removedBy', 'removedAt', 'removalReason', 'updatedAt'
+          ])) ||
+        (owns(doctorId) &&
+          request.resource.data.uid == doctorId &&
+          request.resource.data.verificationStatus == resource.data.verificationStatus &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name', 'phone', 'hospital', 'department', 'district', 'experienceYears', 'isOnDuty'
+          ]));
+      allow delete: if false;
+    }
+
+    match /asha_workers/{ashaId} {
+      allow get: if owns(ashaId) || activeAdmin();
+      allow list: if activeAdmin();
+      allow create: if owns(ashaId) &&
+        request.resource.data.uid == ashaId &&
+        request.resource.data.verificationStatus == 'PENDING_APPROVAL' &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() > 0 &&
+        request.resource.data.photoDocumentId == ashaId &&
+        existsAfter(/databases/$(database)/documents/approval_photos/$(ashaId));
+      allow update: if
+        (activeAdmin() &&
+          request.resource.data.verificationStatus in ['APPROVED', 'REJECTED', 'REMOVED'] &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'verificationStatus', 'reviewedBy', 'reviewedAt', 'assignedVillage',
+            'rejectionReason', 'removedBy', 'removedAt', 'removalReason', 'updatedAt'
+          ]) &&
+          (request.resource.data.verificationStatus != 'APPROVED' ||
+            (request.resource.data.assignedVillage is string &&
+             request.resource.data.assignedVillage.size() > 0 &&
+             request.resource.data.assignedVillage.size() <= 200))) ||
+        (owns(ashaId) &&
+          request.resource.data.uid == ashaId &&
+          request.resource.data.verificationStatus == resource.data.verificationStatus &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'name', 'phone', 'district', 'pinCode', 'subCentre'
+          ]));
+      allow delete: if false;
+
+      match /sos_alerts/{alertId} {
+        allow get: if owns(ashaId) && approvedAsha(ashaId);
+        allow list, create, update, delete: if false;
+      }
+    }
+
+    match /approval_photos/{uid} {
+      allow get: if signedIn() && (owns(uid) || activeAdmin() || approvedDoctor(uid) || approvedAsha(uid));
+      allow list: if false;
+      allow create: if owns(uid) &&
+        validApprovalPhoto(request.resource.data) &&
+        hasPendingApplicationAfter(uid);
+      allow update, delete: if false;
+    }
+
+    match /doctor_directory/{doctorId} {
+      allow get: if patientOrAdmin() || owns(doctorId);
+      allow list: if patientOrAdmin();
+      allow create, update, delete: if activeAdmin();
+    }
+
+    match /asha_directory/{ashaId} {
+      allow get: if patientOrAdmin() || owns(ashaId);
+      allow list: if patientOrAdmin();
+      allow create, update, delete: if activeAdmin();
+    }
+
+    match /asha_devices/{ashaId}/tokens/{tokenId} {
+      allow get, list: if (owns(ashaId) && approvedAsha(ashaId)) || activeAdmin();
+      allow create, update: if owns(ashaId) && approvedAsha(ashaId) &&
+        request.resource.data.keys().hasOnly([
+          'token', 'platform', 'notificationsEnabled', 'updatedAt'
+        ]) &&
+        request.resource.data.keys().hasAll([
+          'token', 'platform', 'notificationsEnabled', 'updatedAt'
+        ]) &&
+        request.resource.data.token is string &&
+        request.resource.data.token.size() > 0 &&
+        request.resource.data.token.size() <= 4096 &&
+        request.resource.data.platform == 'android' &&
+        request.resource.data.notificationsEnabled is bool &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if owns(ashaId) || activeAdmin();
+    }
+
+    match /shared_cases/{caseId} {
+      allow read: if signedIn() && (
+        resource.data.patientId == request.auth.uid ||
+        (((resource.data.doctorId == request.auth.uid &&
+           approvedDoctor(request.auth.uid)) ||
+          (resource.data.ashaId == request.auth.uid &&
+           approvedAsha(request.auth.uid))) &&
+         resource.data.isRevoked == false)
+      );
+      allow create: if owns(request.resource.data.patientId) &&
+        validSharedCase(request.resource.data) &&
+        request.resource.data.isRevoked == false &&
+        validSharedCaseRecipient(request.resource.data) &&
+        (!('doctorReply' in request.resource.data) || request.resource.data.doctorReply == '') &&
+        (!('doctorReviewed' in request.resource.data) || request.resource.data.doctorReviewed == false);
+      allow update: if owns(resource.data.patientId) &&
+        validSharedCase(request.resource.data) &&
+        request.resource.data.patientId == resource.data.patientId &&
+        request.resource.data.doctorId == resource.data.doctorId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'isRevoked', 'revokedAt', 'updatedAt'
+        ]);
+      allow update: if signedIn() &&
+        resource.data.doctorId == request.auth.uid &&
+        approvedDoctor(request.auth.uid) &&
+        resource.data.isRevoked == false &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'doctorReply', 'doctorReviewed', 'providerVoiceReplyUrl',
+          'providerVoiceReplyDurationSec', 'replyProviderName', 'replyProviderRole', 'updatedAt'
+        ]) &&
+        validSharedCaseReply(request.resource.data);
+      allow update: if signedIn() &&
+        resource.data.ashaId == request.auth.uid &&
+        approvedAsha(request.auth.uid) &&
+        resource.data.isRevoked == false &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'doctorReply', 'doctorReviewed', 'providerVoiceReplyUrl',
+          'providerVoiceReplyDurationSec', 'replyProviderName', 'replyProviderRole', 'updatedAt'
+        ]) &&
+        validSharedCaseReply(request.resource.data);
+      allow delete: if owns(resource.data.patientId);
+    }
+
+
+    match /mch_mothers/{recordId} {
+      allow get, list: if ownsMchRecord(resource.data) || canReadSharedMch(resource.data);
+      allow create: if ownsMchRecord(request.resource.data) && validMotherMch(request.resource.data, recordId);
+      allow update: if ownsMchRecord(resource.data) &&
+        ownsMchRecord(request.resource.data) &&
+        request.resource.data.get('patientUid', '') == resource.data.get('patientUid', '') &&
+        validMotherMch(request.resource.data, recordId);
+      allow delete: if ownsMchRecord(resource.data);
+    }
+
+    match /mch_children/{recordId} {
+      allow get, list: if ownsMchRecord(resource.data) || canReadSharedMch(resource.data);
+      allow create: if ownsMchRecord(request.resource.data) && validChildMch(request.resource.data, recordId);
+      allow update: if ownsMchRecord(resource.data) &&
+        ownsMchRecord(request.resource.data) &&
+        request.resource.data.get('patientUid', '') == resource.data.get('patientUid', '') &&
+        validChildMch(request.resource.data, recordId);
+      allow delete: if ownsMchRecord(resource.data);
+    }
+
+    match /mch_anc_visits/{recordId} {
+      allow get, list: if ownsMchRecord(resource.data) || canReadSharedMch(resource.data);
+      allow create: if ownsMchRecord(request.resource.data) && validAncMch(request.resource.data, recordId);
+      allow update: if ownsMchRecord(resource.data) &&
+        ownsMchRecord(request.resource.data) &&
+        request.resource.data.get('patientUid', '') == resource.data.get('patientUid', '') &&
+        validAncMch(request.resource.data, recordId);
+      allow delete: if ownsMchRecord(resource.data);
+    }
+
+    match /mch_vaccinations/{recordId} {
+      allow get, list: if ownsMchRecord(resource.data) || canReadSharedMch(resource.data);
+      allow create: if ownsMchRecord(request.resource.data) && validVaccinationMch(request.resource.data, recordId);
+      allow update: if ownsMchRecord(resource.data) &&
+        ownsMchRecord(request.resource.data) &&
+        request.resource.data.get('patientUid', '') == resource.data.get('patientUid', '') &&
+        validVaccinationMch(request.resource.data, recordId);
+      allow delete: if ownsMchRecord(resource.data);
+    }
+
+    match /mch_growth_records/{recordId} {
+      allow get, list: if ownsMchRecord(resource.data) || canReadSharedMch(resource.data);
+      allow create: if ownsMchRecord(request.resource.data) && validGrowthMch(request.resource.data, recordId);
+      allow update: if ownsMchRecord(resource.data) &&
+        ownsMchRecord(request.resource.data) &&
+        request.resource.data.get('patientUid', '') == resource.data.get('patientUid', '') &&
+        validGrowthMch(request.resource.data, recordId);
+      allow delete: if ownsMchRecord(resource.data);
+    }
+
+    match /mch_danger_signs/{recordId} {
+      allow get, list: if ownsMchRecord(resource.data) || canReadSharedMch(resource.data);
+      allow create: if ownsMchRecord(request.resource.data) && validDangerSignMch(request.resource.data, recordId);
+      allow update: if ownsMchRecord(resource.data) &&
+        ownsMchRecord(request.resource.data) &&
+        request.resource.data.get('patientUid', '') == resource.data.get('patientUid', '') &&
+        validDangerSignMch(request.resource.data, recordId);
+      allow delete: if ownsMchRecord(resource.data);
+    }
+
+    match /community_alerts/{alertId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validNoticeCreate(request.resource.data);
+      allow update: if signedIn() &&
+        request.resource.data.get('createdByUid', '') == resource.data.get('createdByUid', '') &&
+        request.resource.data.get('createdByRole', '') == resource.data.get('createdByRole', '') &&
+        (
+          activeAdmin() ||
+          (
+            !isAdminNotice(resource.data) &&
+            (approvedAsha(request.auth.uid) || approvedDoctor(request.auth.uid)) &&
+            (
+              request.resource.data.get('createdByUid', '') == request.auth.uid ||
+              resource.data.get('createdByUid', '') == ''
+            )
+          )
+        );
+      allow delete: if activeAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow create: if signedIn() &&
+        request.resource.data.doctorId == request.auth.uid &&
+        request.resource.data.keys().hasOnly([
+          'id', 'caseId', 'patientId', 'doctorId', 'doctorName', 'action', 'timestamp'
+        ]);
+      allow read: if signedIn() &&
+        (resource.data.doctorId == request.auth.uid ||
+         resource.data.patientId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    match /mail/{mailId} {
+      allow read, write: if false;
+    }
+
+    match /approval_email_events/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /appointments/{appointmentId} {
+      allow read: if signedIn() && (
+        resource.data.patientId == request.auth.uid ||
+        (resource.data.doctorId == request.auth.uid && approvedDoctor(request.auth.uid))
+      );
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

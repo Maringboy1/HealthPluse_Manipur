@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "136639337485",
+    "project_id": "healthpluse-manipur",
+    "storage_bucket": "healthpluse-manipur.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136639337485:android:c53f1aebfe62b88acc3144",
+        "android_client_info": {
+          "package_name": "com.example.hackathon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBgHF_1zIGVEDuicGsPi0KoH2PVH3K_yqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136639337485:android:5732da0f0b5ad6ffcc3144",
+        "android_client_info": {
+          "package_name": "com.example.hackathon.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBgHF_1zIGVEDuicGsPi0KoH2PVH3K_yqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

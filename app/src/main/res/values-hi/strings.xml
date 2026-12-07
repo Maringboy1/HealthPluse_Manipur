@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">हेल्थपल्स मणिपुर</string>
+    <string name="select_language_title">अपनी भाषा चुनें</string>
+    <string name="select_language_subtitle">आवाज़ सुनने के लिए स्पीकर दबाएं, फिर जारी रखने के लिए अपनी भाषा चुनें</string>
+    <string name="btn_continue">आगे बढ़ें</string>
+    <string name="listen_preview">सुनें</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिन्दी (Hindi)</string>
+    <string name="lang_meitei">ꯃꯤꯇꯩꯂꯣꯟ (Manipuri)</string>
+    <string name="lang_maring">Maring Naga</string>
+    <string name="portal_patient">मरीज पोर्टल (Patient)</string>
+    <string name="portal_doctor">डॉक्टर पोर्टल (Doctor)</string>
+    <string name="tile_symptom_check">लक्षण जांच (Symptom Check)</string>
+    <string name="tile_talk_doctor">डॉक्टर से बात करें</string>
+    <string name="tile_emergency">आपातकालीन 108 (Emergency)</string>
+    <string name="tile_facilities">नजदीकी स्वास्थ्य केंद्र (PHC/Hospital)</string>
+    <string name="tile_medicine">दवा याद दिलाना (Medicine)</string>
+    <string name="tile_mch">माँ और बच्चा (Mother &amp; Child)</string>
+    <string name="tile_records">स्वास्थ्य रिकॉर्ड</string>
+    <string name="tile_schemes">सरकारी योजनाएं (PM-JAY / CMHT)</string>
+    <string name="tile_tips">स्वास्थ्य सुझाव</string>
+    <string name="voice_prompt">माइक दबाएं और अपनी बीमारी बोलें</string>
+    <string name="guidance_disclaimer">यह केवल प्राथमिक स्वास्थ्य मार्गदर्शन है, अंतिम डॉक्टरी जांच नहीं। गंभीर स्थिति में तुरंत 108 डायल करें।</string>
+
+    <string name="health_trends_range_7">7 दिन</string>
+    <string name="health_trends_range_30">30 दिन</string>
+    <string name="health_trends_legend_sbp">SBP (ऊपरी संख्या)</string>
+    <string name="health_trends_legend_dbp">DBP (निचली संख्या)</string>
+    <string name="health_trends_latest">नवीनतम</string>
+    <string name="health_trends_average">औसत</string>
+    <string name="health_trends_caption">रीडिंग mmHg में।</string>
+    <string name="health_trends_empty_title">अपना रुझान देखने के लिए रीडिंग जोड़ें</string>
+    <string name="health_trends_empty_body">दैनिक चेक-इन में कम से कम दो ब्लड प्रेशर रीडिंग दर्ज करें।</string>
+    <string name="health_trends_add_reading">रीडिंग जोड़ें</string>
+    <string name="health_trends_chart_description">ब्लड प्रेशर चार्ट। नवीनतम %1$d / %2$d। %3$d दिन का औसत %4$d / %5$d। सिस्टोलिक ठोस टील रेखा है। डायस्टोलिक डैशड एम्बर रेखा है।</string>
+    <string name="health_trends_chart_empty_description">अभी ब्लड प्रेशर चार्ट में कोई रीडिंग नहीं है। अपना रुझान देखने के लिए दैनिक चेक-इन में रीडिंग जोड़ें।</string>
+    <string name="health_trends_selected_description">%1$s। सिस्टोलिक %2$d, डायस्टोलिक %3$d।</string>
+    <string name="health_trends_scrub_hint">विवरण के लिए चार्ट पर टैप या ड्रैग करें।</string>
+    <string name="health_trends_speak_hint">ब्लड प्रेशर सारांश सुनें</string>
+    <string name="health_trends_speak_summary">आपका नवीनतम ब्लड प्रेशर %1$d बाय %2$d है। आपका %3$d दिन का औसत %4$d बाय %5$d है।</string>
+    <string name="health_trends_speak_empty">अपना रुझान सुनने के लिए कम से कम दो ब्लड प्रेशर रीडिंग जोड़ें।</string>
+    <string name="health_trends_tooltip">SBP %1$d · DBP %2$d</string>
+    <string name="health_trends_demo_data">डेमो डेटा</string>
+
+</resources>
+
