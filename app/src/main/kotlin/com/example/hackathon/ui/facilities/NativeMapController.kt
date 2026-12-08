@@ -40,22 +40,14 @@ internal class NativeMapController(private val context: Context) {
   private var facilityFeatures = buildFacilityFeatures(emptyList())
   private var routeFeatures = "{\"type\":\"FeatureCollection\",\"features\":[]}"
   private var darkTheme = false
-<<<<<<< HEAD
   private var satellite = true
-=======
-  private var satellite = false
->>>>>>> origin/main
   private var suggestMode = false
   private var lastCameraToast = 0L
 
   fun attach(mapLibreMap: MapLibreMap) {
     if (map === mapLibreMap) return
     map = mapLibreMap
-<<<<<<< HEAD
     mapLibreMap.setMinZoomPreference(4.0)
-=======
-    mapLibreMap.setMinZoomPreference(6.0)
->>>>>>> origin/main
     mapLibreMap.setMaxZoomPreference(19.0)
     mapLibreMap.uiSettings.isCompassEnabled = false
     mapLibreMap.uiSettings.isRotateGesturesEnabled = false
@@ -237,11 +229,7 @@ internal class NativeMapController(private val context: Context) {
   }
 
   fun flyTo(latitude: Double, longitude: Double, zoom: Double = 12.5) {
-<<<<<<< HEAD
     map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(latitude, longitude), zoom), 900)
-=======
-    map?.easeCamera(CameraUpdateFactory.newLatLngZoom(LatLng(latitude, longitude), zoom), 600)
->>>>>>> origin/main
   }
 
   fun showAllManipur() {
@@ -360,7 +348,6 @@ internal class NativeMapController(private val context: Context) {
     }
   }
 
-<<<<<<< HEAD
   private fun createFacilityPinBitmap(): Bitmap = createPinBitmap("#D64545")
 
   private fun createUserPinBitmap(): Bitmap = createPinBitmap("#1F6FEB")
@@ -368,17 +355,11 @@ internal class NativeMapController(private val context: Context) {
   private fun createPinBitmap(fillColor: String): Bitmap {
     val width = 80
     val height = 104
-=======
-  private fun createFacilityPinBitmap(): Bitmap {
-    val width = 72
-    val height = 96
->>>>>>> origin/main
     val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
     val cx = width / 2f
     val topCy = 30f
     val r = 24f
-<<<<<<< HEAD
     val tipY = height - 2f
     val pinPath = Path().apply {
       moveTo(cx, tipY)
@@ -395,70 +376,14 @@ internal class NativeMapController(private val context: Context) {
     canvas.drawPath(pinPath, fillPaint)
     fillPaint.color = Color.parseColor(fillColor)
     canvas.drawPath(pinPath, fillPaint)
-=======
-    val pinPath = Path().apply {
-      moveTo(cx, height - 8f)
-      cubicTo(cx - 22f, 58f, cx - 30f, 42f, cx - 30f, topCy)
-      arcTo(cx - r, topCy - r, cx + r, topCy + r, 180f, 180f, false)
-      cubicTo(cx + 30f, 42f, cx + 22f, 58f, cx, height - 8f)
-      close()
-    }
-    canvas.drawPath(pinPath, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-      color = Color.parseColor("#33000000")
-      style = Paint.Style.FILL
-    })
-    canvas.drawPath(pinPath, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-      color = Color.parseColor("#D64545")
-      style = Paint.Style.FILL
-    })
->>>>>>> origin/main
     canvas.drawPath(pinPath, Paint(Paint.ANTI_ALIAS_FLAG).apply {
       color = Color.WHITE
       style = Paint.Style.STROKE
       strokeWidth = 4f
-<<<<<<< HEAD
       strokeJoin = Paint.Join.ROUND
     })
     canvas.drawCircle(cx, topCy, 10f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
     canvas.drawCircle(cx, topCy, 4.5f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor(fillColor) })
-=======
-    })
-    canvas.drawCircle(cx, topCy, 10f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
-    canvas.drawCircle(cx, topCy, 4.5f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#D64545") })
-    return bitmap
-  }
-
-  private fun createUserPinBitmap(): Bitmap {
-    val width = 72
-    val height = 96
-    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(bitmap)
-    val cx = width / 2f
-    val topCy = 30f
-    val r = 24f
-    val pinPath = Path().apply {
-      moveTo(cx, height - 8f)
-      cubicTo(cx - 22f, 58f, cx - 30f, 42f, cx - 30f, topCy)
-      arcTo(cx - r, topCy - r, cx + r, topCy + r, 180f, 180f, false)
-      cubicTo(cx + 30f, 42f, cx + 22f, 58f, cx, height - 8f)
-      close()
-    }
-    canvas.drawPath(pinPath, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-      color = Color.parseColor("#2A000000")
-      style = Paint.Style.FILL
-    })
-    canvas.drawPath(pinPath, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-      color = Color.parseColor("#1F6FEB")
-      style = Paint.Style.FILL
-    })
-    canvas.drawPath(pinPath, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-      color = Color.WHITE
-      style = Paint.Style.STROKE
-      strokeWidth = 4f
-    })
-    canvas.drawCircle(cx, topCy, 10f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
-    canvas.drawCircle(cx, topCy, 4.5f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#1F6FEB") })
->>>>>>> origin/main
     return bitmap
   }
 

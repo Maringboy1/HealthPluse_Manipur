@@ -128,7 +128,6 @@ object AiTextCleaner {
 
 private const val VERCEL_CHAT_URL = "https://healthpulse-manipur.vercel.app/api/chat"
 
-<<<<<<< HEAD
 private const val FRIENDLY_ASSISTANT_MODE = "FRIENDLY HEALTHPULSE ASSISTANT MODE: " +
   "You are a warm, conversational assistant for patients. " +
   "Answer harmless everyday questions too, not only medical questions. " +
@@ -138,8 +137,6 @@ private const val FRIENDLY_ASSISTANT_MODE = "FRIENDLY HEALTHPULSE ASSISTANT MODE
   "Never claim a diagnosis and never invent details. " +
   "Keep answers brief and plain-language."
 
-=======
->>>>>>> origin/main
 class MedicalAiService {
   private fun logAiError(message: String, throwable: Throwable? = null) {
     try {
@@ -370,12 +367,8 @@ class MedicalAiService {
 
     // 2. BUILD ANONYMIZED CLINICAL CONTEXT (Strict Privacy: Zero Identifiers)
     val anonymizedContext = HealthDataManager.buildAnonymizedClinicalContext()
-<<<<<<< HEAD
     val promptContext = FRIENDLY_ASSISTANT_MODE + "\n\n" +
       clinicalPromptContext(anonymizedContext, personalizedContext)
-=======
-    val promptContext = clinicalPromptContext(anonymizedContext, personalizedContext)
->>>>>>> origin/main
     val sanitizedQuestion = PrivacySanitizer.sanitize(question)
     val sanitizedHistory = history.takeLast(6).map { (role, msg) ->
       (if (role.equals("user", ignoreCase = true)) "user" else "assistant") to PrivacySanitizer.sanitize(msg)

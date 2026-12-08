@@ -8,10 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
-=======
->>>>>>> origin/main
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -128,10 +125,7 @@ fun LiveEmergencyTrackingScreen(
             modifier = Modifier
               .fillMaxSize()
               .verticalScroll(rememberScrollState())
-<<<<<<< HEAD
               .imePadding()
-=======
->>>>>>> origin/main
               .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally
           ) {

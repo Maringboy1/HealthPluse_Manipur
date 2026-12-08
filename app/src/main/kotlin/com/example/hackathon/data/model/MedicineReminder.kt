@@ -7,7 +7,6 @@ data class MedicineReminder(
   val instructions: String,
   val hour: Int,
   val minute: Int,
-<<<<<<< HEAD
   val enabled: Boolean = true,
   /** Additional daily dose times in minutes from midnight; the first time stays in hour/minute. */
   val doseTimes: List<Int> = emptyList(),
@@ -26,10 +25,6 @@ data class MedicineReminder(
 
   val timesPerDay: Int get() = allDoseMinutes.size
 }
-=======
-  val enabled: Boolean = true
-)
->>>>>>> origin/main
 
 enum class MedicineReminderAction {
   TAKEN,

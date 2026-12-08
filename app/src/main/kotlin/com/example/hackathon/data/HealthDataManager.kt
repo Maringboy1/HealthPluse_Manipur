@@ -1,10 +1,7 @@
 package com.example.hackathon.data
 
 import android.content.Context
-<<<<<<< HEAD
 import com.example.hackathon.R
-=======
->>>>>>> origin/main
 import com.example.hackathon.data.model.AshaProfile
 import com.example.hackathon.data.model.AuditLogEntry
 import com.example.hackathon.data.model.DailyHealthLog
@@ -28,10 +25,7 @@ import com.example.hackathon.data.model.mch.MchSnapshot
 import com.example.hackathon.data.model.mch.MotherProfile
 import com.example.hackathon.data.model.mch.VaccinationRecord
 import com.example.hackathon.data.persistence.LocalHealthDatabaseHelper
-<<<<<<< HEAD
 import com.example.hackathon.data.reports.SharedCaseReportUploader
-=======
->>>>>>> origin/main
 import com.example.hackathon.data.sync.MchSyncPayloads
 import com.example.hackathon.data.sync.SyncManager
 import com.example.hackathon.data.voice.DailyCheckInAudioUploader
@@ -808,13 +802,9 @@ object HealthDataManager {
     rangeStart: Long,
     rangeEnd: Long,
     voiceFile: File? = null,
-<<<<<<< HEAD
     voiceDurationSec: Int = 0,
     reportFiles: List<File> = emptyList(),
     reportTitles: List<String> = emptyList()
-=======
-    voiceDurationSec: Int = 0
->>>>>>> origin/main
   ): SharedCase {
     val caseId = "CASE-${UUID.randomUUID()}"
     val patientUid = _patientProfile.value.uid
@@ -823,7 +813,6 @@ object HealthDataManager {
     val voiceUrl = if (voiceFile != null) {
       SharedCaseVoiceUploader.upload(patientUid, caseId, "patient", voiceFile).getOrElse { "" }
     } else ""
-<<<<<<< HEAD
     val reportAttachments = reportFiles.mapIndexed { index, file ->
       val url = SharedCaseReportUploader.upload(patientUid, caseId, file).getOrThrow()
       val title = reportTitles.getOrNull(index)?.takeIf(String::isNotBlank)
@@ -831,8 +820,6 @@ object HealthDataManager {
         ?: (index + 1).toString()
       "$title — $url"
     }
-=======
->>>>>>> origin/main
     val sharedCheckInAudioUrls = checkIns.mapNotNull { log ->
       val url = log.audioNoteUrl.takeIf(String::isNotBlank) ?: return@mapNotNull null
       val sharedUrl = DailyCheckInAudioUploader.copyToSharedCase(patientUid, caseId, log.id, url).getOrNull() ?: url
@@ -858,13 +845,9 @@ object HealthDataManager {
       rangeEnd = rangeEnd,
       voiceNoteUrl = voiceUrl,
       voiceNoteDurationSec = voiceDurationSec,
-<<<<<<< HEAD
       sharedCheckInAudioUrls = sharedCheckInAudioUrls,
       sharedReports = reportAttachments,
       attachedReportTitles = reportTitles
-=======
-      sharedCheckInAudioUrls = sharedCheckInAudioUrls
->>>>>>> origin/main
     )
   }
 

@@ -146,10 +146,7 @@ dependencies {
   // Arch Components
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
-<<<<<<< HEAD
   implementation(libs.androidx.datastore.preferences)
-=======
->>>>>>> origin/main
 
   // Compose
   implementation(libs.androidx.compose.ui)
@@ -196,10 +193,7 @@ dependencies {
 
   // Native interactive facility map
   implementation(libs.maplibre.android)
-<<<<<<< HEAD
 
   // Appointment ticket QR code
   implementation("com.google.zxing:core:3.5.3")
-=======
->>>>>>> origin/main
 }

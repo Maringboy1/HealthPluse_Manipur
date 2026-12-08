@@ -49,7 +49,6 @@ object MedicineReminderManager {
   private fun remindersKey(patientId: String) = "${scopedPatientId(patientId)}:reminders"
   private fun historyKey(patientId: String) = "${scopedPatientId(patientId)}:history"
 
-<<<<<<< HEAD
   private fun MedicineReminder.toJson(): JSONObject = JSONObject().apply {
     put("id", id)
     put("name", name)
@@ -64,8 +63,6 @@ object MedicineReminderManager {
     put("startedAt", startedAt)
   }
 
-=======
->>>>>>> origin/main
   fun loadReminders(context: Context, patientId: String): List<MedicineReminder> {
     val json = preferences(context).getString(remindersKey(patientId), "[]") ?: "[]"
     return runCatching {
@@ -80,7 +77,6 @@ object MedicineReminderManager {
             instructions = item.optString("instructions"),
             hour = item.optInt("hour", -1),
             minute = item.optInt("minute", -1),
-<<<<<<< HEAD
             enabled = item.optBoolean("enabled", true),
             doseTimes = item.optJSONArray("doseTimes")?.let { times ->
               buildList {
@@ -93,9 +89,6 @@ object MedicineReminderManager {
             foodTiming = item.optString("foodTiming"),
             courseDays = item.optInt("courseDays", 0),
             startedAt = item.optLong("startedAt", 0L)
-=======
-            enabled = item.optBoolean("enabled", true)
->>>>>>> origin/main
           )
           if (reminder.id.isNotBlank() && reminder.name.isNotBlank() &&
             reminder.hour in 0..23 && reminder.minute in 0..59
@@ -112,7 +105,6 @@ object MedicineReminderManager {
       reminder.hour !in 0..23 || reminder.minute !in 0..59
     ) return false
 
-<<<<<<< HEAD
     val current = loadReminders(context, patientId)
     val previous = current.firstOrNull { it.id == reminder.id }
     val reminders = current.filterNot { it.id == reminder.id } + reminder
@@ -141,43 +133,6 @@ object MedicineReminderManager {
       cancelSnooze(context, patientId, reminderId)
       NotificationManagerCompat.from(context).cancel(notificationId(patientId, reminderId))
     }
-=======
-    val reminders = loadReminders(context, patientId)
-      .filterNot { it.id == reminder.id } + reminder
-    val array = JSONArray().apply {
-      reminders.forEach { item ->
-        put(JSONObject().apply {
-          put("id", item.id)
-          put("name", item.name)
-          put("prescribedDose", item.prescribedDose)
-          put("instructions", item.instructions)
-          put("hour", item.hour)
-          put("minute", item.minute)
-          put("enabled", item.enabled)
-        })
-      }
-    }
-    return preferences(context).edit().putString(remindersKey(patientId), array.toString()).commit()
-  }
-
-  fun deleteReminder(context: Context, patientId: String, reminderId: String) {
-    val reminders = loadReminders(context, patientId).filterNot { it.id == reminderId }
-    val array = JSONArray().apply {
-      reminders.forEach { item ->
-        put(JSONObject().apply {
-          put("id", item.id)
-          put("name", item.name)
-          put("prescribedDose", item.prescribedDose)
-          put("instructions", item.instructions)
-          put("hour", item.hour)
-          put("minute", item.minute)
-          put("enabled", item.enabled)
-        })
-      }
-    }
-    preferences(context).edit().putString(remindersKey(patientId), array.toString()).apply()
-    cancelReminder(context, patientId, reminderId)
->>>>>>> origin/main
   }
 
   fun loadHistory(context: Context, patientId: String): List<MedicineReminderEvent> {
@@ -281,11 +236,7 @@ object MedicineReminderManager {
   }
 
   fun clearForPatient(context: Context, patientId: String) {
-<<<<<<< HEAD
     loadReminders(context, patientId).forEach { cancelReminder(context, patientId, it) }
-=======
-    loadReminders(context, patientId).forEach { cancelReminder(context, patientId, it.id) }
->>>>>>> origin/main
     preferences(context).edit()
       .remove(remindersKey(patientId))
       .remove(historyKey(patientId))
@@ -320,7 +271,6 @@ object MedicineReminderManager {
   }
 
   private fun scheduleDaily(context: Context, patientId: String, reminder: MedicineReminder) {
-<<<<<<< HEAD
     if (!reminder.enabled) return
     val now = System.currentTimeMillis()
     val courseEnd = if (reminder.courseDays > 0) {
@@ -341,16 +291,6 @@ object MedicineReminderManager {
       }.timeInMillis
       armAlarm(context, patientId, reminder.id, ACTION_DAILY_REMINDER, nextTime, minutes)
     }
-=======
-    val nextTime = Calendar.getInstance().apply {
-      set(Calendar.HOUR_OF_DAY, reminder.hour)
-      set(Calendar.MINUTE, reminder.minute)
-      set(Calendar.SECOND, 0)
-      set(Calendar.MILLISECOND, 0)
-      if (timeInMillis <= System.currentTimeMillis()) add(Calendar.DAY_OF_YEAR, 1)
-    }.timeInMillis
-    armAlarm(context, patientId, reminder.id, ACTION_DAILY_REMINDER, nextTime)
->>>>>>> origin/main
   }
 
   private fun scheduleSnooze(context: Context, patientId: String, reminderId: String) {
@@ -363,18 +303,11 @@ object MedicineReminderManager {
     patientId: String,
     reminderId: String,
     action: String,
-<<<<<<< HEAD
     triggerAt: Long,
     slot: Int = 0
   ) {
     val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
     val pendingIntent = broadcastPendingIntent(context, patientId, reminderId, action, slot) ?: return
-=======
-    triggerAt: Long
-  ) {
-    val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-    val pendingIntent = broadcastPendingIntent(context, patientId, reminderId, action) ?: return
->>>>>>> origin/main
     val canUseExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
     if (canUseExact) {
       alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)
@@ -387,7 +320,6 @@ object MedicineReminderManager {
     cancelAlarm(context, patientId, reminderId, ACTION_SNOOZE_REMINDER)
   }
 
-<<<<<<< HEAD
   private fun cancelReminder(context: Context, patientId: String, reminder: MedicineReminder) {
     val slots = reminder.allDoseMinutes.ifEmpty { listOf(reminder.hour * 60 + reminder.minute) }
     slots.forEach { minutes ->
@@ -406,17 +338,6 @@ object MedicineReminderManager {
   ) {
     val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
     val pendingIntent = broadcastPendingIntent(context, patientId, reminderId, action, slot) ?: return
-=======
-  private fun cancelReminder(context: Context, patientId: String, reminderId: String) {
-    cancelAlarm(context, patientId, reminderId, ACTION_DAILY_REMINDER)
-    cancelSnooze(context, patientId, reminderId)
-    NotificationManagerCompat.from(context).cancel(notificationId(patientId, reminderId))
-  }
-
-  private fun cancelAlarm(context: Context, patientId: String, reminderId: String, action: String) {
-    val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-    val pendingIntent = broadcastPendingIntent(context, patientId, reminderId, action) ?: return
->>>>>>> origin/main
     alarmManager.cancel(pendingIntent)
     pendingIntent.cancel()
   }
@@ -425,23 +346,15 @@ object MedicineReminderManager {
     context: Context,
     patientId: String,
     reminderId: String,
-<<<<<<< HEAD
     action: String,
     slot: Int = 0
-=======
-    action: String
->>>>>>> origin/main
   ): PendingIntent? {
     val intent = Intent(context, MedicineReminderReceiver::class.java).apply {
       this.action = action
       putExtra(EXTRA_PATIENT_ID, scopedPatientId(patientId))
       putExtra(EXTRA_REMINDER_ID, reminderId)
     }
-<<<<<<< HEAD
     val requestCode = requestCode(patientId, reminderId, action, slot)
-=======
-    val requestCode = requestCode(patientId, reminderId, action)
->>>>>>> origin/main
     return PendingIntent.getBroadcast(
       context,
       requestCode,
@@ -472,13 +385,8 @@ object MedicineReminderManager {
   private fun notificationId(patientId: String, reminderId: String): Int =
     requestCode(patientId, reminderId, "notification")
 
-<<<<<<< HEAD
   private fun requestCode(patientId: String, reminderId: String, action: String, slot: Int = 0): Int =
     "${scopedPatientId(patientId)}:$reminderId:$action:$slot".hashCode() and Int.MAX_VALUE
-=======
-  private fun requestCode(patientId: String, reminderId: String, action: String): Int =
-    "${scopedPatientId(patientId)}:$reminderId:$action".hashCode() and Int.MAX_VALUE
->>>>>>> origin/main
 
   private fun localDayKey(timestamp: Long): String = Calendar.getInstance().apply {
     timeInMillis = timestamp
@@ -511,7 +419,6 @@ object MedicineReminderManager {
       )
     }
     val alarmSound = alarmSoundUri(context)
-<<<<<<< HEAD
     val foodNote = reminder.foodTiming.takeIf { it.isNotBlank() }?.let { " $it." }.orEmpty()
     val frequencyNote = if (reminder.timesPerDay > 1) {
       " ${reminder.timesPerDay} doses a day."
@@ -522,12 +429,6 @@ object MedicineReminderManager {
       .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
       .setContentTitle("Medicine reminder")
       .setContentText("${reminder.name} is due.$foodNote$frequencyNote Mark it taken or snooze for 10 minutes.")
-=======
-    val notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID)
-      .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-      .setContentTitle("Medicine reminder")
-      .setContentText("${reminder.name} is due. Mark it taken or snooze for 10 minutes.")
->>>>>>> origin/main
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
       .setCategory(NotificationCompat.CATEGORY_ALARM)
       .setPriority(NotificationCompat.PRIORITY_MAX)

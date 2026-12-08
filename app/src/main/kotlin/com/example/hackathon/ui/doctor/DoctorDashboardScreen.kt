@@ -26,18 +26,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-<<<<<<< HEAD
 import androidx.compose.foundation.layout.WindowInsets
-=======
->>>>>>> origin/main
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
-=======
->>>>>>> origin/main
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -51,10 +45,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.layout.ContentScale
-<<<<<<< HEAD
 import androidx.compose.ui.semantics.Role
-=======
->>>>>>> origin/main
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.material.icons.Icons
 
@@ -82,10 +73,7 @@ import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Psychology
-<<<<<<< HEAD
 import androidx.compose.material.icons.filled.QrCode
-=======
->>>>>>> origin/main
 import androidx.compose.material.icons.filled.Queue
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
@@ -130,19 +118,13 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-<<<<<<< HEAD
 import androidx.compose.runtime.saveable.rememberSaveable
-=======
->>>>>>> origin/main
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-<<<<<<< HEAD
 import androidx.compose.ui.graphics.Color
-=======
->>>>>>> origin/main
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -162,26 +144,17 @@ import com.example.hackathon.data.model.DoctorProfile
 import com.example.hackathon.data.model.DoctorVisitSummary
 import com.example.hackathon.data.model.SharedCase
 import com.example.hackathon.ui.shared.DoctorProfileScreen
-<<<<<<< HEAD
 import com.example.hackathon.ui.admin.ApprovalProfilePhoto
 import com.example.hackathon.ui.shared.NoticeExpiryField
 import com.example.hackathon.ui.shared.PrescriptionReplySection
-=======
-import com.example.hackathon.ui.shared.NoticeExpiryField
-import com.example.hackathon.ui.shared.PrescriptionReplySection
-import com.example.hackathon.ui.shared.ScreenBackButton
->>>>>>> origin/main
 import com.example.hackathon.ui.shared.SharedCaseEvidenceSection
 import com.example.hackathon.ui.shared.formatSharedCaseRange
 import com.example.hackathon.data.voice.AudioNoteRecorder
 import com.example.hackathon.ui.patient.PatientAvatarView
 
 import com.example.hackathon.ui.animation.scrollReveal
-<<<<<<< HEAD
 import coil.ImageLoader
 import coil.decode.GifDecoder
-=======
->>>>>>> origin/main
 import com.example.hackathon.ui.theme.AppRadius
 import com.example.hackathon.ui.theme.AppSpacing
 import com.example.hackathon.ui.theme.BodoniFontFamily
@@ -192,10 +165,7 @@ import com.example.hackathon.ui.shared.RoleBottomNavItem
 import com.example.hackathon.ui.theme.ModernDisplayFontFamily
 import com.example.hackathon.ui.theme.ModernThemeToggleButton
 import java.io.File
-<<<<<<< HEAD
 import java.util.Locale
-=======
->>>>>>> origin/main
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -237,13 +207,8 @@ fun DoctorDashboardScreen(
   val repository = remember { FirebaseHealthRepository() }
   val doctorId = remember { repository.currentUserId.orEmpty() }
   val scope = rememberCoroutineScope()
-<<<<<<< HEAD
   var selectedTab by rememberSaveable { mutableIntStateOf(0) } // 0: Queue, 1: Patients, 2: Alerts, 3: Reports
   var isOnDuty by rememberSaveable { mutableStateOf(true) }
-=======
-  var selectedTab by remember { mutableIntStateOf(0) } // 0: Queue, 1: Patients, 2: Alerts, 3: Analytics
-  var isOnDuty by remember { mutableStateOf(true) }
->>>>>>> origin/main
   var showDoctorAccountScreen by remember { mutableStateOf(false) }
   BackHandler(enabled = showDoctorAccountScreen) { showDoctorAccountScreen = false }
   var doctorProfile by remember { mutableStateOf<DoctorProfile?>(null) }
@@ -259,15 +224,12 @@ fun DoctorDashboardScreen(
     isDoctorProfileLoading = false
   }
 
-<<<<<<< HEAD
   // Keep the top-header avatar in sync with the uploaded profile photo.
   LaunchedEffect(doctorId) {
     if (doctorId.isBlank() || doctorProfile?.photoDocumentId?.isNotBlank() == true) return@LaunchedEffect
     repository.fetchOwnDoctorProfile().onSuccess { doctorProfile = it }
   }
 
-=======
->>>>>>> origin/main
   // Modal dialog states
   var showPrescriptionBuilder by remember { mutableStateOf(false) }
   var showReferralBuilder by remember { mutableStateOf(false) }
@@ -279,7 +241,6 @@ fun DoctorDashboardScreen(
   var showTeleConsultModal by remember { mutableStateOf(false) }
   var selectedConsultPatient by remember { mutableStateOf<PatientQueueItem?>(null) }
   var selectedSharedCase by remember { mutableStateOf<SharedCase?>(null) }
-<<<<<<< HEAD
   var selectedReportCase by remember { mutableStateOf<SharedCase?>(null) }
   var reportSearchQuery by rememberSaveable { mutableStateOf("") }
   var reportFilter by rememberSaveable { mutableStateOf("All") }
@@ -302,14 +263,6 @@ fun DoctorDashboardScreen(
   var noticeTitle by rememberSaveable { mutableStateOf("") }
   var noticeText by rememberSaveable { mutableStateOf("") }
   var noticeEndDate by rememberSaveable { mutableStateOf("") }
-=======
-  var patientSearchQuery by remember { mutableStateOf("") }
-  var selectedFilterStatus by remember { mutableStateOf<QueueStatus?>(null) }
-  var showCommunityNoticeDialog by remember { mutableStateOf(false) }
-  var noticeTitle by remember { mutableStateOf("") }
-  var noticeText by remember { mutableStateOf("") }
-  var noticeEndDate by remember { mutableStateOf("") }
->>>>>>> origin/main
   var noticeClock by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
   // Form states for e-prescription
@@ -395,10 +348,7 @@ fun DoctorDashboardScreen(
   ) {
     Scaffold(
       modifier = Modifier.fillMaxSize(),
-<<<<<<< HEAD
       contentWindowInsets = WindowInsets(0.dp),
-=======
->>>>>>> origin/main
       containerColor = MaterialTheme.colorScheme.background,
       topBar = {},
       bottomBar = {}
@@ -425,15 +375,10 @@ fun DoctorDashboardScreen(
           // TAB 0: CLINICAL TRIAGE QUEUE (Sorted by Priority Red First)
           if (selectedTab == 0) {
             LazyColumn(
-<<<<<<< HEAD
               modifier = Modifier
                 .fillMaxSize()
                 .imePadding(),
               contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
-=======
-              modifier = Modifier.fillMaxSize(),
-              contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
->>>>>>> origin/main
               verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
               item {
@@ -449,14 +394,9 @@ fun DoctorDashboardScreen(
                       Toast.makeText(context, "Doctor is now Off Duty", Toast.LENGTH_SHORT).show()
                     }
                   },
-<<<<<<< HEAD
                   onOpenAccount = { showDoctorAccountScreen = true },
                   photoDocumentId = doctorProfile?.photoDocumentId.orEmpty(),
                   department = doctorProfile?.department.orEmpty()
-=======
-                  onBack = onBack,
-                  onOpenAccount = { showDoctorAccountScreen = true }
->>>>>>> origin/main
                 )
               }
 
@@ -733,7 +673,6 @@ fun DoctorDashboardScreen(
 
           // TAB 1: PATIENTS DIRECTORY (Search & Filter)
           if (selectedTab == 1) {
-<<<<<<< HEAD
             val filteredPatients = remember(sortedQueue, debouncedPatientQuery, selectedFilterStatus) {
               sortedQueue.filter { pt ->
                 (debouncedPatientQuery.isBlank() || pt.name.contains(debouncedPatientQuery, ignoreCase = true) || pt.complaint.contains(debouncedPatientQuery, ignoreCase = true)) &&
@@ -746,16 +685,6 @@ fun DoctorDashboardScreen(
                 .fillMaxSize()
                 .imePadding(),
               contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
-=======
-            val filteredPatients = sortedQueue.filter { pt ->
-              (patientSearchQuery.isBlank() || pt.name.contains(patientSearchQuery, ignoreCase = true) || pt.complaint.contains(patientSearchQuery, ignoreCase = true)) &&
-                (selectedFilterStatus == null || pt.status == selectedFilterStatus)
-            }
-
-            LazyColumn(
-              modifier = Modifier.fillMaxSize(),
-              contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
->>>>>>> origin/main
               verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
               item {
@@ -771,20 +700,14 @@ fun DoctorDashboardScreen(
                       Toast.makeText(context, "Doctor is now Off Duty", Toast.LENGTH_SHORT).show()
                     }
                   },
-<<<<<<< HEAD
                   onOpenAccount = { showDoctorAccountScreen = true },
                   photoDocumentId = doctorProfile?.photoDocumentId.orEmpty(),
                   department = doctorProfile?.department.orEmpty()
-=======
-                  onBack = onBack,
-                  onOpenAccount = { showDoctorAccountScreen = true }
->>>>>>> origin/main
                 )
               }
 
               item {
                 Text(
-<<<<<<< HEAD
                   text = "Patient registry",
                   fontFamily = ModernDisplayFontFamily,
                   fontWeight = FontWeight.Bold,
@@ -793,16 +716,6 @@ fun DoctorDashboardScreen(
                 )
                 Text(
                   text = "Shared summaries, vitals and consult history",
-=======
-                  text = "Patient Registry & Consult History",
-                  fontFamily = ModernDisplayFontFamily,
-                  fontWeight = FontWeight.Bold,
-                  fontSize = 17.sp,
-                  color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                  text = "Patient-shared summaries and care updates.",
->>>>>>> origin/main
                   fontFamily = ModernDisplayFontFamily,
                   fontSize = 11.5.sp,
                   color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -813,12 +726,8 @@ fun DoctorDashboardScreen(
                 OutlinedTextField(
                   value = patientSearchQuery,
                   onValueChange = { patientSearchQuery = it },
-<<<<<<< HEAD
                   singleLine = true,
                   placeholder = { Text("Search name, village, symptom", fontFamily = ModernDisplayFontFamily, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-=======
-                  placeholder = { Text("Search by name, village, or symptom...", fontFamily = ModernDisplayFontFamily, fontSize = 12.sp) },
->>>>>>> origin/main
                   leadingIcon = { Icon(Icons.Default.Search, null, tint = MaterialTheme.colorScheme.primary) },
                   trailingIcon = {
                     if (patientSearchQuery.isNotBlank()) {
@@ -841,7 +750,6 @@ fun DoctorDashboardScreen(
               }
 
               item {
-<<<<<<< HEAD
                 OutlinedButton(
                   onClick = { showHealthCardScan = true },
                   shape = RoundedCornerShape(12.dp),
@@ -864,8 +772,6 @@ fun DoctorDashboardScreen(
               }
 
               item {
-=======
->>>>>>> origin/main
                 FlowRow(
                   horizontalArrangement = Arrangement.spacedBy(6.dp),
                   modifier = Modifier.fillMaxWidth()
@@ -933,15 +839,10 @@ fun DoctorDashboardScreen(
             val criticalQueue = sortedQueue.filter { it.status == QueueStatus.CRITICAL }
 
             LazyColumn(
-<<<<<<< HEAD
               modifier = Modifier
                 .fillMaxSize()
                 .imePadding(),
               contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 16.dp),
-=======
-              modifier = Modifier.fillMaxSize(),
-              contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
->>>>>>> origin/main
               verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
               item {
@@ -957,14 +858,9 @@ fun DoctorDashboardScreen(
                       Toast.makeText(context, "Doctor is now Off Duty", Toast.LENGTH_SHORT).show()
                     }
                   },
-<<<<<<< HEAD
                   onOpenAccount = { showDoctorAccountScreen = true },
                   photoDocumentId = doctorProfile?.photoDocumentId.orEmpty(),
                   department = doctorProfile?.department.orEmpty()
-=======
-                  onBack = onBack,
-                  onOpenAccount = { showDoctorAccountScreen = true }
->>>>>>> origin/main
                 )
               }
 
@@ -1007,16 +903,12 @@ fun DoctorDashboardScreen(
                         shape = RoundedCornerShape(10.dp),
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                       ) {
-<<<<<<< HEAD
                         coil.compose.AsyncImage(
                           model = "file:///android_asset/add_medicine.png",
                           contentDescription = null,
                           contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                           modifier = Modifier.size(16.dp)
                         )
-=======
-                        Icon(Icons.Default.Add, null, modifier = Modifier.size(16.dp))
->>>>>>> origin/main
                         Spacer(modifier = Modifier.width(5.dp))
                         Text("Post Notice", fontFamily = ModernDisplayFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.5.sp)
                       }
@@ -1168,7 +1060,6 @@ fun DoctorDashboardScreen(
             }
           }
 
-<<<<<<< HEAD
           // TAB 3: PATIENT HEALTH REPORTS (replaces Analytics)
           if (selectedTab == 3) {
             val reportCases = remember(doctorSharedCases) { doctorSharedCases.sortedByDescending { it.createdAt } }
@@ -1298,181 +1189,6 @@ fun DoctorDashboardScreen(
               }
 
               item { Spacer(modifier = Modifier.height(86.dp)) }
-=======
-          // TAB 3: VILLAGE-LEVEL PUBLIC HEALTH ANALYTICS
-          if (selectedTab == 3) {
-            Column(
-              modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-              verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-              DoctorTopHeader(
-                doctorName = doctorName,
-                isOnDuty = isOnDuty,
-                onToggleDuty = {
-                  isOnDuty = !isOnDuty
-                  if (isOnDuty) {
-                    Toast.makeText(context, "Doctor is now In Duty (Receiving Triage)", Toast.LENGTH_SHORT).show()
-                    LocaleManager.speakAloud(context, "In Duty mode active.", R.raw.welcome_en)
-                  } else {
-                    Toast.makeText(context, "Doctor is now Off Duty", Toast.LENGTH_SHORT).show()
-                  }
-                },
-                onBack = onBack,
-                  onOpenAccount = { showDoctorAccountScreen = true }
-              )
-
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-              ) {
-                Column {
-                  Text(
-                    text = "Shared Case Overview",
-                    fontFamily = BodoniFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 19.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                  )
-                  Text(
-                    text = "Insights from patient records shared with you",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontSize = 11.5.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                  )
-                }
-              }
-
-              // Metric 1: Village Health Index
-              Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth().scrollReveal()
-              ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                  Text(
-                    text = "Shared patient cases: ${liveQueueItems.size}",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.primary
-                  )
-                  Text(
-                    text = "Count of current patient cases shared with your account.",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                  )
-                }
-              }
-
-              // Metric 2: Active Fever Cluster Alert
-              Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = LocalHealthColors.current.warningContainer.copy(alpha = 0.4f)),
-                border = BorderStroke(1.dp, LocalHealthColors.current.warning),
-                modifier = Modifier.fillMaxWidth().scrollReveal()
-              ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                  Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Warning, null, tint = LocalHealthColors.current.warning, modifier = Modifier.size(20.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                      text = "High-priority shared cases: $redAlertsCount",
-                      fontFamily = ModernDisplayFontFamily,
-                      fontWeight = FontWeight.Bold,
-                      fontSize = 14.sp,
-                      color = MaterialTheme.colorScheme.onSurface
-                    )
-                  }
-                  Text(
-                    text = "Based only on the risk level included in patient-shared cases.",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(top = 4.dp)
-                  )
-                }
-              }
-
-              // No validated phone-based diagnostic readings are produced by this app.
-              Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth().scrollReveal()
-              ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                  Text(
-                    text = "Screening data",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.tertiary
-                  )
-                  Text(
-                    text = "No screening metrics are available in the shared records.",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                  )
-                }
-              }
-
-              // Metric 4: Antenatal Care (ANC) Coverage
-              Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth().scrollReveal()
-              ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                  Text(
-                    text = "Antenatal care coverage",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = LocalHealthColors.current.success
-                  )
-                  Text(
-                    text = "Coverage cannot be calculated from the currently shared case data.",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                  )
-                }
-              }
-
-              // Metric 5: 108 Emergency Transport Time
-              Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth().scrollReveal()
-              ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                  Text(
-                    text = "108 Emergency Transport Time",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                  )
-                  Text(
-                    text = "No verified ambulance response-time data is available.",
-                    fontFamily = ModernDisplayFontFamily,
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                  )
-                }
-              }
-
-              Spacer(modifier = Modifier.height(86.dp))
->>>>>>> origin/main
             }
           }
         }
@@ -1499,15 +1215,9 @@ fun DoctorDashboardScreen(
             badgeCount = redAlertsCount
           ),
           RoleBottomNavItem(
-<<<<<<< HEAD
             label = DoctorTab.REPORTS.label,
             contentDescription = DoctorTab.REPORTS.label,
             icon = Icons.Default.Description
-=======
-            label = DoctorTab.ANALYTICS.label,
-            contentDescription = DoctorTab.ANALYTICS.label,
-            icon = Icons.Default.Analytics
->>>>>>> origin/main
           )
         ),
         selectedIndex = selectedTab,
@@ -1516,10 +1226,7 @@ fun DoctorDashboardScreen(
           showDoctorAccountScreen = false
         },
         badgeColor = LocalHealthColors.current.danger,
-<<<<<<< HEAD
         floating = true,
-=======
->>>>>>> origin/main
         modifier = Modifier
           .align(Alignment.BottomCenter)
           .fillMaxWidth()
@@ -1527,7 +1234,6 @@ fun DoctorDashboardScreen(
     }
   }
 
-<<<<<<< HEAD
   if (showHealthCardScan) {
     com.example.hackathon.ui.shared.HealthCardScanDialog(onDismiss = { showHealthCardScan = false })
   }
@@ -1536,12 +1242,6 @@ fun DoctorDashboardScreen(
     AlertDialog(
       onDismissRequest = { showCommunityNoticeDialog = false },
       properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-=======
-  if (showCommunityNoticeDialog) {
-    AlertDialog(
-      onDismissRequest = { showCommunityNoticeDialog = false },
-      properties = DialogProperties(usePlatformDefaultWidth = false),
->>>>>>> origin/main
       modifier = Modifier.fillMaxWidth(0.94f),
       title = {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1557,14 +1257,10 @@ fun DoctorDashboardScreen(
       },
       text = {
         Column(
-<<<<<<< HEAD
           modifier = Modifier
             .heightIn(max = 440.dp)
             .verticalScroll(rememberScrollState())
             .imePadding(),
-=======
-          modifier = Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState()),
->>>>>>> origin/main
           verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
           OutlinedTextField(
@@ -1656,10 +1352,7 @@ fun DoctorDashboardScreen(
   if (showPrescriptionBuilder) {
     AlertDialog(
       onDismissRequest = { showPrescriptionBuilder = false },
-<<<<<<< HEAD
       properties = DialogProperties(decorFitsSystemWindows = false),
-=======
->>>>>>> origin/main
       title = {
         Row(verticalAlignment = Alignment.CenterVertically) {
           Icon(Icons.Default.Medication, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
@@ -1673,16 +1366,12 @@ fun DoctorDashboardScreen(
         }
       },
       text = {
-<<<<<<< HEAD
         Column(
           modifier = Modifier
             .heightIn(max = 460.dp)
             .verticalScroll(rememberScrollState())
             .imePadding()
         ) {
-=======
-        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
->>>>>>> origin/main
           Text(
             text = "Prepares a picture, timing schedule, and Meitei/Manipuri audio guide on this device.",
             fontFamily = ModernDisplayFontFamily,
@@ -1810,10 +1499,7 @@ fun DoctorDashboardScreen(
   if (showReferralBuilder) {
     AlertDialog(
       onDismissRequest = { showReferralBuilder = false },
-<<<<<<< HEAD
       properties = DialogProperties(decorFitsSystemWindows = false),
-=======
->>>>>>> origin/main
       title = {
         Row(verticalAlignment = Alignment.CenterVertically) {
           Icon(Icons.Default.Emergency, null, tint = LocalHealthColors.current.danger, modifier = Modifier.size(22.dp))
@@ -1827,16 +1513,12 @@ fun DoctorDashboardScreen(
         }
       },
       text = {
-<<<<<<< HEAD
         Column(
           modifier = Modifier
             .heightIn(max = 460.dp)
             .verticalScroll(rememberScrollState())
             .imePadding()
         ) {
-=======
-        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
->>>>>>> origin/main
           Text(
             text = "Prepare a referral summary. This does not transmit it or book emergency transport.",
             fontFamily = ModernDisplayFontFamily,
@@ -2255,16 +1937,12 @@ fun DoctorDashboardScreen(
           }
         },
         text = {
-<<<<<<< HEAD
           Column(
           modifier = Modifier
             .heightIn(max = 460.dp)
             .verticalScroll(rememberScrollState())
             .imePadding()
         ) {
-=======
-          Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
->>>>>>> origin/main
             Text(
               text = summary.aiClinicalSummary,
               fontFamily = ModernDisplayFontFamily,
@@ -2287,7 +1965,6 @@ fun DoctorDashboardScreen(
   }
 
   // -------------------------------------------------------------
-<<<<<<< HEAD
   // FULL-SCREEN HEALTH REPORT (opened from Reports tab)
   // -------------------------------------------------------------
   selectedReportCase?.let { reportCase ->
@@ -2299,8 +1976,6 @@ fun DoctorDashboardScreen(
   }
 
   // -------------------------------------------------------------
-=======
->>>>>>> origin/main
   // MODAL 6: Live Case Dossier
   // -------------------------------------------------------------
   if (showCaseDossierModal) {
@@ -2555,11 +2230,7 @@ fun DoctorDashboardScreen(
 }
 
 @Composable
-<<<<<<< HEAD
 internal fun ReportSectionSurface(
-=======
-private fun ReportSectionSurface(
->>>>>>> origin/main
   title: String,
   subtitle: String? = null,
   content: @Composable ColumnScope.() -> Unit
@@ -2599,11 +2270,7 @@ private fun ReportSectionSurface(
 }
 
 @Composable
-<<<<<<< HEAD
 internal fun ReportInfoLine(
-=======
-private fun ReportInfoLine(
->>>>>>> origin/main
   icon: androidx.compose.ui.graphics.vector.ImageVector,
   iconTint: androidx.compose.ui.graphics.Color,
   text: String
@@ -2621,7 +2288,6 @@ private fun ReportInfoLine(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-<<<<<<< HEAD
 
 @Composable
 private fun ReportStatTile(
@@ -2876,8 +2542,6 @@ private fun DoctorHealthReportScreen(
     }
   }
 }
-=======
->>>>>>> origin/main
 @Composable
 private fun PatientQueueCard(
   patient: PatientQueueItem,
@@ -3267,7 +2931,6 @@ fun DoctorTopHeader(
   isOnDuty: Boolean,
   onToggleDuty: () -> Unit,
   onOpenAccount: () -> Unit,
-<<<<<<< HEAD
   modifier: Modifier = Modifier,
   photoDocumentId: String = "",
   department: String = ""
@@ -3353,56 +3016,6 @@ fun DoctorTopHeader(
       }
     }
 
-=======
-  onBack: () -> Unit,
-  modifier: Modifier = Modifier
-) {
-  val context = LocalContext.current
-  Row(
-    modifier = modifier
-      .fillMaxWidth()
-      .padding(bottom = 12.dp),
-    horizontalArrangement = Arrangement.SpaceBetween,
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    ScreenBackButton(
-      onBack = onBack,
-      contentDescription = "Back"
-    )
-    Spacer(modifier = Modifier.width(6.dp))
-    // Left: Circular role doctor badge + Doctor Profile (Clicking opens Doctor Account View!)
-    Row(
-      verticalAlignment = Alignment.CenterVertically,
-      modifier = Modifier
-        .weight(1f, fill = false)
-        .clip(RoundedCornerShape(12.dp))
-        .clickable { onOpenAccount() }
-        .padding(vertical = 2.dp, horizontal = 2.dp)
-    ) {
-      val doctorAvatarRes = if (doctorName.contains("Devi", ignoreCase = true) || doctorName.contains("Female", ignoreCase = true)) R.drawable.female_doctor else R.drawable.male_doctor
-      Image(
-        painter = painterResource(doctorAvatarRes),
-        contentDescription = "Doctor Profile",
-        contentScale = ContentScale.Crop,
-        modifier = Modifier
-          .size(38.dp)
-          .clip(CircleShape)
-          .border(1.5.dp, MaterialTheme.colorScheme.primary, CircleShape)
-      )
-      Spacer(modifier = Modifier.width(8.dp))
-      Text(
-        text = doctorName,
-        fontFamily = ModernDisplayFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 13.5.sp,
-        color = MaterialTheme.colorScheme.onSurface,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis
-      )
-    }
-
-    // Right: In-Duty Medical Badge Toggle & Theme Toggle on the exact same horizontal line
->>>>>>> origin/main
     Row(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -3412,7 +3025,6 @@ fun DoctorTopHeader(
         color = if (isOnDuty) LocalHealthColors.current.success.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
         border = BorderStroke(1.dp, if (isOnDuty) LocalHealthColors.current.success else MaterialTheme.colorScheme.outlineVariant),
         modifier = Modifier
-<<<<<<< HEAD
           .height(32.dp)
           .clip(RoundedCornerShape(percent = 50))
           .clickable(
@@ -3422,14 +3034,6 @@ fun DoctorTopHeader(
       ) {
         Row(
           modifier = Modifier.padding(horizontal = 8.dp),
-=======
-          .height(30.dp)
-          .clip(RoundedCornerShape(percent = 50))
-          .clickable { onToggleDuty() }
-      ) {
-        Row(
-          modifier = Modifier.padding(horizontal = 7.dp),
->>>>>>> origin/main
           verticalAlignment = Alignment.CenterVertically
         ) {
           Box(
@@ -3448,11 +3052,7 @@ fun DoctorTopHeader(
           }
           Spacer(modifier = Modifier.width(4.dp))
           Text(
-<<<<<<< HEAD
             text = if (isOnDuty) "In duty" else "Off duty",
-=======
-            text = if (isOnDuty) "In Duty" else "Off Duty",
->>>>>>> origin/main
             fontFamily = ModernDisplayFontFamily,
             fontSize = 10.5.sp,
             fontWeight = FontWeight.Bold,
@@ -3461,24 +3061,10 @@ fun DoctorTopHeader(
             softWrap = false,
             overflow = TextOverflow.Ellipsis
           )
-<<<<<<< HEAD
         }
       }
 
       ModernThemeToggleButton(modifier = Modifier.height(32.dp))
-=======
-          Spacer(modifier = Modifier.width(3.dp))
-          Box(
-            modifier = Modifier
-              .size(5.dp)
-              .clip(CircleShape)
-              .background(if (isOnDuty) LocalHealthColors.current.success else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f))
-          )
-        }
-      }
-
-      ModernThemeToggleButton(modifier = Modifier.height(30.dp))
->>>>>>> origin/main
     }
   }
 }

@@ -61,10 +61,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
-=======
->>>>>>> origin/main
 import androidx.compose.ui.window.DialogProperties
 import com.example.hackathon.data.HealthDataManager
 import com.example.hackathon.data.emergency.LiveEmergencyLocation
@@ -192,14 +189,10 @@ fun ShareHealthReportDialog(
 
   Dialog(
     onDismissRequest = onDismissRequest,
-<<<<<<< HEAD
     properties = DialogProperties(
       usePlatformDefaultWidth = false,
       decorFitsSystemWindows = false
     )
-=======
-    properties = DialogProperties(usePlatformDefaultWidth = false)
->>>>>>> origin/main
   ) {
     Surface(
       shape = RoundedCornerShape(28.dp),
@@ -247,10 +240,7 @@ fun ShareHealthReportDialog(
             .weight(1f)
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-<<<<<<< HEAD
             .imePadding()
-=======
->>>>>>> origin/main
             .padding(horizontal = 20.dp, vertical = 8.dp),
           verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {

@@ -26,11 +26,7 @@ internal val MANIPUR_DISTRICTS = listOf(
 internal const val MANIPUR_CENTER_LATITUDE = 24.8170
 internal const val MANIPUR_CENTER_LONGITUDE = 93.9368
 /** Default framing: the full state fits a phone viewport with comfortable margins. */
-<<<<<<< HEAD
 internal const val DEFAULT_MAP_ZOOM = 7.0
-=======
-internal const val DEFAULT_MAP_ZOOM = 8.0
->>>>>>> origin/main
 internal const val MANIPUR_MIN_LATITUDE = 23.55
 internal const val MANIPUR_MAX_LATITUDE = 25.90
 internal const val MANIPUR_MIN_LONGITUDE = 92.75

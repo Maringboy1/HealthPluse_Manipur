@@ -7,10 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-<<<<<<< HEAD
 import androidx.compose.foundation.layout.imePadding
-=======
->>>>>>> origin/main
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -173,10 +170,7 @@ fun MotherChildScreen(
         .fillMaxSize()
         .padding(innerPadding)
         .verticalScroll(rememberScrollState())
-<<<<<<< HEAD
         .imePadding()
-=======
->>>>>>> origin/main
         .padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
       errorMessage?.let { message ->

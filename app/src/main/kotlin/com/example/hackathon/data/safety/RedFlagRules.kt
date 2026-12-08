@@ -36,7 +36,6 @@ object RedFlagRules {
     "सांस नहीं आ रही", "दम घुटना", "ꯁ꯭ꯕꯥꯁ ꯍꯣꯟꯕ ꯌꯥꯗꯕ"
   )
 
-<<<<<<< HEAD
   private val informationalPhrases = listOf(
     "what is", "what are", "what does", "define", "meaning of",
     "tell me about", "explain", "difference between",
@@ -54,8 +53,6 @@ object RedFlagRules {
     "shortness of breath", "chest pain"
   )
 
-=======
->>>>>>> origin/main
   private fun containsKeyword(text: String, keyword: String): Boolean {
     val normalized = keyword.lowercase()
     if (normalized.any { it.code > 127 }) return text.contains(normalized)
@@ -63,7 +60,6 @@ object RedFlagRules {
   }
 
   /**
-<<<<<<< HEAD
    * Educational questions can mention red-flag terms without describing an active emergency.
    * Keep the deterministic alert for reported events, but let informational questions reach the AI.
    */
@@ -74,8 +70,6 @@ object RedFlagRules {
   }
 
   /**
-=======
->>>>>>> origin/main
    * Deterministically evaluates whether a patient's symptoms, narrative, or query
    * indicates a critical medical red flag requiring immediate emergency response.
    */
@@ -85,21 +79,14 @@ object RedFlagRules {
     painSeverity: Int = 0
   ): RedFlagCheckResult {
     val text = (narrative + " " + symptoms.joinToString(" ")).lowercase().trim()
-<<<<<<< HEAD
     val educationalQuestion = isEducationalQuestion(text)
-=======
->>>>>>> origin/main
 
     // 1. Chest Pain with Breathlessness
     val hasChestSymptom = symptoms.any { it.contains("Chest", true) || it.contains("Palpitations", true) }
     val hasBreathingSymptom = symptoms.any { it.contains("Breath", true) || it.contains("Dyspnea", true) }
-<<<<<<< HEAD
     if ((hasChestSymptom && hasBreathingSymptom) ||
       (!educationalQuestion && chestWithBreathlessnessKeywords.any { containsKeyword(text, it) })
     ) {
-=======
-    if ((hasChestSymptom && hasBreathingSymptom) || chestWithBreathlessnessKeywords.any { containsKeyword(text, it) }) {
->>>>>>> origin/main
       return RedFlagCheckResult(
         isRedFlag = true,
         triggerReason = "Cardiovascular & Respiratory Compromise (Chest Discomfort + Dyspnea)",
@@ -109,11 +96,7 @@ object RedFlagRules {
     }
 
     // 2. Convulsions / Seizures
-<<<<<<< HEAD
     if (!educationalQuestion && convulsionKeywords.any { containsKeyword(text, it) }) {
-=======
-    if (convulsionKeywords.any { containsKeyword(text, it) }) {
->>>>>>> origin/main
       return RedFlagCheckResult(
         isRedFlag = true,
         triggerReason = "Neurological Emergency (Active Seizure / Convulsions)",
@@ -123,11 +106,7 @@ object RedFlagRules {
     }
 
     // 3. Heavy Bleeding
-<<<<<<< HEAD
     if (!educationalQuestion && heavyBleedingKeywords.any { containsKeyword(text, it) }) {
-=======
-    if (heavyBleedingKeywords.any { containsKeyword(text, it) }) {
->>>>>>> origin/main
       return RedFlagCheckResult(
         isRedFlag = true,
         triggerReason = "Hemorrhagic Emergency (Profuse / Uncontrolled Bleeding)",
@@ -137,11 +116,7 @@ object RedFlagRules {
     }
 
     // 4. Unconsciousness / Unresponsiveness
-<<<<<<< HEAD
     if (!educationalQuestion && unconsciousKeywords.any { containsKeyword(text, it) }) {
-=======
-    if (unconsciousKeywords.any { containsKeyword(text, it) }) {
->>>>>>> origin/main
       return RedFlagCheckResult(
         isRedFlag = true,
         triggerReason = "Altered Mental Status (Unconscious / Unresponsive Patient)",
@@ -151,11 +126,7 @@ object RedFlagRules {
     }
 
     // 5. Severe Breathing Trouble / Cyanosis
-<<<<<<< HEAD
     if (!educationalQuestion && severeBreathingKeywords.any { containsKeyword(text, it) }) {
-=======
-    if (severeBreathingKeywords.any { containsKeyword(text, it) }) {
->>>>>>> origin/main
       return RedFlagCheckResult(
         isRedFlag = true,
         triggerReason = "Acute Respiratory Failure / Severe Dyspnea",

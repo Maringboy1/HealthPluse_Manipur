@@ -27,10 +27,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-<<<<<<< HEAD
-=======
-import androidx.compose.foundation.layout.imeNestedScroll
->>>>>>> origin/main
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -140,11 +136,7 @@ fun LoginScreen(
   val authTabTitles = if (isAdmin) {
     listOf("Sign In")
   } else {
-<<<<<<< HEAD
     listOf("Sign In", if (isDoctor) "Clinical Intake" else if (isAsha) "New ASHA" else "New Registration")
-=======
-    listOf("Sign In", if (isDoctor) "Clinical Intake" else if (isAsha) "ASHA Roster" else "New Registration")
->>>>>>> origin/main
   }
   var selectedTab by remember(startOnRegistration) {
     mutableIntStateOf(if (startOnRegistration && (isDoctor || isAsha)) 1 else 0)
@@ -475,12 +467,7 @@ fun LoginScreen(
     Column(
       modifier = Modifier
         .fillMaxSize()
-<<<<<<< HEAD
         .verticalScroll(scrollState),
-=======
-        .verticalScroll(scrollState)
-        .imeNestedScroll(),
->>>>>>> origin/main
       horizontalAlignment = Alignment.CenterHorizontally
     ) {
       Row(
@@ -553,11 +540,7 @@ fun LoginScreen(
           Spacer(modifier = Modifier.height(10.dp))
 
           Text(
-<<<<<<< HEAD
             text = if (selectedTab == 0) "Welcome Back" else if (isDoctor) "Clinical Intake" else if (isAsha) "New ASHA" else "Patient Registration",
-=======
-            text = if (selectedTab == 0) "Welcome Back" else if (isDoctor) "Clinical Intake" else if (isAsha) "ASHA Roster" else "Patient Registration",
->>>>>>> origin/main
             style = MaterialTheme.typography.headlineSmall.copy(
               fontFamily = ModernDisplayFontFamily,
               fontWeight = FontWeight.Bold,
@@ -571,15 +554,9 @@ fun LoginScreen(
           Text(
             text = if (selectedTab == 0) {
               when {
-<<<<<<< HEAD
                 isDoctor -> "Sign in to your clinical workspace"
                 isAsha -> "Sign in to your village roster"
                 else -> "Sign in with your phone number"
-=======
-                isDoctor -> "Sign in to manage clinical triage and consultation queue"
-                isAsha -> "Sign in to access your village sector roster"
-                else -> "Sign in with your mobile phone number and password"
->>>>>>> origin/main
               }
             } else {
               if (isDoctor) "Submit your medical license and specialty for review"
@@ -681,7 +658,6 @@ fun LoginScreen(
             // =========================================================
             Spacer(modifier = Modifier.height(if (isAdmin) 2.dp else 14.dp))
 
-<<<<<<< HEAD
             // The admin build has no role badge/header above the card, so keep one title here.
             if (isAdmin) {
               Text(
@@ -693,21 +669,6 @@ fun LoginScreen(
               )
               Spacer(modifier = Modifier.height(8.dp))
             }
-=======
-            Text(
-              text = when {
-                isAdmin -> "Admin Portal Sign In"
-                isDoctor -> "Doctor Portal Sign In"
-                isAsha -> "ASHA Worker Sign In"
-                else -> "Patient Sign In"
-              },
-              fontFamily = ModernDisplayFontFamily,
-              fontWeight = FontWeight.Bold,
-              fontSize = if (isAdmin) 18.sp else 14.sp,
-              color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.height(8.dp))
->>>>>>> origin/main
 
             OutlinedTextField(
               value = identifier,
@@ -972,15 +933,9 @@ fun LoginScreen(
                     Column(modifier = Modifier.weight(1f)) {
                       Text(
                         text = if (isDoctor || isAsha) {
-<<<<<<< HEAD
                           "Required for admin review."
                         } else {
                           "Used in your health profile."
-=======
-                          "Required for application review. Camera access is requested only when you tap Camera; Gallery remains available."
-                        } else {
-                          "Used in your health profile and care summaries."
->>>>>>> origin/main
                         },
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

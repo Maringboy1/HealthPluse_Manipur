@@ -20,21 +20,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-<<<<<<< HEAD
 import androidx.compose.foundation.shape.CircleShape
-=======
->>>>>>> origin/main
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Favorite
-<<<<<<< HEAD
 import androidx.compose.material.icons.filled.LocalHospital
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Security
-=======
->>>>>>> origin/main
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -43,7 +37,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-<<<<<<< HEAD
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -55,17 +48,6 @@ import androidx.compose.ui.unit.dp
 import com.example.hackathon.R
 import com.example.hackathon.ui.shared.HealthSectionHeader
 import com.example.hackathon.ui.shared.HealthStatusPill
-=======
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import com.example.hackathon.ui.shared.HealthSectionHeader
->>>>>>> origin/main
 import com.example.hackathon.ui.theme.AppRadius
 import com.example.hackathon.ui.theme.AppSpacing
 import com.example.hackathon.ui.theme.ModernDisplayFontFamily
@@ -76,58 +58,16 @@ fun CareTeamScreen(
   onOpenUpdates: () -> Unit,
   onOpenShare: () -> Unit,
   onOpenMotherChild: () -> Unit,
-<<<<<<< HEAD
   onOpenHealthSchemes: () -> Unit,
   onTalkWithDoctor: () -> Unit = onOpenShare,
   onTalkWithAsha: () -> Unit = onOpenShare
-=======
-  onOpenHealthSchemes: () -> Unit
->>>>>>> origin/main
 ) {
   Column(
     modifier = Modifier
       .fillMaxSize()
       .background(MaterialTheme.colorScheme.background)
   ) {
-<<<<<<< HEAD
     CareTeamHeader(onBackClick = onBackClick)
-=======
-    Surface(
-      modifier = Modifier.fillMaxWidth(),
-      shape = RoundedCornerShape(bottomStart = AppRadius.section, bottomEnd = AppRadius.section),
-      color = MaterialTheme.colorScheme.surface,
-      border = BorderStroke(
-        1.dp,
-        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-      ),
-      tonalElevation = 0.dp
-    ) {
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .statusBarsPadding()
-          .heightIn(min = 72.dp)
-          .padding(horizontal = 12.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        ScreenBackButton(onBack = onBackClick)
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(
-          text = "Care team",
-          fontFamily = ModernDisplayFontFamily,
-          style = MaterialTheme.typography.titleLarge,
-          fontWeight = FontWeight.Bold,
-          color = MaterialTheme.colorScheme.onSurface,
-          maxLines = 1,
-          softWrap = false,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier
-            .weight(1f)
-            .semantics { heading() }
-        )
-      }
-    }
->>>>>>> origin/main
 
     LazyColumn(
       modifier = Modifier
@@ -142,7 +82,6 @@ fun CareTeamScreen(
       verticalArrangement = Arrangement.spacedBy(AppSpacing.md)
     ) {
       item {
-<<<<<<< HEAD
         CareTeamHero(onShare = onOpenShare)
       }
 
@@ -180,8 +119,6 @@ fun CareTeamScreen(
       }
 
       item {
-=======
->>>>>>> origin/main
         HealthSectionHeader(
           title = "More support",
           subtitle = "Health services available in the app"
@@ -213,7 +150,6 @@ fun CareTeamScreen(
           )
         }
       }
-<<<<<<< HEAD
 
       item {
         CareTeamPrivacyCard(
@@ -345,8 +281,6 @@ private fun CareTeamHero(onShare: () -> Unit) {
           )
         }
       }
-=======
->>>>>>> origin/main
     }
   }
 }
@@ -363,11 +297,7 @@ private fun CareServiceCard(
 ) {
   Surface(
     modifier = modifier
-<<<<<<< HEAD
       .heightIn(min = 156.dp)
-=======
-      .heightIn(min = 168.dp)
->>>>>>> origin/main
       .clip(RoundedCornerShape(AppRadius.card))
       .clickable(
         onClickLabel = "Open $title",
@@ -384,7 +314,6 @@ private fun CareServiceCard(
         .fillMaxWidth()
         .padding(AppSpacing.md)
     ) {
-<<<<<<< HEAD
       Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -418,31 +347,12 @@ private fun CareServiceCard(
             modifier = Modifier.size(17.dp)
           )
         }
-=======
-      Box(
-        modifier = Modifier
-          .size(44.dp)
-          .clip(RoundedCornerShape(AppRadius.control))
-          .background(iconBackground),
-        contentAlignment = Alignment.Center
-      ) {
-        Icon(
-          imageVector = icon,
-          contentDescription = null,
-          tint = iconTint,
-          modifier = Modifier.size(22.dp)
-        )
->>>>>>> origin/main
       }
       Spacer(modifier = Modifier.height(AppSpacing.md))
       Text(
         text = title,
         fontFamily = ModernDisplayFontFamily,
-<<<<<<< HEAD
         style = MaterialTheme.typography.titleSmall,
-=======
-        style = MaterialTheme.typography.titleMedium,
->>>>>>> origin/main
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,
         maxLines = 2,
@@ -456,7 +366,6 @@ private fun CareServiceCard(
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.padding(top = AppSpacing.xs)
       )
-<<<<<<< HEAD
     }
   }
 }
@@ -521,26 +430,6 @@ private fun CareTeamPrivacyCard(
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.size(18.dp)
       )
-=======
-      Spacer(modifier = Modifier.height(AppSpacing.sm))
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-          text = "Open",
-          style = MaterialTheme.typography.labelLarge,
-          fontWeight = FontWeight.Bold,
-          color = MaterialTheme.colorScheme.primary,
-          maxLines = 1,
-          softWrap = false,
-          overflow = TextOverflow.Ellipsis
-        )
-        Icon(
-          imageVector = Icons.Default.ChevronRight,
-          contentDescription = null,
-          tint = MaterialTheme.colorScheme.primary,
-          modifier = Modifier.size(16.dp)
-        )
-      }
->>>>>>> origin/main
     }
   }
 }

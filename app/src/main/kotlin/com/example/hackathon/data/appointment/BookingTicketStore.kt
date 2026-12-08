@@ -1,10 +1,7 @@
 package com.example.hackathon.data.appointment
 
 import android.content.Context
-<<<<<<< HEAD
 import org.json.JSONArray
-=======
->>>>>>> origin/main
 import org.json.JSONObject
 
 /**
@@ -22,7 +19,6 @@ data class BookingTicket(
   val time: String,
   val patientName: String,
   val patientPhone: String,
-<<<<<<< HEAD
   val patientGender: String = "",
   val patientAge: String = "",
   val reason: String = "",
@@ -30,17 +26,11 @@ data class BookingTicket(
   val receivedAt: Long,
   val demo: Boolean = false,
   val transactionId: String = ""
-=======
-  val amount: String,
-  val receivedAt: Long,
-  val demo: Boolean = false
->>>>>>> origin/main
 )
 
 object BookingTicketStore {
   private const val PREFS_NAME = "healthpulse_booking_ticket"
   private const val KEY_LATEST = "latest_ticket"
-<<<<<<< HEAD
   private const val KEY_TICKETS = "tickets"
 
   private fun BookingTicket.toJson(): JSONObject = JSONObject().apply {
@@ -73,32 +63,10 @@ object BookingTicketStore {
     prefs.edit()
       .putString(KEY_TICKETS, array.toString())
       .putString(KEY_LATEST, ticket.toJson().toString())
-=======
-
-  fun save(context: Context, ticket: BookingTicket) {
-    val json = JSONObject().apply {
-      put("ticketNumber", ticket.ticketNumber)
-      put("hash", ticket.hash)
-      put("hospital", ticket.hospital)
-      put("district", ticket.district)
-      put("date", ticket.date)
-      put("time", ticket.time)
-      put("patientName", ticket.patientName)
-      put("patientPhone", ticket.patientPhone)
-      put("amount", ticket.amount)
-      put("receivedAt", ticket.receivedAt)
-      put("demo", if (ticket.demo) 1 else 0)
-    }
-    context.applicationContext
-      .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-      .edit()
-      .putString(KEY_LATEST, json.toString())
->>>>>>> origin/main
       .apply()
   }
 
   fun fromJson(raw: String): BookingTicket? {
-<<<<<<< HEAD
     return runCatching { fromJsonObject(JSONObject(raw)) }.getOrNull()
   }
 
@@ -120,24 +88,6 @@ object BookingTicketStore {
       demo = json.optInt("demo", 0) == 1,
       transactionId = json.optString("transactionId")
     ).takeIf { it.ticketNumber.isNotBlank() }
-=======
-    return runCatching {
-      val json = JSONObject(raw)
-      BookingTicket(
-        ticketNumber = json.optString("ticketNumber"),
-        hash = json.optString("hash"),
-        hospital = json.optString("hospital"),
-        district = json.optString("district"),
-        date = json.optString("date"),
-        time = json.optString("time"),
-        patientName = json.optString("patientName"),
-        patientPhone = json.optString("patientPhone"),
-        amount = json.optString("amount"),
-        receivedAt = json.optLong("receivedAt", System.currentTimeMillis()),
-        demo = json.optInt("demo", 0) == 1
-      )
-    }.getOrNull()?.takeIf { it.ticketNumber.isNotBlank() }
->>>>>>> origin/main
   }
 
   fun saveJson(context: Context, raw: String): BookingTicket? {
@@ -146,7 +96,6 @@ object BookingTicketStore {
     return ticket
   }
 
-<<<<<<< HEAD
   /** All saved tickets, newest first. */
   fun all(context: Context): List<BookingTicket> = readTickets(context)
 
@@ -198,30 +147,6 @@ object BookingTicketStore {
       editor.putString(KEY_LATEST, updated.first().toJson().toString())
     }
     editor.apply()
-=======
-  fun latest(context: Context): BookingTicket? {
-    val raw = context.applicationContext
-      .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-      .getString(KEY_LATEST, null)
-      ?.takeIf { it.isNotBlank() }
-      ?: return null
-    return runCatching {
-      val json = JSONObject(raw)
-      BookingTicket(
-        ticketNumber = json.optString("ticketNumber"),
-        hash = json.optString("hash"),
-        hospital = json.optString("hospital"),
-        district = json.optString("district"),
-        date = json.optString("date"),
-        time = json.optString("time"),
-        patientName = json.optString("patientName"),
-        patientPhone = json.optString("patientPhone"),
-        amount = json.optString("amount"),
-        receivedAt = json.optLong("receivedAt"),
-        demo = json.optInt("demo", 0) == 1
-      )
-    }.getOrNull()?.takeIf { it.ticketNumber.isNotBlank() }
->>>>>>> origin/main
   }
 
   fun clear(context: Context) {
@@ -229,10 +154,7 @@ object BookingTicketStore {
       .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
       .edit()
       .remove(KEY_LATEST)
-<<<<<<< HEAD
       .remove(KEY_TICKETS)
-=======
->>>>>>> origin/main
       .apply()
   }
 }

@@ -62,10 +62,7 @@ import com.example.hackathon.data.appointment.AppointmentRequestStore
 import com.example.hackathon.data.auth.ConsentPreferences
 import com.example.hackathon.ui.auth.ConsentAcknowledgementDialog
 import com.example.hackathon.ui.patient.DailyCheckInScreen
-<<<<<<< HEAD
 import com.example.hackathon.ui.patient.EmergencyHealthCardScreen
-=======
->>>>>>> origin/main
 import com.example.hackathon.ui.patient.HomeShortcutPlaceholderScreen
 import com.example.hackathon.ui.patient.MedicalAiChatScreen
 import com.example.hackathon.ui.patient.MedibotChatHistoryScreen
@@ -589,15 +586,11 @@ fun MainNavigation() {
                 backStack.add(DailyCheckInNavKey)
               },
               onOpenHomeShortcut = { shortcut ->
-<<<<<<< HEAD
                 if (shortcut == HomeShortcut.SHARE) {
                   backStack.add(ShareDailyCheckInNavKey)
                 } else {
                   backStack.add(HomeShortcutPlaceholderNavKey(shortcut))
                 }
-=======
-                backStack.add(HomeShortcutPlaceholderNavKey(shortcut))
->>>>>>> origin/main
               },
               onOpenMedicineReminders = {
                 backStack.add(MedicineRemindersNavKey)
@@ -620,12 +613,9 @@ fun MainNavigation() {
               onNavigateToHealthPass = {
                 backStack.add(HealthPassNavKey)
               },
-<<<<<<< HEAD
               onNavigateToHealthCard = {
                 backStack.add(HealthCardNavKey)
               },
-=======
->>>>>>> origin/main
               onNavigateToLiveTracking = {
                 backStack.add(LiveEmergencyTrackingNavKey)
               },
@@ -829,7 +819,6 @@ fun MainNavigation() {
             )
           }
 
-<<<<<<< HEAD
           entry<HealthCardNavKey> {
             val profile by HealthDataManager.patientProfile.collectAsState()
             val logs by HealthDataManager.dailyLogs.collectAsState()
@@ -841,8 +830,6 @@ fun MainNavigation() {
             )
           }
 
-=======
->>>>>>> origin/main
           entry<LiveEmergencyTrackingNavKey> {
             LiveEmergencyTrackingScreen(
               onBackClick = {
